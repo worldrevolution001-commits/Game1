@@ -71,6 +71,7 @@
     .btn-blue { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; }
     .btn-gold { background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%); color: #111827; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .btn-purple { background: linear-gradient(180deg, #c026d3 0%, #7e22ce 100%); color: #fff; }
+    .btn-cosmic { background: linear-gradient(135deg, #f97316 0%, #dc2626 48%, #9333ea 100%); color: #fff; }
     .btn-slate { background: linear-gradient(180deg, #334155 0%, #0f172a 100%); color: #f8fafc; }
 
     /* Hero Selection Cards */
@@ -153,8 +154,8 @@
     }
 
     .skill-btn {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       border-radius: 9999px;
       border: 2.5px solid #000;
       font-weight: 900;
@@ -165,7 +166,7 @@
       line-height: 1.05;
       box-shadow: 0 4px 0 #000, inset 0 2px 0 rgba(255, 255, 255, 0.35);
       touch-action: none;
-      transition: transform 0.06s ease, filter 0.1s ease;
+      transition: transform 0.06s ease, filter 0.1s ease, opacity 0.15s ease;
     }
     .skill-btn.is-pressed {
       transform: translateY(3px) scale(0.93);
@@ -176,9 +177,17 @@
       animation: ultPulse 0.85s infinite alternate;
       border-color: #fef08a;
     }
+    .skill-btn.final-ult-ready {
+      animation: finalUltPulse 0.6s infinite alternate;
+      border-color: #fde047;
+    }
     @keyframes ultPulse {
       from { box-shadow: 0 4px 0 #000, 0 0 10px rgba(250, 204, 21, 0.65); }
       to { box-shadow: 0 4px 0 #000, 0 0 24px rgba(250, 204, 21, 1); }
+    }
+    @keyframes finalUltPulse {
+      from { box-shadow: 0 4px 0 #000, 0 0 12px rgba(249, 115, 22, 0.8), 0 0 22px rgba(236, 72, 153, 0.65); filter: brightness(1.05); }
+      to { box-shadow: 0 4px 0 #000, 0 0 26px rgba(253, 224, 71, 1), 0 0 36px rgba(239, 68, 68, 0.95); filter: brightness(1.24); }
     }
 
     /* Floating Handheld Mode (Auto in landscape mobile, or toggled manually) */
@@ -204,9 +213,9 @@
       display: none !important;
     }
 
-    @media (max-width: 400px) {
-      .dpad-btn { width: 46px; height: 46px; font-size: 0.92rem; }
-      .skill-btn { width: 54px; height: 54px; font-size: 0.72rem; }
+    @media (max-width: 440px) {
+      .dpad-btn { width: 44px; height: 44px; font-size: 0.88rem; }
+      .skill-btn { width: 48px; height: 48px; font-size: 0.68rem; }
     }
   </style>
 </head>
@@ -313,9 +322,9 @@
 
     <!-- Desktop Keyboard Quick Legend -->
     <div class="hidden lg:flex items-center justify-center gap-4 text-[11px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-1.5 shrink-0">
-      <span><b class="text-sky-400">P1:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A/D</kbd> 移動(連點閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">S</kbd> 防 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">J</kbd> 輕/躍擊 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">K</kbd> 重/下墜 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">L</kbd> 遠攻 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">U</kbd> 奧義</span>
+      <span><b class="text-sky-400">P1:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A/D</kbd> 移動(閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">S</kbd> 防 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">J</kbd> 輕 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">K</kbd> 重 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">L</kbd> 遠攻 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">U</kbd> 奧義(100) · <kbd class="px-1.5 py-0.5 bg-red-900/80 text-yellow-300 rounded">I</kbd> 終極奧義(200)</span>
       <span class="text-slate-600">|</span>
-      <span><b class="text-rose-400">P2:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">←/→</kbd> 移動(連點閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↑</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↓</kbd> 防 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">1/2/3/4</kbd> 輕/重/遠攻/奧義</span>
+      <span><b class="text-rose-400">P2:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">←/→</kbd> 移動(閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↑</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↓</kbd> 防 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">1/2/3</kbd> 輕/重/遠 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">4</kbd> 奧義 · <kbd class="px-1.5 py-0.5 bg-red-900/80 text-yellow-300 rounded">5</kbd> 終極奧義</span>
     </div>
 
     <!-- Multi-touch Handheld Arcade Pad (Visible on Mobile/Tablet & clickable on Desktop) -->
@@ -333,11 +342,24 @@
       <!-- Center Quick Info -->
       <div id="pad-center-tip" class="hidden sm:flex flex-col items-center justify-center text-center text-[11px] text-slate-400 px-2">
         <span class="font-bold text-sky-300">連點 ◀ / ▶ 前後無敵閃避</span>
-        <span class="font-bold text-yellow-300">空中「輕擊」躍擊 · 「重擊」下墜</span>
+        <span class="font-bold text-yellow-300">奧義需 100 氣力 · 終極奧義需 200 氣力</span>
       </div>
 
-      <!-- Right 2x2 Diamond Skill Cluster -->
-      <div id="skill-cluster" class="pad-cluster grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-950/60 border border-slate-700/60">
+      <!-- Right 3x2 Arcade Skill Cluster (with 200-energy Final Ultimate) -->
+      <div id="skill-cluster" class="pad-cluster grid grid-cols-3 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-slate-950/60 border border-slate-700/60">
+        <button id="touch-btn-final-ultimate" data-action="finalUltimate" class="skill-btn btn-cosmic text-xs opacity-75">
+          <span class="text-sm">🔥</span>
+          <span id="touch-label-final-ultimate" class="text-[10px]">終極</span>
+        </button>
+        <button id="touch-btn-ultimate" data-action="ultimate" class="skill-btn btn-gold text-xs opacity-80">
+          <span class="text-sm">🌟</span>
+          <span id="touch-label-ultimate" class="text-[11px]">奧義</span>
+        </button>
+        <button id="touch-btn-special" data-action="special" class="skill-btn btn-purple text-xs">
+          <span class="text-sm">🎯</span>
+          <span id="touch-label-special" class="text-[11px]">遠攻</span>
+        </button>
+        <div></div>
         <button id="touch-btn-light" data-action="light" class="skill-btn btn-blue text-xs">
           <span class="text-sm">👊</span>
           <span id="touch-label-light" class="text-[11px]">輕擊</span>
@@ -345,14 +367,6 @@
         <button id="touch-btn-heavy" data-action="heavy" class="skill-btn btn-red text-xs">
           <span class="text-sm">💥</span>
           <span id="touch-label-heavy" class="text-[11px]">重擊</span>
-        </button>
-        <button id="touch-btn-special" data-action="special" class="skill-btn btn-purple text-xs">
-          <span class="text-sm">🎯</span>
-          <span id="touch-label-special" class="text-[11px]">遠攻</span>
-        </button>
-        <button id="touch-btn-ultimate" data-action="ultimate" class="skill-btn btn-gold text-xs">
-          <span class="text-sm">🌟</span>
-          <span id="touch-label-ultimate" class="text-[11px]">奧義</span>
         </button>
       </div>
     </div>
@@ -371,42 +385,48 @@
           <b class="text-yellow-300">🦾 鋼鐵人 (Iron Man)</b>：遠近均衡火力壓制型。<br/>
           輕擊：<b>電脈掌連擊</b>｜重擊：<b>噴射升龍拳</b>（高浮空）<br/>
           跳躍：<b>空中電脈掌</b>｜下降：<b>火箭墜擊</b>（落地電漿衝擊波）<br/>
-          遠攻：<b>肩部榴彈炮</b>（直線高速發射高爆榴彈，命中大範圍爆破） ｜ 奧義：<b>胸口終極光束 (UNIBEAM)</b>
+          遠攻：<b>肩部榴彈炮</b>｜奧義(100)：<b>胸口終極光束 (UNIBEAM)</b><br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>奈米背甲激光炮陣</b>（背後展開復聯3/4浮游背甲激光炮蓄力轟擊）</span>
         </div>
         <div class="bg-blue-950/50 border border-blue-700/60 rounded-lg p-2.5">
           <b class="text-sky-300">🛡️ 美國隊長 (Captain America)</b>：高防強推中距突擊型。<br/>
           輕擊：<b>戰術盾刺連段</b>｜重擊：<b>振金盾牌猛撞</b>（高破防削血）<br/>
           跳躍：<b>空中飛盾斬</b>｜下降：<b>星盾墜擊</b>（三色星爆震波）<br/>
-          遠攻：<b>振金迴旋盾</b> ｜ 奧義：<b>星條衝鋒 (CHARGING STAR)</b>
+          遠攻：<b>振金迴旋盾</b>｜奧義(100)：<b>星條衝鋒 (CHARGING STAR)</b><br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>復仇者星盾連環破</b>（擲盾奔襲＋踢頭單手接盾＋轉身下斬＋回身盾頂擊飛）</span>
         </div>
         <div class="bg-cyan-950/50 border border-cyan-700/60 rounded-lg p-2.5">
           <b class="text-cyan-300">⚡ 索爾 (Thor)</b>：高血量重擊雷神壓制型。<br/>
           輕擊：<b>雷鎚橫掃</b>｜重擊：<b>雷霆砸地</b>（裂地電痕＋高浮空）<br/>
           跳躍：<b>空中雷鎚掃</b>｜下降：<b>雷神隕擊</b>（大範圍落雷震地）<br/>
-          遠攻：<b>雷神之鎚飛擲</b>（高速帶電迴旋飛鎚） ｜ 奧義：<b>彩虹橋雷神風暴</b>
+          遠攻：<b>雷神之鎚飛擲</b>｜奧義(100)：<b>彩虹橋雷神風暴</b><br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>諸神黃昏·萬雷天牢引</b>（吸引群雷入體，飛天鎚擊落地後萬雷自四面八方轟擊對手）</span>
         </div>
         <div class="bg-rose-950/50 border border-rose-700/60 rounded-lg p-2.5">
           <b class="text-rose-300">🕸️ 蜘蛛人 (Spider-Man)</b>：極速雜技連段型。<br/>
           輕擊：<b>靈巧連環鞭腿</b>｜重擊：<b>蛛絲飛身雙踢</b>（超遠突襲）<br/>
           跳躍：<b>空中迴旋踢</b>｜下降：<b>蛛影俯衝踢</b>（命中自動後翻彈跳）<br/>
-          遠攻：<b>蛛網定身射擊</b> ｜ 奧義：<b>終極蛛網亂舞</b>
+          遠攻：<b>蛛網定身射擊</b>｜奧義(100)：<b>終極蛛網亂舞</b><br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>天羅地網·隕星重拳</b>（朝天射絲擺盪繞圈將對手裹成蛛繭，再躍上高空重拳轟落）</span>
         </div>
         <div class="bg-red-950/70 border border-red-400/70 rounded-lg p-2.5">
           <b class="text-red-300">🐜 蟻人 (Ant-Man) <span class="px-1 bg-emerald-500 text-black rounded text-[10px]">NEW</span></b>：皮姆粒子縮放 × 蟻群圍攻型。<br/>
           輕擊：<b>微縮突刺連擊</b>（瞬間縮小閃現）｜重擊：<b>巨人重踏砸擊</b>（瞬間巨化震地）<br/>
           跳躍：<b>空中微縮閃擊</b>｜下降：<b>巨人隕落重踏</b>（巨化壓頂＋裂地震波）<br/>
-          遠攻：<b>螞蟻軍團突襲</b>（釋放飛蟻與工蟻蜂群圍攻） ｜ 奧義：<b>巨人化狂怒 (GIANT-MAN)</b>
+          遠攻：<b>螞蟻軍團突襲</b>｜奧義(100)：<b>巨人化狂怒 (GIANT-MAN)</b><br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>量子潛行·神出鬼沒重拳</b>（縮至極小令對手頭冒問號，瞬間現身背後蓄力重拳擊飛）</span>
         </div>
         <div class="bg-fuchsia-950/70 border border-pink-400/70 rounded-lg p-2.5">
           <b class="text-pink-300">🃏 牌皇 (Gambit) <span class="px-1 bg-emerald-500 text-black rounded text-[10px]">NEW</span></b>：中遠距長棍 × 動能爆牌型。<br/>
           輕擊：<b>長棍連掃</b>（超長判定動能揮擊）｜重擊：<b>動能長棍猛突</b>（充能爆衝）<br/>
           跳躍：<b>空中旋棍斬</b>｜下降：<b>空中炸牌俯衝</b>（下墜同時擲出爆裂王牌）<br/>
-          遠攻：<b>動能撲克三連發</b>（三向扇形爆牌） ｜ 奧義：<b>皇家同花順 (ROYAL FLUSH)</b>
+          遠攻：<b>動能撲克三連發</b>｜奧義(100)：<b>五牌動能陷阱陣</b>（擲五張牌插於對手身旁引爆）<br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>皇家同花順·終極大爆破</b>（雙手拉牌前搖後狂擲王牌，最後一張命中目標引發驚天大爆炸）</span>
         </div>
       </div>
 
       <p class="mt-3 text-center text-xs text-yellow-300 font-bold bg-slate-950/70 rounded-xl p-2 border border-slate-800">
-        💡 戰鬥秘訣：連點前進／後退（<kbd class="px-1 bg-slate-800 rounded">A/D</kbd>、<kbd class="px-1 bg-slate-800 rounded">←/→</kbd> 或 <kbd class="px-1 bg-slate-800 rounded">◀/▶</kbd>）可發動<b>無敵閃避</b>；連續承受一般／遠攻招式過多次會觸發<b>倒地無敵</b>（奧義攻擊不觸發倒地），待爬起後才會再次受傷！
+        💡 能量與秘訣：氣力滿 <b>100</b> 可施放<b>奧義</b>（P1 <kbd class="px-1 bg-slate-800 rounded">U</kbd> / P2 <kbd class="px-1 bg-slate-800 rounded">4</kbd>），蓄滿雙倍 <b>200</b> 氣力可施放毀天滅地的<b>終極奧義</b>（P1 <kbd class="px-1 bg-slate-800 rounded">I</kbd> / P2 <kbd class="px-1 bg-slate-800 rounded">5</kbd>）！連點前進／後退可發動<b>無敵閃避</b>！
       </p>
     </div>
   </div>
@@ -501,6 +521,7 @@
         diveName: '火箭墜擊',
         specialName: '肩部榴彈炮',
         ultimateName: '胸口終極光束 UNIBEAM',
+        finalUltimateName: '奈米背甲激光炮陣 NANO CANNONS',
         stats: { power: 86, speed: 84, range: 92 },
         isNew: false,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="28" fill="#dc2626" stroke="#000" stroke-width="3"/><path d="M18 16 H46 L42 46 Q32 54 22 46 Z" fill="#facc15" stroke="#000" stroke-width="2.5"/><rect x="20" y="26" width="9" height="4.5" rx="1.5" fill="#38bdf8" stroke="#000" stroke-width="1"/><rect x="35" y="26" width="9" height="4.5" rx="1.5" fill="#38bdf8" stroke="#000" stroke-width="1"/><rect x="25" y="42" width="14" height="3.5" rx="1.5" fill="#991b1b"/></svg>`
@@ -526,6 +547,7 @@
         diveName: '星盾墜擊',
         specialName: '振金迴旋盾',
         ultimateName: '星條衝鋒 CHARGING STAR',
+        finalUltimateName: '復仇者星盾連環破 SHIELD ASSAULT',
         stats: { power: 84, speed: 80, range: 82 },
         isNew: false,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="28" fill="#dc2626" stroke="#000" stroke-width="3"/><circle cx="32" cy="32" r="21" fill="#fff"/><circle cx="32" cy="32" r="15" fill="#dc2626"/><circle cx="32" cy="32" r="10" fill="#1d4ed8"/><polygon points="32,23 34.4,29.5 41,29.5 35.6,33.5 37.6,40 32,36 26.4,40 28.4,33.5 23,29.5 29.6,29.5" fill="#fff"/></svg>`
@@ -551,6 +573,7 @@
         diveName: '雷神隕擊',
         specialName: '雷神之鎚飛擲',
         ultimateName: '彩虹橋雷神風暴',
+        finalUltimateName: '諸神黃昏·萬雷天牢引 RAGNAROK',
         stats: { power: 98, speed: 70, range: 88 },
         isNew: false,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="28" fill="#0f172a" stroke="#000" stroke-width="3"/><rect x="14" y="16" width="36" height="20" rx="4" fill="#94a3b8" stroke="#000" stroke-width="2.5"/><rect x="28" y="36" width="8" height="20" rx="2" fill="#78350f" stroke="#000" stroke-width="2"/><path d="M22 14 L28 24 L24 24 L30 34" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
@@ -576,6 +599,7 @@
         diveName: '蛛影俯衝踢',
         specialName: '蛛網定身射擊',
         ultimateName: '終極蛛網亂舞 MAXIMUM SPIDER',
+        finalUltimateName: '天羅地網·隕星重拳 WEB METEOR',
         stats: { power: 76, speed: 98, range: 80 },
         isNew: false,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="28" fill="#dc2626" stroke="#000" stroke-width="3"/><path d="M32 4 V60 M4 32 H60 M12 12 L52 52 M52 12 L12 52" stroke="#000" stroke-width="1.5" opacity="0.45"/><path d="M15 26 Q24 21 29 33 Q20 38 15 26 Z" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M49 26 Q40 21 35 33 Q44 38 49 26 Z" fill="#fff" stroke="#000" stroke-width="2.5"/></svg>`
@@ -601,6 +625,7 @@
         diveName: '巨人隕落重踏',
         specialName: '螞蟻軍團突襲',
         ultimateName: '巨人化狂怒 GIANT-MAN',
+        finalUltimateName: '量子潛行·神出鬼沒重拳 QUANTUM PUNCH',
         stats: { power: 90, speed: 86, range: 84 },
         isNew: true,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="28" fill="#1e293b" stroke="#000" stroke-width="3"/><path d="M16 14 L22 24 M48 14 L42 24" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="34" rx="18" ry="20" fill="#cbd5e1" stroke="#000" stroke-width="2.5"/><path d="M19 28 Q26 23 31 30 Q25 36 19 28 Z" fill="#ef4444" stroke="#000" stroke-width="2"/><path d="M45 28 Q38 23 33 30 Q39 36 45 28 Z" fill="#ef4444" stroke="#000" stroke-width="2"/><rect x="24" y="40" width="16" height="8" rx="3" fill="#475569" stroke="#000" stroke-width="2"/><circle cx="32" cy="44" r="2.2" fill="#38bdf8"/></svg>`
@@ -625,7 +650,8 @@
         airLightName: '空中旋棍斬',
         diveName: '空中炸牌俯衝',
         specialName: '動能撲克三連發',
-        ultimateName: '皇家同花順 ROYAL FLUSH',
+        ultimateName: '五牌動能陷阱陣 FIVE-CARD TRAP',
+        finalUltimateName: '皇家同花順·終極大爆破 ROYAL FLUSH',
         stats: { power: 84, speed: 92, range: 94 },
         isNew: true,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="28" fill="#4a044e" stroke="#000" stroke-width="3"/><rect x="16" y="13" width="22" height="32" rx="3" transform="rotate(-12 27 29)" fill="#fdf2f8" stroke="#ec4899" stroke-width="2.5"/><rect x="26" y="17" width="22" height="32" rx="3" transform="rotate(12 37 33)" fill="#fff" stroke="#f472b6" stroke-width="2.5"/><polygon points="38,25 43,32 38,39 33,32" fill="#db2777"/><circle cx="24" cy="24" r="3" fill="#ec4899"/></svg>`
@@ -731,11 +757,30 @@
       }
       giantStomp() { this.playNoise(0.35, 0.35, 80); this.playTone(98, 26, 0.38, 'sawtooth', 0.27); }
       cardThrow() { this.playTone(1120, 580, 0.08, 'triangle', 0.12); this.playNoise(0.07, 0.1, 3200); }
+      cardRiffle() { this.playTone(1450, 920, 0.045, 'triangle', 0.1); this.playNoise(0.04, 0.09, 3800); }
       kineticBoom() { this.playNoise(0.18, 0.25, 1100); this.playTone(460, 95, 0.18, 'sawtooth', 0.16); }
+      questionPop() {
+        this.playTone(340, 680, 0.13, 'sine', 0.16);
+        setTimeout(() => this.playTone(580, 880, 0.11, 'triangle', 0.13), 75);
+      }
+      laserCharge() {
+        this.playTone(180, 1180, 0.65, 'sine', 0.15);
+        this.playTone(120, 640, 0.65, 'sawtooth', 0.09);
+      }
+      laserFire() {
+        this.playNoise(0.55, 0.32, 1800);
+        this.playTone(820, 140, 0.48, 'sawtooth', 0.22);
+        this.playTone(1360, 420, 0.38, 'square', 0.12);
+      }
       ultimate() {
         this.playTone(220, 880, 0.32, 'sawtooth', 0.16);
         this.playTone(440, 1320, 0.42, 'sine', 0.14);
         this.playNoise(0.35, 0.22, 1600);
+      }
+      finalUltimate() {
+        this.playTone(140, 980, 0.46, 'sawtooth', 0.2);
+        this.playTone(330, 1560, 0.52, 'sine', 0.18);
+        this.playNoise(0.45, 0.28, 2000);
       }
       ko() {
         this.playNoise(0.55, 0.35, 320);
@@ -753,7 +798,9 @@
         this.playerIndex = playerIndex;
         this.hero = hero;
         this.maxHp = hero.hp;
-        this.maxEnergy = 100;
+        this.ultCost = 100;
+        this.finalUltCost = 200;
+        this.maxEnergy = 200;
         this.maxSpecialCd = 1.05;
         this.resetForRound(playerIndex === 0 ? 310 : STAGE_W - 310, playerIndex === 0 ? 1 : -1);
       }
@@ -766,7 +813,7 @@
         this.facing = facing;
         this.hp = this.maxHp;
         this.displayHp = this.maxHp;
-        this.energy = 25;
+        this.energy = 40;
         this.state = 'idle';
         this.stateTimer = 0;
         this.stateDuration = 0;
@@ -792,6 +839,12 @@
         this.lastTapDir = 0;
         this.lastTapTimer = 0;
         this.webSlowTimer = 0;
+        this.webCocoonProgress = 0;
+        this.webCocoonTimer = 0;
+        this.questionMarkTimer = 0;
+        this.ignoreGravity = false;
+        this.stealthHidden = false;
+        this.fUltData = null;
         this.invulnTimer = 0;
         this.knockdownBuildup = 0;
         this.knockdownGrounded = false;
@@ -1078,13 +1131,15 @@
       }
 
       startUltimate(game) {
-        if (this.energy < this.maxEnergy) return;
-        this.energy = 0;
+        if (this.energy < this.ultCost) return;
+        this.energy = Math.max(0, this.energy - this.ultCost);
         this.state = 'ultimate';
         this.stateTimer = 0;
         this.ultTick = 0;
         this.ultStep = 0;
         this.hitTargets.clear();
+        this.ignoreGravity = false;
+        this.stealthHidden = false;
         this.invulnTimer = 1.25;
         this.vx = 0;
         this.vy = 0;
@@ -1094,8 +1149,86 @@
         else if (id === 'thor') this.stateDuration = 1.35;
         else if (id === 'spiderman') this.stateDuration = 1.25;
         else if (id === 'antman') { this.stateDuration = 1.55; this.targetPymScale = 1.85; }
-        else if (id === 'gambit') this.stateDuration = 1.25;
-        game.triggerUltimateCinematic(this);
+        else if (id === 'gambit') this.stateDuration = 0.86;
+        game.triggerUltimateCinematic(this, false);
+      }
+
+      startFinalUltimate(game, opponent) {
+        if (this.energy < this.finalUltCost) return;
+        this.energy = 0;
+        this.state = 'finalUltimate';
+        this.stateTimer = 0;
+        this.ultTick = 0;
+        this.ultStep = 0;
+        this.hitTargets.clear();
+        this.vx = 0;
+        this.vy = 0;
+        this.ignoreGravity = false;
+        this.stealthHidden = false;
+        this.targetPymScale = 1;
+        if (opponent && Math.abs(opponent.x - this.x) > 8) {
+          this.facing = opponent.x >= this.x ? 1 : -1;
+        }
+
+        const id = this.hero.id;
+        if (id === 'ironman') {
+          this.stateDuration = 2.40;
+          this.ignoreGravity = true;
+          this.fUltData = { chargePlayed: false, fireStarted: false };
+        } else if (id === 'cap') {
+          this.stateDuration = 2.55;
+          this.fUltData = {
+            shieldMode: 'hand',
+            shieldX: this.x + this.facing * 32,
+            shieldY: this.y - 86,
+            shieldSpin: 0,
+            shieldThrown: false,
+            shieldHit: false,
+            kickHit: false,
+            slashHit: false,
+            bashHit: false
+          };
+        } else if (id === 'thor') {
+          this.stateDuration = 2.60;
+          this.ignoreGravity = true;
+          this.hammerOut = false;
+          game.projectiles = game.projectiles.filter(p => !(p.owner === this && p.type === 'mjolnir'));
+          this.fUltData = { slammed: false, boltWave: 0 };
+        } else if (id === 'spiderman') {
+          const oppX = opponent ? opponent.x : clamp(this.x + this.facing * 320, 120, STAGE_W - 120);
+          const anchorX = clamp((this.x + oppX) * 0.5, 140, STAGE_W - 140);
+          this.stateDuration = 2.65;
+          this.ignoreGravity = true;
+          this.fUltData = {
+            startX: this.x,
+            startY: this.y,
+            anchorX,
+            targetX: oppX,
+            webShot: false,
+            jumpSkyDone: false,
+            hitMeteor: false,
+            orbitAngle: 0
+          };
+        } else if (id === 'antman') {
+          this.stateDuration = 2.28;
+          this.fUltData = {
+            shrunk: false,
+            questionShown: false,
+            appearedBehind: false,
+            punched: false
+          };
+        } else if (id === 'gambit') {
+          this.stateDuration = 2.45;
+          this.fUltData = {
+            riffleTick: 0,
+            cardsThrown: 0,
+            chargeAceDone: false,
+            finalAceThrown: false
+          };
+        }
+
+        this.invulnTimer = this.stateDuration + 0.15;
+        game.triggerUltimateCinematic(this, true);
       }
 
       update(dt, input, opponent, game) {
@@ -1108,11 +1241,21 @@
           if (this.lastTapTimer <= 0) this.lastTapDir = 0;
         }
         if (this.webSlowTimer > 0) this.webSlowTimer = Math.max(0, this.webSlowTimer - dt);
+        if (this.webCocoonTimer > 0) {
+          this.webCocoonTimer = Math.max(0, this.webCocoonTimer - dt);
+          if (this.webCocoonTimer <= 0) this.webCocoonProgress = 0;
+        }
+        if (this.questionMarkTimer > 0) this.questionMarkTimer = Math.max(0, this.questionMarkTimer - dt);
         if (this.invulnTimer > 0) this.invulnTimer = Math.max(0, this.invulnTimer - dt);
         if (this.comboWindow > 0) this.comboWindow = Math.max(0, this.comboWindow - dt);
         if (this.comboDisplayTimer > 0) {
           this.comboDisplayTimer -= dt;
           if (this.comboDisplayTimer <= 0) this.comboCount = 0;
+        }
+
+        if (this.state !== 'finalUltimate') {
+          this.ignoreGravity = false;
+          this.stealthHidden = false;
         }
 
         // Smooth delayed HP bar
@@ -1191,7 +1334,24 @@
           return;
         }
 
-        // Ultimate state
+        // Final Ultimate (200 Energy) state
+        if (this.state === 'finalUltimate') {
+          this.stateTimer += dt;
+          this.invulnTimer = Math.max(this.invulnTimer, 0.18);
+          this.updateFinalUltimateBehavior(dt, game, opponent);
+          this.applyPhysics(dt, game);
+          if (this.stateTimer >= this.stateDuration) {
+            this.ignoreGravity = false;
+            this.stealthHidden = false;
+            this.targetPymScale = 1;
+            this.fUltData = null;
+            this.vx = 0;
+            this.state = this.isGrounded() ? 'idle' : 'jump';
+          }
+          return;
+        }
+
+        // Ultimate (100 Energy) state
         if (this.state === 'ultimate') {
           this.stateTimer += dt;
           this.updateUltimateBehavior(dt, game, opponent);
@@ -1241,7 +1401,8 @@
             if (opponent && Math.abs(opponent.x - this.x) > 12) {
               this.facing = opponent.x >= this.x ? 1 : -1;
             }
-            if (input.ultimatePressed && this.energy >= this.maxEnergy) { this.startUltimate(game); return; }
+            if (input.finalUltimatePressed && this.energy >= this.finalUltCost) { this.startFinalUltimate(game, opponent); return; }
+            if (input.ultimatePressed && this.energy >= this.ultCost) { this.startUltimate(game); return; }
             if (input.specialPressed && this.specialCd <= 0) { this.startSpecial(game); return; }
             if (this.isGrounded()) {
               if (input.heavyPressed) { this.startHeavy(game); return; }
@@ -1331,7 +1492,7 @@
           return;
         }
 
-        // Ground Light state (with Chain Combo cancel -> Light2 / Heavy / Special / Ultimate)
+        // Ground Light state (with Chain Combo cancel -> Light2 / Heavy / Special / Ultimate / FinalUltimate)
         if (this.state === 'light') {
           this.stateTimer += dt;
           this.vx *= Math.pow(0.06, dt);
@@ -1339,7 +1500,8 @@
 
           const canCancel = this.hitConnected || this.stateTimer >= this.stateDuration * 0.45;
           if (canCancel) {
-            if (input.ultimatePressed && this.energy >= this.maxEnergy) { this.targetPymScale = 1; this.startUltimate(game); return; }
+            if (input.finalUltimatePressed && this.energy >= this.finalUltCost) { this.targetPymScale = 1; this.startFinalUltimate(game, opponent); return; }
+            if (input.ultimatePressed && this.energy >= this.ultCost) { this.targetPymScale = 1; this.startUltimate(game); return; }
             if (input.specialPressed && this.specialCd <= 0) { this.targetPymScale = 1; this.startSpecial(game); return; }
             if (input.heavyPressed) { this.targetPymScale = 1; this.startHeavy(game); return; }
             if (input.lightPressed && this.comboStep === 1 && this.stateTimer >= 0.11) { this.startLight(game); return; }
@@ -1358,7 +1520,12 @@
           this.stateTimer += dt;
           this.updateHeavyMotion(dt, game);
           this.checkMeleeHit(game, opponent, this.hero.heavyDmg, true, this.getHeavyHitOptions());
-          if (this.hitConnected && input.ultimatePressed && this.energy >= this.maxEnergy) {
+          if (this.hitConnected && input.finalUltimatePressed && this.energy >= this.finalUltCost) {
+            this.targetPymScale = 1;
+            this.startFinalUltimate(game, opponent);
+            return;
+          }
+          if (this.hitConnected && input.ultimatePressed && this.energy >= this.ultCost) {
             this.targetPymScale = 1;
             this.startUltimate(game);
             return;
@@ -1397,7 +1564,11 @@
         }
 
         // Trigger attacks from neutral/move/jump
-        if (input.ultimatePressed && this.energy >= this.maxEnergy) {
+        if (input.finalUltimatePressed && this.energy >= this.finalUltCost) {
+          this.startFinalUltimate(game, opponent);
+          return;
+        }
+        if (input.ultimatePressed && this.energy >= this.ultCost) {
           this.startUltimate(game);
           return;
         }
@@ -1821,35 +1992,690 @@
             }
           }
         } else if (id === 'gambit') {
-          // Royal Flush rapid kinetic ace barrage
+          // Gambit's NEW Ultimate (100 Energy): Throw 5 cards that stick into the ground beside the opponent, then explode!
           this.vx = 0;
-          if (this.stateTimer >= 0.16 && this.ultTick >= 0.09) {
-            this.ultTick = 0;
+          if (this.stateTimer >= 0.18 && this.ultStep === 0) {
+            this.ultStep = 1;
             sfx.cardThrow();
-            const spread = (Math.random() - 0.5) * 0.42;
-            const spd = 880;
-            game.projectiles.push({
-              owner: this, type: 'card', isUlt: true,
-              x: this.x + this.facing * 45,
-              y: this.y - 90 + (Math.random() - 0.5) * 34,
-              vx: Math.cos(spread) * spd * this.facing,
-              vy: Math.sin(spread) * spd,
-              r: 21, dmg: 32, life: 1.4, spin: 0, color: '#f472b6'
+            const baseOppX = opponent ? opponent.x : clamp(this.x + this.facing * 310, 140, STAGE_W - 140);
+            const offsets = [-88, -44, 0, 44, 88];
+            const tilts = [-0.34, -0.17, 0.02, 0.18, 0.35];
+            const startX = this.x + this.facing * 44;
+            const startY = this.y - 94;
+            game.spawnParticles(startX, startY, '#f472b6', 16, 230);
+            offsets.forEach((off, idx) => {
+              const targetX = clamp(baseOppX + off, 52, STAGE_W - 52);
+              const targetY = GROUND_Y - 12;
+              game.projectiles.push({
+                owner: this,
+                type: 'trap_card',
+                isUlt: true,
+                x: startX,
+                y: startY,
+                startX,
+                startY,
+                targetX,
+                targetY,
+                arcH: 58 + Math.abs(off) * 0.45,
+                flightTimer: 0,
+                flightDur: 0.20 + idx * 0.028,
+                planted: false,
+                fuseTimer: 0,
+                fuseDur: 0.42 + idx * 0.04,
+                tilt: tilts[idx],
+                r: 18,
+                dmg: 56,
+                life: 2.5,
+                spin: 0,
+                idx,
+                color: '#f472b6'
+              });
             });
+          }
+        }
+      }
+
+      updateFinalUltimateBehavior(dt, game, opponent) {
+        const id = this.hero.id;
+        const t = this.stateTimer;
+        const d = this.fUltData || (this.fUltData = {});
+        this.ultTick += dt;
+
+        if (id === 'ironman') {
+          // Avengers 3 & 4 Mark 85 Nano Dorsal Back Laser Cannons: Deploy & Charge -> Converged Multi-Laser Annihilation
+          this.vx = 0;
+          this.vy = 0;
+          if (t < 2.08) {
+            this.y = lerp(this.y, GROUND_Y - 34, Math.min(1, dt * 9));
+          } else {
+            this.y = lerp(this.y, GROUND_Y, Math.min(1, dt * 10));
+          }
+
+          if (t >= 0.16 && !d.chargePlayed) {
+            d.chargePlayed = true;
+            sfx.laserCharge();
+          }
+
+          // Charging suction particles into the 6 dorsal nano pods
+          if (t >= 0.18 && t < 0.90 && Math.random() < 0.85) {
+            const ang = Math.random() * Math.PI * 2;
+            const rad = 55 + Math.random() * 45;
+            const px = this.x - this.facing * 24 + Math.cos(ang) * rad;
+            const py = this.y - 94 + Math.sin(ang) * rad;
+            game.particles.push({
+              x: px, y: py,
+              vx: (this.x - this.facing * 20 - px) * 5.5,
+              vy: (this.y - 94 - py) * 5.5,
+              r: 2.8,
+              color: Math.random() < 0.5 ? '#38bdf8' : '#fde047',
+              life: 0.18,
+              maxLife: 0.18
+            });
+          }
+
+          if (t >= 0.90 && !d.fireStarted) {
+            d.fireStarted = true;
+            this.ultTick = 0.1;
+            sfx.laserFire();
+            sfx.explosion();
+            game.shake = Math.max(game.shake, 22);
+            game.spawnShockwave(this.x + this.facing * 26, this.y - 92, '#38bdf8', 185, 8, 0.36);
+            game.spawnShockwave(this.x + this.facing * 26, this.y - 92, '#facc15', 135, 6, 0.28);
+          }
+
+          if (t >= 0.90 && t <= 2.06 && this.ultTick >= 0.10) {
+            this.ultTick = 0;
+            const isFinisher = t >= 1.95;
+            game.shake = Math.max(game.shake, isFinisher ? 24 : 13);
+            if (isFinisher) sfx.explosion();
+            else sfx.repulsor();
+
+            const beamRect = {
+              x: this.facing > 0 ? this.x - 10 : 0,
+              y: this.y - 168,
+              w: this.facing > 0 ? (STAGE_W - this.x + 20) : (this.x + 20),
+              h: 158
+            };
+            if (opponent && opponent.state !== 'ko' && rectsOverlap(beamRect, opponent.getHurtbox())) {
+              game.spawnParticles(opponent.x, opponent.y - 82, '#38bdf8', 12, 300);
+              if (isFinisher) {
+                game.spawnExplosion(opponent.x, opponent.y - 82, '#38bdf8', '#fde047', 175);
+              }
+              game.applyDamage(
+                this,
+                opponent,
+                isFinisher ? 86 : 37,
+                isFinisher ? 780 : 115,
+                true,
+                isFinisher ? 'MARK 85 BURST!' : 'NANO LASER!',
+                true,
+                {
+                  hitColor: isFinisher ? '#fde047' : '#38bdf8',
+                  launchVy: isFinisher ? -440 : -75,
+                  pushDir: this.facing
+                }
+              );
+            }
+          }
+        } else if (id === 'cap') {
+          // Captain America 5-Beat Combo:
+          // 1) Throw shield & sprint forward simultaneously
+          // 2) After shield hits opponent, kick opponent's head while catching shield one-handed
+          // 3) Spin & cleave downward with shield
+          // 4) Spin & shield-bash opponent flying!
+          d.shieldSpin += dt * 26;
+          const oppLive = opponent && opponent.state !== 'ko';
+          const targetOppX = oppLive ? opponent.x : clamp(this.x + this.facing * 260, 120, STAGE_W - 120);
+
+          if (t < 0.12) {
+            this.vx = 0;
+            d.shieldMode = 'hand';
+          } else if (t < 0.65) {
+            // Beat 1: Throw shield + sprint forward at the same time!
+            if (!d.shieldThrown) {
+              d.shieldThrown = true;
+              d.shieldMode = 'thrown';
+              d.shieldX = this.x + this.facing * 36;
+              d.shieldY = this.y - 88;
+              sfx.shield();
+            }
+
+            // Sprint toward opponent
+            const stopX = clamp(targetOppX - this.facing * 62, 60, STAGE_W - 60);
+            const distToStop = (stopX - this.x) * this.facing;
+            if (distToStop > 8) {
+              this.vx = this.facing * Math.min(680, Math.max(280, distToStop * 4.2));
+              this.walkPhase += dt * 26;
+              if (Math.random() < 0.55) this.addAfterimage('#1d4ed8');
+            } else {
+              this.vx = 0;
+              this.x = stopX;
+            }
+
+            // Flying shield movement & hit -> ricochet upward
+            if (!d.shieldHit) {
+              const aimY = oppLive ? opponent.y - 92 : GROUND_Y - 92;
+              d.shieldX += this.facing * 980 * dt;
+              d.shieldY = lerp(d.shieldY, aimY, Math.min(1, dt * 14));
+              const hitDist = Math.abs(d.shieldX - targetOppX);
+              if (hitDist < 46 || t >= 0.42 || d.shieldX <= 45 || d.shieldX >= STAGE_W - 45) {
+                d.shieldHit = true;
+                d.shieldMode = 'ricochet';
+                sfx.shield();
+                game.spawnShockwave(d.shieldX, d.shieldY, '#38bdf8', 78, 4.5, 0.22);
+                game.spawnParticles(d.shieldX, d.shieldY, '#facc15', 14, 240);
+                if (oppLive && Math.abs(d.shieldX - opponent.x) < 150) {
+                  opponent.vx = 0;
+                  game.applyDamage(this, opponent, 85, 40, true, 'SHIELD HIT!', true, { hitColor: '#38bdf8', hitstun: 0.6 });
+                }
+              }
+            } else {
+              // Ricochet hovering up ready for Cap's one-handed catch
+              const catchWorldX = this.x + this.facing * 16;
+              const catchWorldY = this.y - 142;
+              d.shieldX = lerp(d.shieldX, catchWorldX, Math.min(1, dt * 7));
+              d.shieldY = lerp(d.shieldY, catchWorldY, Math.min(1, dt * 8));
+            }
+          } else if (t < 1.16) {
+            // Beat 2: Kick opponent's head + catch shield one-handed simultaneously!
+            this.ignoreGravity = true;
+            this.vx = 0;
+            this.vy = 0;
+            if (oppLive && Math.abs(opponent.x - this.x) < 220) {
+              this.x = lerp(this.x, clamp(opponent.x - this.facing * 60, 56, STAGE_W - 56), Math.min(1, dt * 16));
+            }
+            const hopU = clamp((t - 0.65) / 0.51, 0, 1);
+            this.y = GROUND_Y - Math.sin(hopU * Math.PI) * 34;
+
+            if (t < 0.82 && d.shieldMode !== 'leftCatch') {
+              d.shieldX = lerp(d.shieldX, this.x + this.facing * 16, Math.min(1, dt * 18));
+              d.shieldY = lerp(d.shieldY, this.y - 138, Math.min(1, dt * 18));
+            }
+
+            if (t >= 0.82 && !d.kickHit) {
+              d.kickHit = true;
+              d.shieldMode = 'leftCatch';
+              sfx.shield();
+              sfx.heavyHit();
+              const kickX = this.x + this.facing * 56;
+              const kickY = this.y - 114;
+              game.shake = Math.max(game.shake, 14);
+              game.spawnShockwave(kickX, kickY, '#facc15', 86, 5, 0.24);
+              game.spawnParticles(kickX, kickY, '#ffffff', 16, 260);
+              if (oppLive && Math.abs(opponent.x - this.x) < 175) {
+                opponent.vx = 0;
+                game.applyDamage(this, opponent, 95, 45, true, 'HEAD KICK!', true, { hitColor: '#facc15', hitstun: 0.62 });
+              }
+            }
+          } else if (t < 1.74) {
+            // Beat 3: Spin around & downward overhead shield cleave!
+            this.ignoreGravity = false;
+            this.y = GROUND_Y;
+            this.vx = 0;
+            d.shieldMode = 'overheadSlash';
+
+            if (t >= 1.44 && !d.slashHit) {
+              d.slashHit = true;
+              sfx.shield();
+              sfx.diveImpact();
+              const slashX = this.x + this.facing * 54;
+              game.shake = Math.max(game.shake, 18);
+              game.spawnGroundCrack(slashX, 150, '#38bdf8');
+              game.spawnShockwave(slashX, this.y - 52, '#ef4444', 112, 6, 0.28);
+              game.spawnParticles(slashX, this.y - 52, '#38bdf8', 20, 300);
+              if (oppLive && Math.abs(opponent.x - this.x) < 185) {
+                opponent.x = clamp(this.x + this.facing * 64, 52, STAGE_W - 52);
+                game.applyDamage(this, opponent, 115, 55, true, 'SHIELD CLEAVE!', true, {
+                  hitColor: '#ef4444',
+                  launchVy: -150,
+                  hitstun: 0.6
+                });
+              }
+            }
+          } else {
+            // Beat 4: Final spin & shield bash launching opponent flying!
+            d.shieldMode = 'turnBash';
+            if (t < 1.96) {
+              this.vx = 0;
+            } else {
+              const burstDecay = clamp(1 - (t - 1.96) / 0.45, 0, 1);
+              this.vx = this.facing * 480 * burstDecay;
+              if (burstDecay > 0.35 && Math.random() < 0.6) this.addAfterimage('#ef4444');
+              if (!d.bashHit) {
+                d.bashHit = true;
+                sfx.heavyHit();
+                sfx.explosion();
+                sfx.shield();
+                const bashX = this.x + this.facing * 62;
+                const bashY = this.y - 82;
+                game.shake = Math.max(game.shake, 26);
+                game.hitstop = 0.16;
+                game.spawnExplosion(bashX, bashY, '#3b82f6', '#ef4444', 165);
+                game.spawnShockwave(bashX, bashY, '#ffffff', 190, 8, 0.36);
+                game.spawnParticles(bashX, bashY, '#facc15', 28, 420);
+                if (oppLive && Math.abs(opponent.x - this.x) < 195) {
+                  game.applyDamage(this, opponent, 155, 880, true, 'AVENGERS BASH!', true, {
+                    hitColor: '#38bdf8',
+                    launchVy: -500,
+                    pushDir: this.facing
+                  });
+                }
+              }
+            }
+          }
+        } else if (id === 'thor') {
+          // Thor Ragnarok Thunderfall:
+          // 1) Attract lightning bolts from all around onto himself
+          // 2) Fly into the sky and slam downward with Mjolnir
+          // 3) Lightning strikes the opponent from all directions (四面八方)!
+          this.vx = 0;
+          this.vy = 0;
+          const oppLive = opponent && opponent.state !== 'ko';
+
+          if (t < 0.86) {
+            // Phase 1: Attract lightning bolts to Thor's raised Mjolnir
+            if (this.ultTick >= 0.10) {
+              this.ultTick = 0;
+              sfx.thunder();
+              game.shake = Math.max(game.shake, 10);
+              const targetX = this.x + this.facing * 8;
+              const targetY = this.y - 156;
+              const sources = [
+                { x: clamp(this.x + (Math.random() - 0.5) * 480, 20, STAGE_W - 20), y: 0 },
+                { x: Math.random() < 0.5 ? 0 : STAGE_W, y: 40 + Math.random() * 340 },
+                { x: clamp(this.x + (Math.random() < 0.5 ? -320 : 320), 10, STAGE_W - 10), y: 20 + Math.random() * 160 }
+              ];
+              for (const src of sources) {
+                game.spawnDirectedLightning(src.x, src.y, targetX, targetY, '#38bdf8', 24, 0.20);
+              }
+              game.spawnShockwave(targetX, targetY, '#7dd3fc', 75, 4, 0.2);
+              game.spawnParticles(targetX, targetY, '#e0f2fe', 10, 220);
+            }
+          } else if (t < 1.22) {
+            // Phase 2A: Fly high up into the sky
+            if (this.ultStep === 0) {
+              this.ultStep = 1;
+              sfx.jump();
+              sfx.thunder();
+            }
+            const u = clamp((t - 0.86) / 0.36, 0, 1);
+            const hoverX = oppLive ? clamp(opponent.x - this.facing * 36, 90, STAGE_W - 90) : this.x;
+            this.x = lerp(this.x, hoverX, Math.min(1, dt * 7));
+            this.y = lerp(GROUND_Y, 140, 1 - Math.pow(1 - u, 2));
+            if (Math.random() < 0.6) this.addAfterimage('#38bdf8');
+          } else if (t < 1.50) {
+            // Phase 2B: Slam down with Mjolnir!
+            const u = clamp((t - 1.22) / 0.26, 0, 1);
+            const slamX = oppLive ? clamp(opponent.x - this.facing * 26, 80, STAGE_W - 80) : this.x;
+            this.x = lerp(this.x, slamX, Math.min(1, dt * 10));
+            this.y = lerp(140, GROUND_Y, u * u);
+            this.addAfterimage('#7dd3fc');
+
+            if (t >= 1.47 && !d.slammed) {
+              d.slammed = true;
+              this.y = GROUND_Y;
+              this.ultTick = 0.1;
+              sfx.diveImpact();
+              sfx.thunder();
+              const hx = this.x + this.facing * 28;
+              game.shake = Math.max(game.shake, 26);
+              game.spawnLightning(hx, '#38bdf8', 46, 0.38);
+              game.spawnGroundCrack(hx, 230, '#38bdf8');
+              game.spawnShockwave(hx, GROUND_Y - 8, '#38bdf8', 210, 9, 0.38);
+              game.spawnParticles(hx, GROUND_Y - 10, '#e0f2fe', 30, 390);
+              if (oppLive && Math.abs(opponent.x - hx) < 225) {
+                game.applyDamage(this, opponent, 175, 90, true, 'MJOLNIR SLAM!', true, {
+                  hitColor: '#38bdf8',
+                  launchVy: -270
+                });
+              }
+            }
+          } else {
+            // Phase 3: Omnidirectional lightning bolts (四面八方) converging onto the opponent!
+            this.y = GROUND_Y;
+            if (t <= 2.36 && this.ultTick >= 0.10 && d.boltWave < 8) {
+              this.ultTick = 0;
+              d.boltWave++;
+              const isLast = d.boltWave >= 8;
+              const ox = oppLive ? opponent.x : clamp(this.x + this.facing * 180, 100, STAGE_W - 100);
+              const oy = oppLive ? opponent.y - 72 : GROUND_Y - 72;
+
+              sfx.thunder();
+              game.shake = Math.max(game.shake, isLast ? 26 : 16);
+
+              // 6 bolts surrounding 360 degrees (top, bottom-left, bottom-right, left, right, diagonals)
+              const baseAngle = d.boltWave * 0.48;
+              for (let k = 0; k < 6; k++) {
+                const ang = baseAngle + (k * Math.PI * 2) / 6;
+                const dist = 360 + (k % 2) * 110;
+                const sx = clamp(ox + Math.cos(ang) * dist, 0, STAGE_W);
+                const sy = clamp(oy + Math.sin(ang) * dist, 0, STAGE_H - 10);
+                game.spawnDirectedLightning(sx, sy, ox, oy, k % 2 === 0 ? '#38bdf8' : '#e0f2fe', isLast ? 32 : 22, 0.22);
+              }
+              game.spawnShockwave(ox, oy, '#38bdf8', isLast ? 190 : 105, isLast ? 8 : 5, 0.26);
+              game.spawnParticles(ox, oy, '#7dd3fc', isLast ? 28 : 12, 340);
+              if (isLast) {
+                game.spawnExplosion(ox, oy, '#38bdf8', '#e0f2fe', 170);
+              }
+
+              if (oppLive) {
+                if (!isLast) {
+                  opponent.vx *= 0.15;
+                  opponent.vy = -55;
+                }
+                game.applyDamage(
+                  this,
+                  opponent,
+                  isLast ? 65 : 31,
+                  isLast ? 660 : 35,
+                  true,
+                  isLast ? 'RAGNAROK!' : 'OMNI THUNDER!',
+                  true,
+                  {
+                    hitColor: '#7dd3fc',
+                    launchVy: isLast ? -480 : -85
+                  }
+                );
+              }
+            }
+          }
+        } else if (id === 'spiderman') {
+          // Spider-Man Amazing Web Meteor:
+          // 1) Shoot web straight into the sky
+          // 2) Leap & swing to opponent
+          // 3) Orbit around opponent wrapping them in a spider-silk cocoon
+          // 4) Leap high into the sky & slam fist downward!
+          this.vx = 0;
+          this.vy = 0;
+          const oppLive = opponent && opponent.state !== 'ko';
+          if (oppLive) d.targetX = opponent.x;
+
+          if (t < 0.36) {
+            // Phase 1: Shoot web line into the sky
+            if (t >= 0.06 && !d.webShot) {
+              d.webShot = true;
+              sfx.web();
+              game.spawnParticles(d.anchorX, 12, '#ffffff', 10, 160);
+            }
+          } else if (t < 0.80) {
+            // Phase 2: Leap & swing on sky web line to opponent
+            const u = clamp((t - 0.36) / 0.44, 0, 1);
+            const destX = clamp(d.targetX - this.facing * 78, 60, STAGE_W - 60);
+            this.x = lerp(d.startX, destX, u);
+            this.y = lerp(GROUND_Y - 18, GROUND_Y - 78, u) - Math.sin(u * Math.PI) * 130;
+            if (Math.random() < 0.65) this.addAfterimage(u < 0.5 ? '#dc2626' : '#1d4ed8');
+          } else if (t < 1.72) {
+            // Phase 3: Circle around opponent & wrap them in a spider-web cocoon
+            const u = clamp((t - 0.80) / 0.92, 0, 1);
+            const cx = d.targetX;
+            const cy = oppLive ? clamp(opponent.y - 72, 180, GROUND_Y - 72) : GROUND_Y - 72;
+            const angle = u * Math.PI * 2 * 3.5;
+            d.orbitAngle = angle;
+            this.x = clamp(cx + Math.cos(angle) * 92, 50, STAGE_W - 50);
+            this.y = clamp(cy + Math.sin(angle) * 44 + 54, 150, GROUND_Y);
+            this.facing = cx >= this.x ? 1 : -1;
+            if (Math.random() < 0.7) this.addAfterimage('#dc2626');
+
+            if (oppLive) {
+              opponent.vx *= 0.1;
+              opponent.vy = Math.min(0, opponent.vy * 0.2);
+              opponent.webSlowTimer = 3.5;
+              opponent.webCocoonProgress = clamp(u * 1.15, 0.18, 1);
+              opponent.webCocoonTimer = 1.15;
+            }
+
+            if (this.ultTick >= 0.14) {
+              this.ultTick = 0;
+              sfx.web();
+              game.spawnParticles(cx, cy, '#ffffff', 9, 190);
+              if (oppLive) {
+                game.applyDamage(this, opponent, 26, 12, false, 'WEB WRAP!', true, {
+                  hitColor: '#ffffff',
+                  hitstun: 0.5
+                });
+              }
+            }
+          } else if (t < 2.12) {
+            // Phase 4: Leap high into the sky directly above cocooned opponent
+            if (!d.jumpSkyDone) {
+              d.jumpSkyDone = true;
+              sfx.jump();
+              sfx.web();
+            }
+            const u = clamp((t - 1.72) / 0.40, 0, 1);
+            const ease = 1 - Math.pow(1 - u, 2);
+            this.x = lerp(this.x, d.targetX, Math.min(1, dt * 12));
+            this.y = lerp(GROUND_Y - 80, 112, ease);
+            if (oppLive) {
+              opponent.vx = 0;
+              opponent.webCocoonTimer = 0.6;
+              opponent.webCocoonProgress = 1;
+            }
+          } else if (t < 2.34) {
+            // Phase 5A: Plunge straight down fist-first!
+            const u = clamp((t - 2.12) / 0.20, 0, 1);
+            this.x = lerp(this.x, d.targetX, Math.min(1, dt * 16));
+            this.y = lerp(112, GROUND_Y, u * u);
+            this.addAfterimage('#dc2626');
+
+            if (t >= 2.30 && !d.hitMeteor) {
+              d.hitMeteor = true;
+              this.y = GROUND_Y;
+              sfx.diveImpact();
+              sfx.explosion();
+              game.shake = Math.max(game.shake, 26);
+              game.hitstop = 0.16;
+              game.spawnExplosion(this.x, GROUND_Y - 46, '#dc2626', '#ffffff', 175);
+              game.spawnGroundCrack(this.x, 200, '#ef4444');
+              game.spawnShockwave(this.x, GROUND_Y - 10, '#ffffff', 200, 8, 0.36);
+              game.spawnParticles(this.x, GROUND_Y - 50, '#ffffff', 32, 420);
+              game.spawnParticles(this.x, GROUND_Y - 40, '#ef4444', 24, 360);
+              if (oppLive) {
+                opponent.webCocoonProgress = 0;
+                opponent.webCocoonTimer = 0;
+                if (Math.abs(opponent.x - this.x) < 195) {
+                  game.applyDamage(this, opponent, 285, 640, true, 'WEB METEOR SMASH!', true, {
+                    hitColor: '#ef4444',
+                    launchVy: -500
+                  });
+                }
+              }
+            }
+          } else {
+            // Phase 5B: Superhero landing recovery
+            this.y = GROUND_Y;
+          }
+        } else if (id === 'antman') {
+          // Ant-Man Quantum Blindside Punch:
+          // 1) Shrink down to microscopic size
+          // 2) A giant '?' appears above the confused opponent's head
+          // 3) Ant-Man suddenly materializes right behind opponent's back
+          // 4) Unleashes a devastating Pym mega-punch sending opponent flying!
+          const oppLive = opponent && opponent.state !== 'ko';
+
+          if (t < 0.46) {
+            // Phase 1: Shrink to minimum size & vanish
+            this.vx = 0;
+            if (!d.shrunk) {
+              d.shrunk = true;
+              this.targetPymScale = 0.05;
+              sfx.pymShrink();
+              game.spawnShockwave(this.x, this.y - 68, '#ef4444', 85, 5, 0.25);
+              game.spawnShockwave(this.x, this.y - 68, '#38bdf8', 55, 3.5, 0.2);
+              game.spawnParticles(this.x, this.y - 68, '#ef4444', 18, 220);
+            }
+            if (t >= 0.38) {
+              this.stealthHidden = true;
+            }
+          } else if (t < 1.28) {
+            // Phase 2: Opponent has a '?' above their head!
+            this.vx = 0;
+            this.stealthHidden = true;
+            if (!d.questionShown) {
+              d.questionShown = true;
+              sfx.questionPop();
+              if (oppLive) {
+                opponent.questionMarkTimer = 0.86;
+                opponent.vx *= 0.15;
+              }
+            }
+          } else if (t < 1.58) {
+            // Phase 3: Suddenly appear behind the opponent & wind up fist!
+            if (!d.appearedBehind) {
+              d.appearedBehind = true;
+              this.stealthHidden = false;
+              this.ignoreGravity = true;
+              this.vy = 0;
+              if (oppLive) {
+                const oppFace = opponent.facing || (opponent.x >= STAGE_W * 0.5 ? -1 : 1);
+                let behindX = opponent.x - oppFace * 74;
+                if (behindX < 62) {
+                  opponent.x = Math.max(opponent.x, 136);
+                  behindX = opponent.x - 74;
+                } else if (behindX > STAGE_W - 62) {
+                  opponent.x = Math.min(opponent.x, STAGE_W - 136);
+                  behindX = opponent.x + 74;
+                }
+                this.x = clamp(behindX, 56, STAGE_W - 56);
+                this.y = opponent.y;
+                this.facing = opponent.x >= this.x ? 1 : -1;
+              }
+              this.pymScale = 0.08;
+              this.targetPymScale = 1.22;
+              sfx.pymShrink();
+              game.spawnShockwave(this.x, this.y - 78, '#38bdf8', 92, 5, 0.24);
+              game.spawnParticles(this.x, this.y - 78, '#ef4444', 20, 260);
+            }
+            this.vx = 0;
+          } else {
+            // Phase 4: Devastating full-power Pym punch sending opponent flying!
+            if (!d.punched) {
+              d.punched = true;
+              this.vx = this.facing * 260;
+              sfx.heavyHit();
+              sfx.giantStomp();
+              sfx.explosion();
+              const hitX = this.x + this.facing * 60;
+              const hitY = this.y - 88;
+              game.shake = Math.max(game.shake, 28);
+              game.hitstop = 0.18;
+              game.spawnExplosion(hitX, hitY, '#ef4444', '#38bdf8', 175);
+              game.spawnShockwave(hitX, hitY, '#ef4444', 200, 9, 0.36);
+              game.spawnParticles(hitX, hitY, '#ef4444', 32, 430);
+              if (oppLive) {
+                opponent.questionMarkTimer = 0;
+                if (Math.abs(opponent.x - this.x) < 195 && Math.abs(opponent.y - this.y) < 170) {
+                  game.applyDamage(this, opponent, 445, 920, true, 'QUANTUM BLINDSIDE!', true, {
+                    hitColor: '#ef4444',
+                    launchVy: -520,
+                    pushDir: this.facing,
+                    hitstun: 0.58
+                  });
+                }
+              }
+            }
+            this.vx *= Math.pow(0.03, dt);
+            if (t >= 1.88) {
+              this.ignoreGravity = false;
+              this.targetPymScale = 1;
+            }
+          }
+        } else if (id === 'gambit') {
+          // Gambit Royal Flush Finale:
+          // 1) Card-spring riffle windup (拉牌前搖動作) between both hands
+          // 2) Rapid Royal Flush kinetic card barrage
+          // 3) Final Giant Charged Ace triggers a colossal Mega-Explosion on the hit target!
+          this.vx = 0;
+          const oppLive = opponent && opponent.state !== 'ko';
+
+          if (t < 0.72) {
+            // Phase 1: Card-pulling accordion riffle windup
+            d.riffleTick += dt;
+            if (d.riffleTick >= 0.10) {
+              d.riffleTick = 0;
+              sfx.cardRiffle();
+              game.spawnParticles(this.x + this.facing * 20, this.y - 94, '#f472b6', 5, 130);
+            }
+          } else if (t < 1.82) {
+            // Phase 2: Rapid kinetic card barrage
+            if (this.ultTick >= 0.09) {
+              this.ultTick = 0;
+              d.cardsThrown++;
+              sfx.cardThrow();
+              const aimAngle = oppLive
+                ? Math.atan2((opponent.y - 78) - (this.y - 90), Math.abs(opponent.x - this.x) || 200)
+                : 0;
+              const spread = clamp(aimAngle, -0.35, 0.35) + (Math.random() - 0.5) * 0.28;
+              const spd = 920;
+              game.projectiles.push({
+                owner: this,
+                type: 'card',
+                isUlt: true,
+                x: this.x + this.facing * 46,
+                y: this.y - 90 + (Math.random() - 0.5) * 28,
+                vx: Math.cos(spread) * spd * this.facing,
+                vy: Math.sin(spread) * spd,
+                r: 20,
+                dmg: 23,
+                life: 1.4,
+                spin: 0,
+                color: '#f472b6'
+              });
+            }
+          } else {
+            // Phase 3: Wind up & throw the Final Giant Royal Ace -> Mega-Explosion on hit target!
+            if (!d.chargeAceDone) {
+              d.chargeAceDone = true;
+              game.spawnShockwave(this.x + this.facing * 12, this.y - 98, '#fde047', 85, 5, 0.24);
+              game.spawnParticles(this.x + this.facing * 12, this.y - 98, '#ec4899', 18, 220);
+            }
+            if (t >= 1.98 && !d.finalAceThrown) {
+              d.finalAceThrown = true;
+              sfx.cardThrow();
+              sfx.ultimate();
+              const startX = this.x + this.facing * 48;
+              const startY = this.y - 92;
+              let vx = this.facing * 1040;
+              let vy = 0;
+              if (oppLive) {
+                const dx = opponent.x - startX;
+                const dy = (opponent.y - 78) - startY;
+                const dist = Math.hypot(dx, dy) || 1;
+                vx = (dx / dist) * 1040;
+                vy = (dy / dist) * 1040;
+              }
+              game.projectiles.push({
+                owner: this,
+                type: 'final_ace',
+                isUlt: true,
+                x: startX,
+                y: startY,
+                vx,
+                vy,
+                r: 28,
+                dmg: 195,
+                life: 1.6,
+                spin: 0,
+                color: '#fde047'
+              });
+            }
           }
         }
       }
 
       applyPhysics(dt, game) {
         const wasAirborne = !this.isGrounded();
-        this.vy += GRAVITY * dt;
+        if (!this.ignoreGravity) {
+          this.vy += GRAVITY * dt;
+        }
         this.x += this.vx * dt;
         this.y += this.vy * dt;
 
         // Smooth scale spring & Pym Particle scale interpolation
         this.scaleX = lerp(this.scaleX, 1, Math.min(1, dt * 12));
         this.scaleY = lerp(this.scaleY, 1, Math.min(1, dt * 12));
-        this.pymScale = lerp(this.pymScale, this.targetPymScale, Math.min(1, dt * 11));
+        const pymRate = (this.state === 'finalUltimate' && this.hero.id === 'antman') ? 18 : 11;
+        this.pymScale = lerp(this.pymScale, this.targetPymScale, Math.min(1, dt * pymRate));
 
         if (this.y >= GROUND_Y) {
           this.y = GROUND_Y;
@@ -1873,7 +2699,7 @@
           this.vy = 0;
         }
 
-        const margin = 48 * this.getScale();
+        const margin = 48 * clamp(this.getScale(), 0.65, 2.0);
         this.x = clamp(this.x, margin, STAGE_W - margin);
       }
 
@@ -2076,6 +2902,190 @@
             p.lHandX = 42; p.lHandY = -94;
             p.rHandX = 50; p.rHandY = -88;
           }
+        } else if (this.state === 'finalUltimate') {
+          const ft = this.stateTimer;
+          if (id === 'ironman') {
+            p.hipY = -58;
+            p.lFootX = -16; p.lFootY = -10;
+            p.rFootX = 14; p.rFootY = -16;
+            if (ft < 0.90) {
+              p.lean = -0.06;
+              p.lHandX = -12; p.lHandY = -98;
+              p.rHandX = 28; p.rHandY = -96;
+            } else {
+              p.lean = 0.16;
+              p.shoulderX = 8; p.headX = 12;
+              p.lHandX = 44; p.lHandY = -96;
+              p.rHandX = 54; p.rHandY = -88;
+            }
+          } else if (id === 'cap') {
+            if (ft < 0.12) {
+              p.lean = -0.18;
+              p.rHandX = -22; p.rHandY = -92;
+              p.lHandX = 24; p.lHandY = -86;
+            } else if (ft < 0.65) {
+              const w = Math.sin(this.walkPhase);
+              const c = Math.cos(this.walkPhase);
+              p.lean = 0.32;
+              p.hipY = -50 - Math.abs(c) * 4;
+              p.shoulderX = 16; p.shoulderY = -92 - Math.abs(c) * 4;
+              p.headX = 22; p.headY = -114 - Math.abs(c) * 4;
+              p.lFootX = w * 30; p.lFootY = Math.min(0, -c * 16);
+              p.rFootX = -w * 30; p.rFootY = Math.min(0, c * 16);
+              p.lHandX = -w * 24; p.lHandY = -74;
+              p.rHandX = 16 + w * 24; p.rHandY = -78;
+            } else if (ft < 1.16) {
+              // High kick to opponent's head + left hand catching shield!
+              p.lean = -0.24;
+              p.hipY = -58; p.shoulderX = -8; p.headX = -4;
+              p.lFootX = -10; p.lFootY = 0;
+              p.rFootX = 58; p.rFootY = -114;
+              p.lHandX = 16; p.lHandY = -138;
+              p.rHandX = -22; p.rHandY = -82;
+            } else if (ft < 1.74) {
+              // Spin & overhead downward shield cleave
+              if (ft < 1.38) {
+                p.lean = -0.16;
+                p.rHandX = 10; p.rHandY = -152;
+                p.lHandX = -18; p.lHandY = -98;
+              } else {
+                const u = clamp((ft - 1.38) / 0.16, 0, 1);
+                p.lean = lerp(-0.16, 0.32, u);
+                p.shoulderX = lerp(0, 16, u);
+                p.headX = lerp(2, 22, u);
+                p.rHandX = lerp(10, 54, u);
+                p.rHandY = lerp(-152, -28, u);
+                p.lHandX = -20; p.lHandY = -82;
+                p.rFootX = 26; p.lFootX = -24;
+              }
+            } else if (ft < 1.96) {
+              // Pivot spin & coil back
+              p.lean = -0.26;
+              p.shoulderX = -12; p.headX = -14;
+              p.rHandX = -14; p.rHandY = -86;
+              p.lHandX = -24; p.lHandY = -80;
+            } else {
+              // Explosive shield bash launching opponent
+              p.lean = 0.40;
+              p.hipY = -48; p.shoulderX = 20; p.shoulderY = -84; p.headX = 26; p.headY = -104;
+              p.lFootX = -32; p.rFootX = 24;
+              p.lHandX = 36; p.lHandY = -82;
+              p.rHandX = 58; p.rHandY = -82;
+            }
+          } else if (id === 'thor') {
+            if (ft < 0.86) {
+              p.lean = -0.08;
+              p.headY = -124;
+              p.rHandX = 8; p.rHandY = -158;
+              p.lHandX = -20; p.lHandY = -108;
+              p.lFootX = -22; p.rFootX = 22;
+            } else if (ft < 1.22) {
+              p.lean = -0.12;
+              p.hipY = -62;
+              p.lFootX = -14; p.lFootY = -16;
+              p.rFootX = 16; p.rFootY = -26;
+              p.rHandX = 10; p.rHandY = -160;
+              p.lHandX = 2; p.lHandY = -148;
+            } else if (ft < 1.48) {
+              p.lean = 0.42;
+              p.shoulderX = 18; p.headX = 24;
+              p.rHandX = 46; p.rHandY = -36;
+              p.lHandX = 34; p.lHandY = -44;
+              p.lFootX = -24; p.lFootY = -24;
+              p.rFootX = 6; p.rFootY = -14;
+            } else {
+              p.lean = 0.28;
+              p.hipY = -42; p.shoulderX = 14; p.shoulderY = -78; p.headX = 18; p.headY = -98;
+              p.lFootX = -26; p.rFootX = 22;
+              p.rHandX = 32; p.rHandY = -18;
+              p.lHandX = -18; p.lHandY = -92;
+            }
+          } else if (id === 'spiderman') {
+            if (ft < 0.36) {
+              p.lean = -0.14;
+              p.hipY = -48; p.headY = -114;
+              p.rHandX = 12; p.rHandY = -154;
+              p.lHandX = -20; p.lHandY = -76;
+            } else if (ft < 0.80) {
+              p.lean = 0.32;
+              p.hipY = -60;
+              p.rHandX = 18; p.rHandY = -146;
+              p.lHandX = -22; p.lHandY = -92;
+              p.lFootX = -26; p.lFootY = -18;
+              p.rFootX = 26; p.rFootY = -28;
+            } else if (ft < 1.72) {
+              p.lean = 0.26;
+              p.hipY = -58;
+              p.lHandX = 38; p.lHandY = -96;
+              p.rHandX = 48; p.rHandY = -84;
+              p.lFootX = -22; p.lFootY = -18;
+              p.rFootX = 20; p.rFootY = -26;
+            } else if (ft < 2.12) {
+              p.lean = -0.18;
+              p.hipY = -62;
+              p.rHandX = -16; p.rHandY = -148;
+              p.lHandX = 24; p.lHandY = -86;
+              p.lFootX = -16; p.lFootY = -18;
+              p.rFootX = 22; p.rFootY = -28;
+            } else if (ft < 2.34) {
+              p.lean = 0.48;
+              p.hipY = -54; p.shoulderX = 20; p.shoulderY = -84; p.headX = 26; p.headY = -102;
+              p.rHandX = 44; p.rHandY = -8;
+              p.lHandX = -18; p.lHandY = -98;
+              p.lFootX = -28; p.lFootY = -34;
+              p.rFootX = -8; p.rFootY = -24;
+            } else {
+              p.lean = 0.34;
+              p.hipY = -36; p.shoulderX = 14; p.shoulderY = -68; p.headX = 18; p.headY = -88;
+              p.lFootX = -28; p.rFootX = 22;
+              p.rHandX = 26; p.rHandY = -4;
+              p.lHandX = -22; p.lHandY = -62;
+            }
+          } else if (id === 'antman') {
+            if (ft < 1.28) {
+              p.hipY = -48;
+              p.lHandX = 16; p.lHandY = -96;
+              p.rHandX = 22; p.rHandY = -92;
+            } else if (ft < 1.58) {
+              p.lean = -0.28;
+              p.shoulderX = -14; p.headX = -10;
+              p.lFootX = -26; p.rFootX = 22;
+              p.lHandX = 32; p.lHandY = -94;
+              p.rHandX = -30; p.rHandY = -88;
+            } else {
+              p.lean = 0.36;
+              p.shoulderX = 18; p.headX = 22;
+              p.lFootX = -30; p.rFootX = 26;
+              p.lHandX = -22; p.lHandY = -82;
+              p.rHandX = 68; p.rHandY = -90;
+            }
+          } else if (id === 'gambit') {
+            if (ft < 0.72) {
+              // Two-handed card spring riffle windup (拉牌前搖動作)
+              const pull = 0.5 + 0.5 * Math.sin(ft * 11.5);
+              p.lean = -0.06;
+              p.lHandX = lerp(8, -18, pull);
+              p.lHandY = lerp(-90, -112, pull);
+              p.rHandX = lerp(22, 48, pull);
+              p.rHandY = lerp(-90, -78, pull);
+            } else if (ft < 1.82) {
+              const flick = Math.sin((ft - 0.72) * 35);
+              p.lean = 0.18;
+              p.lHandX = -14; p.lHandY = -86;
+              p.rHandX = 34 + flick * 22;
+              p.rHandY = -92 + flick * 6;
+            } else if (ft < 1.98) {
+              p.lean = -0.24;
+              p.shoulderX = -10; p.headX = -12;
+              p.lHandX = 28; p.lHandY = -92;
+              p.rHandX = -26; p.rHandY = -106;
+            } else {
+              p.lean = 0.30;
+              p.shoulderX = 16; p.headX = 20;
+              p.lHandX = -22; p.lHandY = -80;
+              p.rHandX = 60; p.rHandY = -90;
+            }
+          }
         }
 
         return p;
@@ -2104,6 +3114,19 @@
         ctx.stroke();
       }
 
+      drawCapShieldGlyph(ctx, radius = 20) {
+        ctx.fillStyle = '#dc2626';
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(0, 0, radius * 0.7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.arc(0, 0, radius * 0.475, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1d4ed8';
+        ctx.beginPath(); ctx.arc(0, 0, radius * 0.3, 0, Math.PI * 2); ctx.fill();
+      }
+
       draw(ctx, time) {
         // Draw motion afterimages
         for (const img of this.afterimages) {
@@ -2118,8 +3141,15 @@
           ctx.restore();
         }
 
+        if (this.stealthHidden) return;
+
         const scale = this.getScale();
         const p = this.computeArticulatedPose();
+        const h = this.hero;
+        const id = h.id;
+        const capMode = (id === 'cap' && this.state === 'finalUltimate' && this.fUltData)
+          ? this.fUltData.shieldMode
+          : 'hand';
 
         // Ground shadow
         const heightFactor = clamp(1 - (GROUND_Y - this.y) / 380, 0.25, 1);
@@ -2138,11 +3168,55 @@
           ctx.globalAlpha = Math.sin(time * 36) > 0 ? 0.52 : 0.92;
         }
 
-        const h = this.hero;
-        const id = h.id;
         const flash = this.hitFlash > 0.35;
         const bodyCol = flash ? '#ffffff' : h.primary;
         const secCol = flash ? '#ffffff' : h.secondary;
+
+        // Iron Man Avengers 3/4 Mark 85 Floating Dorsal Nano Laser Cannons (drawn behind back!)
+        if (id === 'ironman' && this.state === 'finalUltimate') {
+          const ft = this.stateTimer;
+          const deploy = ft < 0.32 ? (ft / 0.32) : (ft > 2.08 ? clamp((2.40 - ft) / 0.30, 0, 1) : 1);
+          const podCoords = [
+            { x: -12, y: -152, ang: -0.06 },
+            { x: -28, y: -130, ang: -0.03 },
+            { x: -38, y: -104, ang: 0 },
+            { x: -38, y: -78, ang: 0.02 },
+            { x: -28, y: -54, ang: 0.04 },
+            { x: -12, y: -34, ang: 0.07 }
+          ];
+          for (let idx = 0; idx < podCoords.length; idx++) {
+            const pc = podCoords[idx];
+            const px = lerp(0, pc.x, deploy);
+            const py = lerp(-92, pc.y, deploy);
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(pc.ang);
+            // Mechanical gold nano-wing fin
+            ctx.fillStyle = '#facc15';
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-16, -7);
+            ctx.lineTo(14, -4);
+            ctx.lineTo(16, 4);
+            ctx.lineTo(-14, 7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Red Mark 85 cannon housing
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.roundRect(-10, -5, 24, 10, 3);
+            ctx.fill();
+            ctx.stroke();
+            // Glowing cyan Arc emitter core
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(13, 0, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
 
         // Thor red cape / Gambit brown trenchcoat flowing behind torso
         if (!flash && (id === 'thor' || id === 'gambit')) {
@@ -2159,8 +3233,20 @@
           ctx.stroke();
         }
 
-        // Iron Man foot thrusters when hovering/jumping/heavy
-        if (id === 'ironman' && (!this.isGrounded() || this.state === 'idle' || this.state === 'heavy')) {
+        // Gambit Bo Staff slung on back during 2-handed Card Riffle windup
+        if (id === 'gambit' && this.state === 'finalUltimate' && this.stateTimer < 0.72) {
+          ctx.save();
+          ctx.translate(p.shoulderX - 6, p.shoulderY + 18);
+          ctx.rotate(-0.85);
+          ctx.strokeStyle = '#000'; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(-48, 0); ctx.lineTo(54, 0); ctx.stroke();
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(-48, 0); ctx.lineTo(54, 0); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Iron Man foot thrusters when hovering/jumping/heavy/finalUltimate
+        if (id === 'ironman' && (!this.isGrounded() || this.state === 'idle' || this.state === 'heavy' || this.state === 'finalUltimate')) {
           const fl = 10 + Math.sin(time * 40) * 5;
           ctx.fillStyle = '#38bdf8';
           ctx.beginPath();
@@ -2178,6 +3264,14 @@
         // Back leg & back arm
         this.drawLimb(ctx, p.hipX - 4, p.hipY, p.lFootX, p.lFootY, p.lKneeBend, 12, secCol);
         this.drawLimb(ctx, p.shoulderX - 6, p.shoulderY + 4, p.lHandX, p.lHandY, p.lElbowBend, 10, bodyCol);
+
+        // Captain America one-handed left-hand shield catch during head kick!
+        if (id === 'cap' && capMode === 'leftCatch') {
+          ctx.save();
+          ctx.translate(p.lHandX, p.lHandY);
+          this.drawCapShieldGlyph(ctx, 20);
+          ctx.restore();
+        }
 
         // Torso
         ctx.save();
@@ -2280,25 +3374,34 @@
 
         // Hero-specific held weapons/props
         if (id === 'cap') {
-          ctx.save();
-          ctx.translate(p.rHandX + 4, p.rHandY);
-          ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
+          if (capMode === 'hand' || capMode === 'turnBash') {
+            ctx.save();
+            ctx.translate(p.rHandX + 4, p.rHandY);
+            this.drawCapShieldGlyph(ctx, 20);
+            ctx.restore();
+          } else if (capMode === 'overheadSlash') {
+            // Edge-angled Vibranium shield cleaving vertically
+            ctx.save();
+            ctx.translate(p.rHandX + 4, p.rHandY);
+            ctx.rotate(0.45);
+            ctx.scale(0.48, 1.08);
+            this.drawCapShieldGlyph(ctx, 22);
+            ctx.restore();
+          }
         } else if (id === 'thor' && !this.hammerOut) {
           ctx.save();
           ctx.translate(p.rHandX, p.rHandY);
-          const angle = this.state === 'heavy' || this.state === 'light' || this.state === 'airLight' ? 0.55 : -0.35;
+          let angle = this.state === 'heavy' || this.state === 'light' || this.state === 'airLight' ? 0.55 : -0.35;
+          if (this.state === 'finalUltimate') {
+            angle = this.stateTimer < 1.22 ? 0 : 1.25;
+          }
           ctx.rotate(angle);
           ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
           ctx.fillRect(-3, -10, 6, 28); ctx.strokeRect(-3, -10, 6, 28);
           ctx.fillStyle = '#cbd5e1';
           ctx.fillRect(-15, -24, 30, 16); ctx.strokeRect(-15, -24, 30, 16);
           ctx.restore();
-        } else if (id === 'gambit') {
+        } else if (id === 'gambit' && !(this.state === 'finalUltimate' && this.stateTimer < 0.72)) {
           // Metallic Bo Staff with kinetic pink tips
           ctx.save();
           ctx.translate(p.rHandX, p.rHandY);
@@ -2317,6 +3420,34 @@
         // Draw Attack Slash / Energy VFX & Block Shield
         this.drawHeroAttackVFX(ctx, p, time);
 
+        // Spider-Silk Cocoon Wrapping (when wrapped by Spider-Man's Final Ultimate!)
+        if (this.webCocoonTimer > 0 && this.webCocoonProgress > 0) {
+          const prog = clamp(this.webCocoonProgress, 0, 1);
+          const bandCount = Math.max(2, Math.floor(prog * 8));
+          ctx.save();
+          // Outer translucent silk mummy shell
+          ctx.fillStyle = `rgba(248, 250, 252, ${0.42 + prog * 0.44})`;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(2, -62, 27 * (0.7 + prog * 0.3), 50 * prog, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Crisscrossing white spider-silk wrap bands
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4.5;
+          for (let i = 0; i < bandCount; i++) {
+            const by = -20 - i * 11.5;
+            const tilt = (i % 2 === 0 ? 1 : -1) * 5;
+            ctx.beginPath();
+            ctx.moveTo(-24, by - tilt);
+            ctx.quadraticCurveTo(2, by + 3, 26, by + tilt);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
         // Web slow indicator
         if (this.webSlowTimer > 0) {
           ctx.strokeStyle = 'rgba(255,255,255,0.85)';
@@ -2328,6 +3459,96 @@
         }
 
         ctx.restore();
+
+        // ---------------- WORLD-SPACE UNFLIPPED PROPS & OVERLAYS ----------------
+        // 1) Captain America's thrown / ricocheting Vibranium shield in world space
+        if (id === 'cap' && this.state === 'finalUltimate' && this.fUltData && (capMode === 'thrown' || capMode === 'ricochet')) {
+          ctx.save();
+          ctx.translate(this.fUltData.shieldX, this.fUltData.shieldY);
+          ctx.rotate(this.fUltData.shieldSpin);
+          this.drawCapShieldGlyph(ctx, 22);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 27, 0, Math.PI * 1.4);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2) Spider-Man's Sky Web Line & Orbit Web Strands in world space
+        if (id === 'spiderman' && this.state === 'finalUltimate' && this.fUltData) {
+          const ft = this.stateTimer;
+          const d = this.fUltData;
+          if (ft >= 0.05 && ft < 0.80) {
+            const handWorldX = this.x + this.facing * 15;
+            const handWorldY = this.y - 148;
+            const shootU = clamp((ft - 0.05) / 0.16, 0, 1);
+            const tipX = lerp(handWorldX, d.anchorX, shootU);
+            const tipY = lerp(handWorldY, 0, shootU);
+            ctx.save();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.moveTo(handWorldX, handWorldY);
+            ctx.lineTo(tipX, tipY);
+            ctx.stroke();
+            // Web anchor splat at ceiling
+            if (shootU >= 0.98) {
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(d.anchorX, 4, 9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          } else if (ft >= 0.80 && ft < 1.72) {
+            // Web threads shooting inward toward cocooned target while Spider-Man circles
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(this.x + this.facing * 36, this.y - 84);
+            ctx.lineTo(d.targetX, GROUND_Y - 72);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // 3) Confused Comic Question Mark '?' above Opponent's Head (Ant-Man's Final Ultimate!)
+        if (this.questionMarkTimer > 0) {
+          const bobY = Math.sin(time * 16) * 5;
+          const tilt = Math.sin(time * 13) * 0.16;
+          const qx = this.x;
+          const qy = this.y - 158 * scale + bobY;
+          ctx.save();
+          ctx.translate(qx, qy);
+          ctx.rotate(tilt);
+          // Speech bubble backdrop
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, -8, 25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Small pointer triangle
+          ctx.beginPath();
+          ctx.moveTo(-7, 15);
+          ctx.lineTo(0, 26);
+          ctx.lineTo(7, 15);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Bold Comic '?'
+          ctx.font = '900 36px "Bangers", "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#000';
+          ctx.strokeText('?', 0, -6);
+          ctx.fillStyle = '#ef4444';
+          ctx.fillText('?', 0, -6);
+          ctx.restore();
+        }
       }
 
       drawHeroAttackVFX(ctx, p, time) {
@@ -2365,7 +3586,7 @@
           ctx.restore();
         }
 
-        // Iron Man Unibeam Beam visual
+        // Iron Man Unibeam Beam visual (100-energy Ultimate)
         if (id === 'ironman' && this.state === 'ultimate' && this.stateTimer >= 0.2 && this.stateTimer <= 1.1) {
           const pulse = 26 + Math.sin(time * 50) * 6;
           ctx.save();
@@ -2376,49 +3597,217 @@
           ctx.restore();
         }
 
-        // Captain America Charging Star tri-color energy cone
-        if (id === 'cap' && this.state === 'ultimate' && this.stateTimer >= 0.15) {
+        // Iron Man Mark 85 Dorsal Nano Laser Cannons Charging & Firing VFX (200-energy Final Ultimate)
+        if (id === 'ironman' && this.state === 'finalUltimate') {
+          const ft = this.stateTimer;
+          const muzzles = [
+            { x: 2, y: -152 }, { x: -14, y: -130 }, { x: -24, y: -104 },
+            { x: -24, y: -78 }, { x: -14, y: -54 }, { x: 2, y: -34 }
+          ];
+          if (ft >= 0.18 && ft < 0.90) {
+            // Charging orbs + targeting laser sightlines
+            const chargeU = clamp((ft - 0.18) / 0.72, 0, 1);
+            ctx.save();
+            for (const m of muzzles) {
+              // Red targeting laser sightline
+              ctx.strokeStyle = `rgba(239, 68, 68, ${0.25 + chargeU * 0.45})`;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(m.x, m.y);
+              ctx.lineTo(STAGE_W, m.y);
+              ctx.stroke();
+
+              // Swelling cyan-gold charge sphere at each dorsal pod nozzle
+              const r = 4 + chargeU * 9 + Math.sin(time * 45) * 1.5;
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+              ctx.beginPath(); ctx.arc(m.x, m.y, r, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath(); ctx.arc(m.x, m.y, r * 0.5, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          } else if (ft >= 0.90 && ft <= 2.08) {
+            // 6 dorsal beams converging into a colossal multi-core plasma torrent!
+            const pulse = 56 + Math.sin(time * 60) * 9;
+            const convX = 86;
+            const convY = -92;
+            ctx.save();
+            // Individual feeder beams from all 6 back pods to convergence point
+            for (const m of muzzles) {
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+              ctx.lineWidth = 13;
+              ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(convX, convY); ctx.stroke();
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 5.5;
+              ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(convX, convY); ctx.stroke();
+            }
+            // Colossal converged main beam across entire stage
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
+            ctx.fillRect(convX, convY - pulse * 1.18, STAGE_W, pulse * 2.36);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.62)';
+            ctx.fillRect(convX, convY - pulse * 0.85, STAGE_W, pulse * 1.7);
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fillRect(convX, convY - pulse * 0.42, STAGE_W, pulse * 0.84);
+            // Convergence plasma star
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(convX, convY, 26 + Math.sin(time * 70) * 5, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Captain America Charging Star tri-color energy cone (Ultimate & Final Ultimate finisher bash)
+        if (
+          id === 'cap' &&
+          ((this.state === 'ultimate' && this.stateTimer >= 0.15) ||
+           (this.state === 'finalUltimate' && this.stateTimer >= 1.95))
+        ) {
           const flare = Math.sin(time * 55) * 6;
           ctx.save();
-          ctx.globalAlpha = 0.82;
+          ctx.globalAlpha = 0.84;
           ctx.fillStyle = 'rgba(29, 78, 216, 0.45)';
           ctx.beginPath();
-          ctx.moveTo(82 + flare, -80);
-          ctx.lineTo(-22, -138 - flare * 0.5);
-          ctx.lineTo(-22, -22 + flare * 0.5);
+          ctx.moveTo(86 + flare, -80);
+          ctx.lineTo(-22, -142 - flare * 0.5);
+          ctx.lineTo(-22, -18 + flare * 0.5);
           ctx.closePath();
           ctx.fill();
 
           ctx.strokeStyle = '#ef4444';
           ctx.lineWidth = 5;
           ctx.beginPath();
-          ctx.moveTo(80 + flare, -80);
-          ctx.lineTo(-10, -124);
-          ctx.moveTo(80 + flare, -80);
-          ctx.lineTo(-10, -36);
+          ctx.moveTo(84 + flare, -80);
+          ctx.lineTo(-10, -126);
+          ctx.moveTo(84 + flare, -80);
+          ctx.lineTo(-10, -34);
           ctx.stroke();
 
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.moveTo(74 + flare, -80);
+          ctx.moveTo(76 + flare, -80);
           ctx.lineTo(10, -108);
-          ctx.moveTo(74 + flare, -80);
+          ctx.moveTo(76 + flare, -80);
           ctx.lineTo(10, -52);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Dive Plunge Cone
-        if (this.state === 'dive' && !this.diveLanded && this.stateTimer >= 0.11) {
+        // Captain America Overhead Downward Shield Cleave Crescent Arc (Final Ultimate Beat 3)
+        if (id === 'cap' && this.state === 'finalUltimate' && this.stateTimer >= 1.36 && this.stateTimer <= 1.66) {
+          ctx.save();
+          ctx.globalAlpha = 0.86;
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.arc(16, -84, 68, -Math.PI * 0.48, Math.PI * 0.36);
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(16, -84, 68, -Math.PI * 0.44, Math.PI * 0.32);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Thor Thunder Aura Sphere during Final Ultimate
+        if (id === 'thor' && this.state === 'finalUltimate' && this.stateTimer < 1.50) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          ctx.lineWidth = 3.5;
+          const r = 56 + Math.sin(time * 42) * 7;
+          ctx.beginPath();
+          ctx.arc(4, -84, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Spider-Man Meteor Fist Aura during Final Ultimate plunge
+        if (id === 'spiderman' && this.state === 'finalUltimate' && this.stateTimer >= 1.85 && this.stateTimer < 2.34) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.75)';
+          ctx.beginPath();
+          ctx.arc(p.rHandX, p.rHandY, 18 + Math.sin(time * 50) * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(p.rHandX, p.rHandY, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Ant-Man Pym Kinetic Mega-Fist Glow during Final Ultimate punch
+        if (id === 'antman' && this.state === 'finalUltimate' && this.stateTimer >= 1.30 && this.stateTimer <= 1.86) {
+          ctx.save();
+          const r = this.stateTimer >= 1.58 ? 28 : 17;
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.72)';
+          ctx.beginPath(); ctx.arc(p.rHandX, p.rHandY, r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(p.rHandX, p.rHandY, r * 0.45, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // Gambit Two-Handed Card-Pulling Accordion Riffle (拉牌前搖動作) & Final Charged Royal Ace!
+        if (id === 'gambit' && this.state === 'finalUltimate') {
+          const ft = this.stateTimer;
+          if (ft < 0.72) {
+            const count = 8;
+            ctx.save();
+            ctx.shadowColor = '#ec4899';
+            ctx.shadowBlur = 10;
+            for (let i = 0; i < count; i++) {
+              const u = i / (count - 1);
+              const cx = lerp(p.lHandX, p.rHandX, u);
+              const arch = Math.sin(u * Math.PI) * -22;
+              const cy = lerp(p.lHandY, p.rHandY, u) + arch;
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate((u - 0.5) * 0.95 + Math.sin(time * 28 + i) * 0.12);
+              ctx.fillStyle = '#fdf2f8';
+              ctx.strokeStyle = '#ec4899';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.roundRect(-6, -9, 12, 18, 2);
+              ctx.fill();
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (ft >= 1.82 && ft < 1.99) {
+            // Glowing Golden-Pink Final Royal Ace charging in right hand
+            ctx.save();
+            ctx.translate(p.rHandX, p.rHandY);
+            ctx.rotate(time * 12);
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = 16;
+            ctx.fillStyle = '#fef08a';
+            ctx.strokeStyle = '#ec4899';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(-11, -16, 22, 32, 3);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Dive Plunge Cone (also shown during Spider-Man & Thor Final Ultimate plunges)
+        if (
+          (this.state === 'dive' && !this.diveLanded && this.stateTimer >= 0.11) ||
+          (this.state === 'finalUltimate' && id === 'spiderman' && this.stateTimer >= 2.12 && this.stateTimer < 2.32) ||
+          (this.state === 'finalUltimate' && id === 'thor' && this.stateTimer >= 1.22 && this.stateTimer < 1.48)
+        ) {
           ctx.save();
           ctx.strokeStyle = this.hero.accent;
           ctx.lineWidth = 5;
-          ctx.globalAlpha = 0.8;
+          ctx.globalAlpha = 0.85;
           ctx.beginPath();
           ctx.moveTo(-26, -30);
-          ctx.lineTo(14, 18);
-          ctx.lineTo(46, -24);
+          ctx.lineTo(18, 20);
+          ctx.lineTo(48, -24);
           ctx.stroke();
           ctx.restore();
         }
@@ -2426,7 +3815,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 4. AI CONTROLLER (3 Difficulties, Aerial/Dive & Ant/Card Awareness)
+    // 4. AI CONTROLLER (3 Difficulties, Aerial/Dive, Ultimate & Final Ultimate)
     // -------------------------------------------------------------------------
     class AIController {
       constructor(difficulty = 'normal') {
@@ -2458,7 +3847,7 @@
           left: false, right: false, up: false, down: false,
           leftPressed: false, rightPressed: false, aiDodgeDir: 0,
           upPressed: false, lightPressed: false, heavyPressed: false,
-          specialPressed: false, ultimatePressed: false
+          specialPressed: false, ultimatePressed: false, finalUltimatePressed: false
         };
 
         if (!opponent || self.state === 'ko' || opponent.state === 'ko') return input;
@@ -2480,7 +3869,7 @@
 
         // Threat detection: incoming projectiles or close attacks
         const incomingProj = game.projectiles.some(p => p.owner !== self && Math.abs(p.x - self.x) < 190);
-        const oppAttacking = ['light', 'heavy', 'airLight', 'dive', 'ultimate'].includes(opponent.state) && dist < 175;
+        const oppAttacking = ['light', 'heavy', 'airLight', 'dive', 'ultimate', 'finalUltimate'].includes(opponent.state) && dist < 175;
 
         if (this.thinkTimer <= 0) {
           this.thinkTimer = this.thinkInterval * (0.75 + Math.random() * 0.5);
@@ -2493,7 +3882,10 @@
           } else if ((incomingProj || oppAttacking) && self.isGrounded() && Math.random() < this.blockChance) {
             this.wantBlock = true;
             this.moveDir = 0;
-          } else if (self.energy >= self.maxEnergy && dist < 440 && Math.random() < this.aggression * 0.7) {
+          } else if (self.energy >= self.finalUltCost && dist < 520 && Math.random() < this.aggression * 0.82) {
+            input.finalUltimatePressed = true;
+          } else if (self.energy >= self.ultCost && self.energy < 145 && dist < 440 && Math.random() < this.aggression * 0.28) {
+            // Occasionally spend 100 energy on Ultimate, otherwise save up for 200-energy Final Ultimate!
             input.ultimatePressed = true;
           } else if (!self.isGrounded()) {
             // Aerial combat decisions
@@ -2568,6 +3960,7 @@
         this.projectiles = [];
         this.particles = [];
         this.shockwaves = [];
+        this.explosions = [];
         this.groundCracks = [];
         this.lightnings = [];
         this.popups = [];
@@ -2586,7 +3979,11 @@
         this.keysDown = new Set();
         this.keysPressed = new Set();
         this.touchHeld = { left: false, right: false, up: false, down: false };
-        this.touchPressed = { left: false, right: false, up: false, light: false, heavy: false, special: false, ultimate: false };
+        this.touchPressed = {
+          left: false, right: false, up: false,
+          light: false, heavy: false, special: false,
+          ultimate: false, finalUltimate: false
+        };
         this.dpadPointers = new Map();
 
         this.stars = Array.from({ length: 65 }, () => ({
@@ -2742,8 +4139,8 @@
             </div>
             <div class="text-[10px] sm:text-[11px] text-slate-300 leading-snug space-y-0.5">
               <div class="truncate">⚔️ <b>${h.lightName}</b> / <b>${h.heavyName}</b></div>
-              <div class="truncate text-sky-300">🪂 ${h.airLightName} · ${h.diveName}</div>
-              <div class="truncate text-yellow-300">🎯 遠攻：${h.specialName}</div>
+              <div class="truncate text-yellow-300">🎯 ${h.specialName} · 🌟 ${h.ultimateName}</div>
+              <div class="truncate text-orange-300 font-bold">🔥 終極：${h.finalUltimateName}</div>
             </div>
             <div class="grid grid-cols-3 gap-1.5 pt-1 text-[9px] text-slate-400 font-bold">
               <div>力量 <div class="h-1.5 bg-slate-800 rounded overflow-hidden mt-0.5"><div class="h-full bg-red-500" style="width:${h.stats.power}%"></div></div></div>
@@ -2780,12 +4177,12 @@
 
         $('p1-badge').innerHTML = p1.badgeSvg;
         $('p1-name').textContent = p1.name;
-        $('p1-sub').textContent = `遠攻：${p1.specialName}`;
+        $('p1-sub').textContent = `終極：${p1.finalUltimateName}`;
 
         $('p2-tag').textContent = this.mode === '1p' ? 'CPU 對手' : 'P2 玩家';
         $('p2-badge').innerHTML = p2.badgeSvg;
         $('p2-name').textContent = p2.name;
-        $('p2-sub').textContent = `遠攻：${p2.specialName}`;
+        $('p2-sub').textContent = `終極：${p2.finalUltimateName}`;
 
         $('p1-active-dot').classList.toggle('hidden', this.assignSlot !== 0);
         $('p2-active-dot').classList.toggle('hidden', this.assignSlot !== 1);
@@ -2930,7 +4327,8 @@
             lightPressed: this.keysPressed.has('KeyJ') || this.touchPressed.light,
             heavyPressed: this.keysPressed.has('KeyK') || this.touchPressed.heavy,
             specialPressed: this.keysPressed.has('KeyL') || this.touchPressed.special,
-            ultimatePressed: this.keysPressed.has('KeyU') || this.touchPressed.ultimate
+            ultimatePressed: this.keysPressed.has('KeyU') || this.touchPressed.ultimate,
+            finalUltimatePressed: this.keysPressed.has('KeyI') || this.touchPressed.finalUltimate
           };
         }
         return {
@@ -2944,7 +4342,8 @@
           lightPressed: this.keysPressed.has('Digit1') || this.keysPressed.has('Numpad1'),
           heavyPressed: this.keysPressed.has('Digit2') || this.keysPressed.has('Numpad2'),
           specialPressed: this.keysPressed.has('Digit3') || this.keysPressed.has('Numpad3'),
-          ultimatePressed: this.keysPressed.has('Digit4') || this.keysPressed.has('Numpad4')
+          ultimatePressed: this.keysPressed.has('Digit4') || this.keysPressed.has('Numpad4'),
+          finalUltimatePressed: this.keysPressed.has('Digit5') || this.keysPressed.has('Numpad5')
         };
       }
 
@@ -2957,6 +4356,7 @@
         this.touchPressed.heavy = false;
         this.touchPressed.special = false;
         this.touchPressed.ultimate = false;
+        this.touchPressed.finalUltimate = false;
       }
 
       // ---------------- SCREEN & CANVAS LAYOUT ----------------
@@ -3023,6 +4423,7 @@
         this.projectiles = [];
         this.particles = [];
         this.shockwaves = [];
+        this.explosions = [];
         this.groundCracks = [];
         this.lightnings = [];
         this.popups = [];
@@ -3059,17 +4460,22 @@
         document.getElementById('result-modal').classList.add('hidden');
       }
 
-      triggerUltimateCinematic(attacker) {
-        sfx.ultimate();
-        this.hitstop = 0.24;
-        this.shake = Math.max(this.shake, 16);
+      triggerUltimateCinematic(attacker, isFinal = false) {
+        if (isFinal) sfx.finalUltimate();
+        else sfx.ultimate();
+        this.hitstop = isFinal ? 0.30 : 0.24;
+        this.shake = Math.max(this.shake, isFinal ? 22 : 16);
         this.superCutin = {
           hero: attacker.hero,
           side: attacker.playerIndex,
-          timer: 1.05
+          isFinal,
+          timer: isFinal ? 1.25 : 1.05
         };
-        this.spawnShockwave(attacker.x, attacker.y - 75, '#facc15', 170, 8, 0.42);
-        this.spawnParticles(attacker.x, attacker.y - 75, '#facc15', 28, 380);
+        this.spawnShockwave(attacker.x, attacker.y - 75, isFinal ? '#ef4444' : '#facc15', isFinal ? 220 : 170, isFinal ? 10 : 8, 0.45);
+        if (isFinal) {
+          this.spawnShockwave(attacker.x, attacker.y - 75, '#fde047', 155, 6, 0.34);
+        }
+        this.spawnParticles(attacker.x, attacker.y - 75, '#facc15', isFinal ? 38 : 28, 420);
       }
 
       applyDamage(attacker, target, amount, knockback, isHeavy, word, isUlt = false, opts = {}) {
@@ -3087,8 +4493,8 @@
 
         target.hp = Math.max(0, target.hp - finalDmg);
         target.hitFlash = 1;
-        attacker.addEnergy(blocked ? 6 : (isUlt ? 0 : (isHeavy ? 16 : 11)));
-        target.addEnergy(blocked ? 8 : 12);
+        attacker.addEnergy(blocked ? 8 : (isUlt ? 0 : (isHeavy ? 22 : 15)));
+        target.addEnergy(blocked ? 10 : (isUlt ? 5 : 16));
 
         const pushDir = opts.pushDir || (attacker.x <= target.x ? 1 : -1);
 
@@ -3205,8 +4611,8 @@
             maxLife: 0.56
           });
         }
-        if (this.particles.length > 260) {
-          this.particles.splice(0, this.particles.length - 260);
+        if (this.particles.length > 320) {
+          this.particles.splice(0, this.particles.length - 320);
         }
       }
 
@@ -3214,16 +4620,33 @@
         this.shockwaves.push({ x, y, color, r: 10, maxR, lineWidth, timer: 0, duration });
       }
 
+      spawnExplosion(x, y, outerColor = '#ec4899', coreColor = '#fde047', maxR = 170, duration = 0.44) {
+        this.explosions.push({ x, y, outerColor, coreColor, maxR, timer: 0, duration });
+      }
+
       spawnGroundCrack(x, width = 110, color = '#38bdf8') {
         this.groundCracks.push({ x, width, color, timer: 0, duration: 1.4 });
       }
 
       spawnLightning(x, color = '#38bdf8', width = 28, duration = 0.3) {
+        this.spawnDirectedLightning(x, 0, x, GROUND_Y, color, width, duration);
+      }
+
+      spawnDirectedLightning(x1, y1, x2, y2, color = '#38bdf8', width = 28, duration = 0.3) {
         const segs = [];
-        let cx = x;
-        for (let y = 0; y <= GROUND_Y; y += 45) {
-          cx = x + (y === 0 || y >= GROUND_Y ? 0 : (Math.random() - 0.5) * 42);
-          segs.push({ x: cx, y });
+        const steps = 9;
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const jitter = (i === 0 || i === steps) ? 0 : (Math.random() - 0.5) * 42;
+          segs.push({
+            x: x1 + dx * u + nx * jitter,
+            y: y1 + dy * u + ny * jitter
+          });
         }
         this.lightnings.push({ segs, color, width, timer: 0, duration });
       }
@@ -3389,6 +4812,104 @@
             continue;
           }
 
+          // Gambit's NEW 100-energy Ultimate: 5 Kinetic Cards planted into the ground beside opponent -> Explode!
+          if (p.type === 'trap_card') {
+            if (!p.planted) {
+              p.flightTimer += dt;
+              const u = clamp(p.flightTimer / p.flightDur, 0, 1);
+              p.x = lerp(p.startX, p.targetX, u);
+              p.y = lerp(p.startY, p.targetY, u) - Math.sin(u * Math.PI) * p.arcH;
+              p.spin += dt * 24;
+              if (u >= 1) {
+                p.planted = true;
+                p.x = p.targetX;
+                p.y = p.targetY;
+                sfx.cardThrow();
+                this.spawnParticles(p.x, GROUND_Y - 6, '#f472b6', 6, 120);
+              }
+            } else {
+              p.fuseTimer += dt;
+              if (Math.random() < 0.45) {
+                this.spawnParticles(p.x, GROUND_Y - 10, '#ec4899', 1, 85);
+              }
+              if (p.fuseTimer >= p.fuseDur) {
+                sfx.kineticBoom();
+                if (p.idx === 2) sfx.explosion();
+                this.shake = Math.max(this.shake, 16);
+                this.spawnExplosion(p.x, GROUND_Y - 48, '#ec4899', '#fde047', 112, 0.34);
+                this.spawnShockwave(p.x, GROUND_Y - 16, '#ec4899', 108, 5, 0.26);
+                this.spawnGroundCrack(p.x, 96, '#ec4899');
+                this.spawnParticles(p.x, GROUND_Y - 26, '#f472b6', 16, 290);
+
+                const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
+                const blastBox = { x: p.x - 86, y: GROUND_Y - 185, w: 172, h: 195 };
+                if (oppVuln && rectsOverlap(blastBox, opp.getHurtbox())) {
+                  this.applyDamage(
+                    p.owner,
+                    opp,
+                    p.dmg,
+                    p.idx >= 3 ? 340 : 120,
+                    true,
+                    'FIVE-CARD BOOM!',
+                    true,
+                    {
+                      hitColor: '#f472b6',
+                      launchVy: p.idx >= 3 ? -380 : -140
+                    }
+                  );
+                }
+                this.projectiles.splice(i, 1);
+              }
+            }
+            continue;
+          }
+
+          // Gambit's Final Ultimate Finisher Card: Triggers a colossal Mega-Explosion on the hit target!
+          if (p.type === 'final_ace') {
+            if (opp && opp.state !== 'ko') {
+              const dx = opp.x - p.x;
+              const dy = (opp.y - 78) - p.y;
+              const d = Math.hypot(dx, dy) || 1;
+              const spd = 1040;
+              p.vx = lerp(p.vx, (dx / d) * spd, Math.min(1, dt * 8));
+              p.vy = lerp(p.vy, (dy / d) * spd, Math.min(1, dt * 8));
+            }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.spin += dt * 28;
+            this.spawnParticles(p.x, p.y, Math.random() < 0.5 ? '#fde047' : '#ec4899', 2, 140);
+
+            const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
+            const hitOpp = oppVuln && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox());
+            const hitBound = p.y >= GROUND_Y - 6 || p.x <= 24 || p.x >= STAGE_W - 24 || p.life <= 0;
+
+            if (hitOpp || hitBound) {
+              const bx = hitOpp ? opp.x : clamp(p.x, 40, STAGE_W - 40);
+              const by = hitOpp ? (opp.y - 78) : Math.min(p.y, GROUND_Y - 28);
+              sfx.explosion();
+              sfx.kineticBoom();
+              this.shake = Math.max(this.shake, 32);
+              this.hitstop = 0.20;
+              this.spawnExplosion(bx, by, '#ec4899', '#fde047', 250, 0.56);
+              this.spawnShockwave(bx, by, '#ec4899', 260, 10, 0.44);
+              this.spawnShockwave(bx, by, '#fde047', 200, 8, 0.36);
+              this.spawnShockwave(bx, by, '#a855f7', 145, 6, 0.28);
+              this.spawnGroundCrack(bx, 240, '#ec4899');
+              this.spawnParticles(bx, by, '#f472b6', 36, 460);
+              this.spawnParticles(bx, by, '#fde047', 26, 380);
+
+              if (oppVuln && (hitOpp || Math.hypot(opp.x - bx, (opp.y - 72) - by) < 225)) {
+                this.applyDamage(p.owner, opp, p.dmg, 860, true, 'ROYAL MEGA BOOM!', true, {
+                  hitColor: '#fde047',
+                  launchVy: -520,
+                  pushDir: p.vx >= 0 ? 1 : -1
+                });
+              }
+              this.projectiles.splice(i, 1);
+            }
+            continue;
+          }
+
           if (p.type === 'card') {
             p.x += p.vx * dt;
             p.y += p.vy * dt;
@@ -3438,9 +4959,19 @@
         const lLabel = document.getElementById('touch-label-light');
         const hLabel = document.getElementById('touch-label-heavy');
         const ultBtn = document.getElementById('touch-btn-ultimate');
+        const finalUltBtn = document.getElementById('touch-btn-final-ultimate');
         if (lLabel) lLabel.textContent = airborne ? '躍擊' : '輕擊';
         if (hLabel) hLabel.textContent = airborne ? '下墜' : '重擊';
-        if (ultBtn) ultBtn.classList.toggle('ult-ready', p1.energy >= p1.maxEnergy);
+        if (ultBtn) {
+          const ultReady = p1.energy >= p1.ultCost;
+          ultBtn.classList.toggle('ult-ready', ultReady);
+          ultBtn.style.opacity = ultReady ? '1' : '0.72';
+        }
+        if (finalUltBtn) {
+          const finalReady = p1.energy >= p1.finalUltCost;
+          finalUltBtn.classList.toggle('final-ult-ready', finalReady);
+          finalUltBtn.style.opacity = finalReady ? '1' : '0.68';
+        }
       }
 
       update(dt) {
@@ -3472,6 +5003,10 @@
           sw.r = lerp(10, sw.maxR, clamp(sw.timer / sw.duration, 0, 1));
           if (sw.timer >= sw.duration) this.shockwaves.splice(i, 1);
         }
+        for (let i = this.explosions.length - 1; i >= 0; i--) {
+          this.explosions[i].timer += dt;
+          if (this.explosions[i].timer >= this.explosions[i].duration) this.explosions.splice(i, 1);
+        }
         for (let i = this.groundCracks.length - 1; i >= 0; i--) {
           this.groundCracks[i].timer += dt;
           if (this.groundCracks[i].timer >= this.groundCracks[i].duration) this.groundCracks.splice(i, 1);
@@ -3500,7 +5035,8 @@
         const emptyInput = {
           left: false, right: false, up: false, down: false,
           leftPressed: false, rightPressed: false, upPressed: false,
-          lightPressed: false, heavyPressed: false, specialPressed: false, ultimatePressed: false
+          lightPressed: false, heavyPressed: false, specialPressed: false,
+          ultimatePressed: false, finalUltimatePressed: false
         };
 
         if (this.roundPhase === 'intro') {
@@ -3523,11 +5059,12 @@
           p1.update(dt, in1, p2, this);
           p2.update(dt, in2, p1, this);
 
-          // Prevent fighters from overlapping unless dodging, KO'd, or in Ultimate
+          // Prevent fighters from overlapping unless dodging, KO'd, or in Ultimate / Final Ultimate
           const skipPush =
             p1.state === 'dodge' || p2.state === 'dodge' ||
             p1.state === 'ko' || p2.state === 'ko' ||
-            p1.state === 'ultimate' || p2.state === 'ultimate';
+            p1.state === 'ultimate' || p2.state === 'ultimate' ||
+            p1.state === 'finalUltimate' || p2.state === 'finalUltimate';
 
           if (!skipPush && Math.abs(p1.y - p2.y) < 110) {
             const minSep = 54 * Math.max(p1.getScale(), p2.getScale());
@@ -3596,7 +5133,7 @@
         const p1 = this.fighters[0];
         const p2 = this.fighters[1];
         if (p1 && p2) {
-          const p1Attacking = ['light', 'heavy', 'airLight', 'dive', 'special', 'ultimate'].includes(p1.state);
+          const p1Attacking = ['light', 'heavy', 'airLight', 'dive', 'special', 'ultimate', 'finalUltimate'].includes(p1.state);
           if (p1Attacking) {
             p2.draw(ctx, this.bgTime);
             p1.draw(ctx, this.bgTime);
@@ -3814,6 +5351,60 @@
             ctx.moveTo(10, -4); ctx.lineTo(15, -9);
             ctx.moveTo(10, -2); ctx.lineTo(15, -4);
             ctx.stroke();
+          } else if (p.type === 'trap_card') {
+            if (p.planted) {
+              // Pulsing kinetic warning ring on the arena floor where the card is stuck
+              const pulse = 0.5 + 0.5 * Math.sin(p.fuseTimer * 38);
+              ctx.strokeStyle = pulse > 0.5 ? '#fde047' : '#ec4899';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.ellipse(0, 12, 20 + pulse * 8, 6 + pulse * 2.5, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.rotate(p.tilt);
+            } else {
+              ctx.rotate(p.spin);
+            }
+            ctx.shadowColor = '#ec4899';
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#fdf2f8';
+            ctx.strokeStyle = '#ec4899';
+            ctx.lineWidth = 2.5;
+            const w = p.r * 1.15;
+            const h = p.r * 1.65;
+            ctx.beginPath();
+            ctx.roundRect(-w * 0.5, -h * 0.5, w, h, 3);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#db2777';
+            ctx.beginPath();
+            ctx.moveTo(0, -6); ctx.lineTo(5, 0); ctx.lineTo(0, 6); ctx.lineTo(-5, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.type === 'final_ace') {
+            ctx.rotate(p.spin);
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = 22;
+            // Blazing golden-magenta kinetic halo
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r + 6, 0, Math.PI * 2);
+            ctx.stroke();
+            // Giant Royal Ace card
+            const w = p.r * 1.2;
+            const h = p.r * 1.7;
+            ctx.fillStyle = '#fef08a';
+            ctx.strokeStyle = '#ec4899';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.roundRect(-w * 0.5, -h * 0.5, w, h, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#db2777';
+            ctx.beginPath();
+            ctx.moveTo(0, -9); ctx.lineTo(7, 0); ctx.lineTo(0, 9); ctx.lineTo(-7, 0);
+            ctx.closePath();
+            ctx.fill();
           } else if (p.type === 'card') {
             ctx.rotate(p.spin);
             ctx.shadowColor = '#ec4899';
@@ -3839,6 +5430,32 @@
       }
 
       drawVFX(ctx) {
+        // Mega Explosions / Fireball Domes
+        for (const ex of this.explosions) {
+          const u = clamp(ex.timer / ex.duration, 0, 1);
+          const a = clamp(1 - u, 0, 1);
+          const r = lerp(18, ex.maxR, 1 - Math.pow(1 - u, 2.2));
+          ctx.save();
+          ctx.globalAlpha = a * 0.78;
+          ctx.fillStyle = ex.outerColor;
+          ctx.beginPath();
+          ctx.arc(ex.x, ex.y, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = a * 0.92;
+          ctx.fillStyle = ex.coreColor;
+          ctx.beginPath();
+          ctx.arc(ex.x, ex.y, r * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = a;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex.x, ex.y, r * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
         // Lightning bolts
         for (const lt of this.lightnings) {
           const a = clamp(1 - lt.timer / lt.duration, 0, 1);
@@ -3910,7 +5527,6 @@
           const x = isLeft ? 34 : STAGE_W - 34 - barW;
           const hpRatio = clamp(fighter.hp / fighter.maxHp, 0, 1);
           const dispRatio = clamp(fighter.displayHp / fighter.maxHp, 0, 1);
-          const enRatio = clamp(fighter.energy / fighter.maxEnergy, 0, 1);
 
           // HP Bar background
           ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
@@ -3969,32 +5585,74 @@
             ctx.stroke();
           }
 
-          // Energy Bar (Bottom-ish HUD below name)
-          const enW = 290;
-          const enH = 14;
+          // Double Energy Bar (100 = Ultimate, 200 = Final Ultimate!)
+          const enW = 304;
+          const enH = 15;
           const enX = isLeft ? x : x + barW - enW;
           const enY = topY + barH + 38;
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-          ctx.strokeStyle = '#000';
+          const hasUlt = fighter.energy >= fighter.ultCost;
+          const hasFinal = fighter.energy >= fighter.finalUltCost;
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+          ctx.strokeStyle = hasFinal ? '#fde047' : '#000';
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.roundRect(enX, enY, enW, enH, 6);
           ctx.fill();
           ctx.stroke();
 
-          const isMax = fighter.energy >= fighter.maxEnergy;
-          ctx.fillStyle = isMax ? (Math.sin(this.bgTime * 14) > 0 ? '#facc15' : '#fef08a') : '#38bdf8';
-          const fillEnW = enW * enRatio;
-          if (fillEnW > 0) {
+          const halfW = (enW - 4) * 0.5;
+          const bar1Ratio = clamp(fighter.energy / fighter.ultCost, 0, 1);
+          const bar2Ratio = clamp((fighter.energy - fighter.ultCost) / fighter.ultCost, 0, 1);
+
+          // First 100-energy segment (奧義)
+          if (bar1Ratio > 0) {
+            const w1 = halfW * bar1Ratio;
+            ctx.fillStyle = hasFinal
+              ? (Math.sin(this.bgTime * 18) > 0 ? '#f97316' : '#fde047')
+              : (hasUlt ? '#facc15' : '#38bdf8');
             ctx.beginPath();
-            ctx.roundRect(isLeft ? enX : enX + (enW - fillEnW), enY + 1.5, fillEnW, enH - 3, 5);
+            ctx.roundRect(isLeft ? (enX + 2) : (enX + enW - 2 - w1), enY + 2, w1, enH - 4, 4);
             ctx.fill();
           }
 
+          // Second 100-energy segment (100 -> 200 終極奧義)
+          if (bar2Ratio > 0) {
+            const w2 = halfW * bar2Ratio;
+            ctx.fillStyle = hasFinal
+              ? (Math.sin(this.bgTime * 18) > 0 ? '#ef4444' : '#fde047')
+              : '#ec4899';
+            ctx.beginPath();
+            ctx.roundRect(
+              isLeft ? (enX + 2 + halfW) : (enX + enW - 2 - halfW - w2),
+              enY + 2,
+              w2,
+              enH - 4,
+              4
+            );
+            ctx.fill();
+          }
+
+          // Center 100/200 divider notch
+          ctx.fillStyle = '#000';
+          ctx.fillRect(enX + enW * 0.5 - 1.2, enY, 2.4, enH);
+
           ctx.font = '900 12px "Noto Sans TC", Inter, sans-serif';
           ctx.textAlign = isLeft ? 'left' : 'right';
-          ctx.fillStyle = isMax ? '#fde047' : '#cbd5e1';
-          ctx.fillText(isMax ? '🌟 奧義就緒 MAX!' : `氣力 ${Math.floor(fighter.energy)}%`, isLeft ? enX : enX + enW, enY + 28);
+          let statusTxt = `氣力 ${Math.floor(fighter.energy)} / 200`;
+          let statusCol = '#cbd5e1';
+          if (hasFinal) {
+            statusTxt = '🔥 終極奧義 MAX! (200/200)';
+            statusCol = '#fde047';
+          } else if (hasUlt) {
+            statusTxt = `🌟 奧義就緒! (${Math.floor(fighter.energy)}/200)`;
+            statusCol = '#facc15';
+          }
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 3;
+          ctx.strokeText(statusTxt, isLeft ? enX : enX + enW, enY + 28);
+          ctx.fillStyle = statusCol;
+          ctx.fillText(statusTxt, isLeft ? enX : enX + enW, enY + 28);
 
           // Combo Counter
           if (fighter.comboCount >= 2 && fighter.comboDisplayTimer > 0) {
@@ -4038,26 +5696,31 @@
         const c = this.superCutin;
         const alpha = clamp(c.timer / 0.35, 0, 1);
         ctx.save();
-        ctx.globalAlpha = alpha * 0.92;
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
-        ctx.fillRect(0, 210, STAGE_W, 130);
+        ctx.globalAlpha = alpha * 0.94;
+        ctx.fillStyle = c.isFinal ? 'rgba(24, 4, 20, 0.88)' : 'rgba(2, 6, 23, 0.78)';
+        ctx.fillRect(0, 204, STAGE_W, 142);
 
-        ctx.fillStyle = c.hero.primary;
-        ctx.fillRect(0, 210, STAGE_W, 8);
+        ctx.fillStyle = c.isFinal ? '#ef4444' : c.hero.primary;
+        ctx.fillRect(0, 204, STAGE_W, 9);
         ctx.fillStyle = '#facc15';
-        ctx.fillRect(0, 332, STAGE_W, 8);
+        ctx.fillRect(0, 337, STAGE_W, 9);
 
         ctx.textAlign = 'center';
         ctx.font = '900 24px "Noto Sans TC", sans-serif';
-        ctx.fillStyle = '#fde047';
-        ctx.fillText(`${c.hero.name} · 終極奧義發動!`, STAGE_W * 0.5, 255);
+        ctx.fillStyle = c.isFinal ? '#fb923c' : '#fde047';
+        ctx.fillText(
+          c.isFinal ? `🔥 ${c.hero.name} · 終極奧義覺醒! 🔥` : `${c.hero.name} · 奧義發動!`,
+          STAGE_W * 0.5,
+          252
+        );
 
-        ctx.font = '900 50px "Bangers", "Noto Sans TC", sans-serif';
+        const moveTitle = c.isFinal ? c.hero.finalUltimateName : c.hero.ultimateName;
+        ctx.font = '900 48px "Bangers", "Noto Sans TC", sans-serif';
         ctx.lineWidth = 7;
         ctx.strokeStyle = '#000';
-        ctx.strokeText(c.hero.ultimateName, STAGE_W * 0.5, 312);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(c.hero.ultimateName, STAGE_W * 0.5, 312);
+        ctx.strokeText(moveTitle, STAGE_W * 0.5, 312);
+        ctx.fillStyle = c.isFinal ? '#fef08a' : '#ffffff';
+        ctx.fillText(moveTitle, STAGE_W * 0.5, 312);
         ctx.restore();
       }
 
