@@ -2734,7 +2734,8 @@
       }
 
       // Analytical 2-Bone Inverse Kinematics solver (bendDir = +1 for forward knees, -1 for natural elbows)
-      solveTwoBoneIK(x1, y1, x2, y2, len1, len2, bendDir = 1) {
+      // bendScale (0..1) flattens the joint bulge, e.g. for a braced, nearly straight back leg
+      solveTwoBoneIK(x1, y1, x2, y2, len1, len2, bendDir = 1, bendScale = 1) {
         const dx = x2 - x1;
         const dy = y2 - y1;
         const rawDist = Math.hypot(dx, dy) || 0.001;
@@ -2752,7 +2753,7 @@
         const ux = dx / rawDist;
         const uy = dy / rawDist;
         const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
-        const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+        const h = Math.sqrt(Math.max(0, l1 * l1 - a * a)) * bendScale;
         const px = uy * bendDir;
         const py = -ux * bendDir;
         return {
@@ -2772,21 +2773,22 @@
         const hoverY = id === 'ironman' && this.isGrounded() && this.state === 'idle'
           ? -10 + Math.sin(this.idlePhase * 1.4) * 4.5
           : 0;
-        const crouchY = (id === 'spiderman' && this.state === 'idle' ? 14 : (id === 'antman' && this.state === 'idle' ? 6 : 0)) + squash;
+        const crouchY = squash;
 
         const p = {
           hipX: 0,
-          hipY: -57 + bob * 0.45 + hoverY + crouchY,
+          // Hips ride the breath almost as much as the chest so the body bounces on the knees instead of stretching
+          hipY: -56 + bob * 0.8 + hoverY + crouchY,
           shoulderX: 3,
           shoulderY: -100 + bob + hoverY + crouchY,
           headX: 5,
-          headY: -122 + bob + hoverY + crouchY,
+          headY: -122 + bob * 1.05 + hoverY + crouchY,
           lean: 0.05,
           torsoTwist: 0.18, // +1 = front/right shoulder forward, -1 = left/back shoulder forward
           headTilt: 0.03,
-          lFootX: -19,
+          lFootX: -24,
           lFootY: 0 + hoverY,
-          rFootX: 19,
+          rFootX: 20,
           rFootY: 0 + hoverY,
           lHandX: -16,
           lHandY: -78 + bob + hoverY + crouchY * 0.6,
@@ -2794,55 +2796,72 @@
           rHandY: -84 + bob + hoverY + crouchY * 0.6,
           kneeDirL: 1,
           kneeDirR: 1,
+          kneeSoftL: 0.7, // back leg stays braced & nearly straight
+          kneeSoftR: 1,
           elbowDirL: -1,
           elbowDirR: -1
         };
 
-        // Hero-specific signature combat idle stances!
+        // Hero-specific signature combat idle stances (staggered stance: braced back leg, flexed front knee)
         if (this.state === 'idle') {
           if (id === 'ironman') {
-            p.lean = 0.06;
-            p.torsoTwist = 0.22;
-            p.lFootX = -14; p.lFootY = hoverY + 4;
-            p.rFootX = 14; p.rFootY = hoverY - 3;
-            p.lHandX = -18; p.lHandY = -74 + bob + hoverY;
-            p.rHandX = 28; p.rHandY = -88 + bob * 0.8 + hoverY;
-          } else if (id === 'cap') {
-            // Disciplined tactical shield-guard boxer stance
-            p.lean = 0.08;
-            p.torsoTwist = 0.30;
-            p.lFootX = -22; p.rFootX = 20;
-            p.lHandX = -12; p.lHandY = -88 + bob;
-            p.rHandX = 24; p.rHandY = -88 + bob * 0.7;
-          } else if (id === 'thor') {
-            // Broad Asgardian thunder-god stance holding Mjolnir ready
+            // Hovering on boot thrusters: legs long & relaxed, toes trailing slightly
             p.lean = 0.04;
-            p.torsoTwist = 0.20;
-            p.lFootX = -23; p.rFootX = 22;
-            p.lHandX = -20; p.lHandY = -82 + bob;
-            p.rHandX = 28; p.rHandY = -78 + bob * 1.2;
+            p.torsoTwist = 0.2;
+            p.lFootX = -11; p.lFootY = hoverY + 2;
+            p.rFootX = 11; p.rFootY = hoverY - 1;
+            p.kneeSoftL = 0.35; p.kneeSoftR = 0.55;
+            p.lHandX = -25; p.lHandY = -70 + bob + hoverY;
+            p.rHandX = 31; p.rHandY = -86 + bob * 0.8 + hoverY;
+          } else if (id === 'cap') {
+            // Disciplined boxer stance: shield forward, back fist guarding the chin
+            p.lean = 0.1;
+            p.torsoTwist = 0.3;
+            p.shoulderX = 5; p.headX = 7;
+            p.lFootX = -30; p.rFootX = 22;
+            p.kneeSoftL = 0.5;
+            p.lHandX = 24; p.lHandY = -105 + bob;
+            p.rHandX = 28; p.rHandY = -82 + bob * 0.8;
+          } else if (id === 'thor') {
+            // Broad, rooted Asgardian stance with Mjolnir hanging ready at the hip
+            p.lean = 0.04;
+            p.torsoTwist = 0.2;
+            p.hipY = -55 + bob * 0.8 + squash;
+            p.lFootX = -34; p.rFootX = 26;
+            p.kneeSoftL = 0.45;
+            p.lHandX = -27; p.lHandY = -72 + bob;
+            p.rHandX = 26; p.rHandY = -72 + bob * 1.1;
           } else if (id === 'spiderman') {
-            // Low agile acrobatic spider-crouch with web-hand poised
-            p.lean = 0.22;
-            p.torsoTwist = 0.32;
-            p.shoulderX = 9; p.headX = 14; p.headTilt = -0.08;
-            p.lFootX = -26; p.rFootX = 25;
-            p.lHandX = -22; p.lHandY = -70 + bob;
-            p.rHandX = 32; p.rHandY = -76 + bob;
+            // Low lunge: front knee deep, back leg stretched long behind, web-hand poised
+            const sb = bob * 0.8 + squash;
+            p.lean = 0.28;
+            p.torsoTwist = 0.3;
+            p.hipX = 2; p.hipY = -44 + sb;
+            p.shoulderX = 12; p.shoulderY = -86 + sb;
+            p.headX = 18; p.headY = -107 + sb; p.headTilt = -0.12;
+            p.lFootX = -44; p.rFootX = 26;
+            p.kneeSoftL = 0.45;
+            p.lHandX = -28; p.lHandY = -60 + sb;
+            p.rHandX = 38; p.rHandY = -72 + sb;
           } else if (id === 'antman') {
-            // Nimble quantum infiltration boxer guard
+            // Nimble bouncing boxer guard, both fists up
             p.lean = 0.12;
-            p.torsoTwist = -0.22;
-            p.lFootX = -21; p.rFootX = 21;
-            p.lHandX = 24; p.lHandY = -88 + bob;
-            p.rHandX = -8; p.rHandY = -82 + bob;
+            p.torsoTwist = 0.25;
+            p.hipY = -54 + bob * 0.9 + squash;
+            p.shoulderX = 5; p.headX = 7;
+            p.lFootX = -29; p.rFootX = 22;
+            p.kneeSoftL = 0.55;
+            p.lHandX = 25; p.lHandY = -104 + bob;
+            p.rHandX = 34; p.rHandY = -88 + bob;
           } else if (id === 'gambit') {
-            // Cajun swagger: leaning on Bo Staff in right hand, floating kinetic card over left palm!
-            p.lean = -0.05;
-            p.torsoTwist = -0.26;
-            p.lFootX = -18; p.rFootX = 22;
-            p.lHandX = 24; p.lHandY = -88 + bob * 0.8;
-            p.rHandX = -16; p.rHandY = -84 + bob * 0.5;
+            // Cajun swagger: Bo Staff planted upright in the front hand, kinetic card floating over the back palm
+            p.lean = -0.03;
+            p.torsoTwist = 0.12;
+            p.lFootX = -27; p.rFootX = 22;
+            p.kneeSoftL = 0.5;
+            p.lHandX = -32; p.lHandY = -88 + bob * 0.8;
+            p.elbowDirL = 1;
+            p.rHandX = 24; p.rHandY = -64 + bob * 0.5;
           }
         }
 
@@ -2881,8 +2900,9 @@
           p.lean = -0.06;
           p.torsoTwist = 0.42;
           p.headTilt = 0.14;
-          p.hipY = -47; p.shoulderX = 0; p.shoulderY = -87; p.headX = 2; p.headY = -107;
-          p.lFootX = -24; p.rFootX = 20;
+          p.hipY = -50; p.shoulderX = 0; p.shoulderY = -90; p.headX = 2; p.headY = -110;
+          p.lFootX = -32; p.rFootX = 22;
+          p.kneeSoftL = 0.6;
           p.lHandX = 22; p.lHandY = -88;
           p.rHandX = 30; p.rHandY = -98;
         } else if (this.state === 'dodge') {
@@ -2975,42 +2995,51 @@
             const vh = -18 + wave;
             p.hipY = -58 + vh; p.shoulderY = -102 + vh; p.headY = -124 + vh;
             p.lean = -0.06; p.torsoTwist = 0.05;
-            p.lFootX = -14; p.lFootY = vh + 2;
-            p.rFootX = 14; p.rFootY = vh - 4;
+            p.lFootX = -11; p.lFootY = vh + 2;
+            p.rFootX = 11; p.rFootY = vh - 1;
+            p.kneeSoftL = 0.35; p.kneeSoftR = 0.55;
             p.lHandX = -32; p.lHandY = -88 + vh;
             p.rHandX = 34; p.rHandY = -92 + vh;
           } else if (id === 'cap') {
             // Raising Vibranium shield skyward in heroic salute
             p.lean = -0.06; p.torsoTwist = 0.35;
             p.rHandX = 18; p.rHandY = -152 + wave * 0.6;
-            p.lHandX = -18; p.lHandY = -66;
-            p.lFootX = -22; p.rFootX = 20;
+            p.lHandX = -24; p.lHandY = -68;
+            p.lFootX = -28; p.rFootX = 22;
+            p.kneeSoftL = 0.5;
           } else if (id === 'thor') {
             // Holding Mjolnir straight to the heavens calling thunder
             p.lean = -0.08; p.torsoTwist = 0.28;
             p.rHandX = 10; p.rHandY = -160 + wave * 0.5;
-            p.lHandX = -22; p.lHandY = -86;
-            p.lFootX = -24; p.rFootX = 22;
+            p.lHandX = -27; p.lHandY = -80;
+            p.lFootX = -31; p.rFootX = 25;
+            p.kneeSoftL = 0.45;
           } else if (id === 'spiderman') {
             // Low acrobatic spider-pose shooting a celebratory web-salute
-            p.hipY = -44; p.shoulderY = -84; p.headY = -106;
-            p.lean = 0.14; p.torsoTwist = 0.36;
-            p.lFootX = -28; p.rFootX = 26;
-            p.rHandX = 30; p.rHandY = -132 + wave;
-            p.lHandX = -26; p.lHandY = -58;
+            p.hipX = 2; p.hipY = -45;
+            p.shoulderX = 10; p.shoulderY = -88;
+            p.headX = 14; p.headY = -110;
+            p.lean = 0.16; p.torsoTwist = 0.34;
+            p.lFootX = -44; p.rFootX = 26;
+            p.kneeSoftL = 0.45;
+            p.rHandX = 30; p.rHandY = -134 + wave;
+            p.lHandX = -28; p.lHandY = -60;
           } else if (id === 'antman') {
             // Hands-on-hips proud Quantum hero pose
             p.lean = -0.08; p.torsoTwist = 0.15;
-            p.lHandX = -20; p.lHandY = -64;
-            p.rHandX = 18; p.rHandY = -64;
+            p.lHandX = -23; p.lHandY = -64;
+            p.rHandX = 17; p.rHandY = -64;
             p.elbowDirL = 1;
-            p.lFootX = -22; p.rFootX = 22;
+            p.lFootX = -25; p.rFootX = 22;
+            p.kneeSoftL = 0.45; p.kneeSoftR = 0.6;
           } else {
             // Gambit leaning on planted Bo Staff while fanning 3 glowing cards!
-            p.lean = -0.06; p.torsoTwist = -0.25;
-            p.rHandX = -18; p.rHandY = -92;
-            p.lHandX = 28; p.lHandY = -106 + wave * 0.8;
-            p.lFootX = -18; p.rFootX = 22;
+            p.lean = -0.05; p.torsoTwist = 0.16;
+            p.rHandX = 24; p.rHandY = -64;
+            p.lHandX = -30; p.lHandY = -98 + wave * 0.8;
+            p.elbowDirL = 1;
+            p.lFootX = -27; p.rFootX = 22;
+            p.kneeSoftL = 0.5;
           }
         } else if (this.state === 'light') {
           const strike = this.attackPhaseCurve(t, 0.18, 0.48);
@@ -3372,8 +3401,8 @@
         p.rShoulderY = p.shoulderY + 4;
 
         // Solve true 2-bone analytical IK joints for both legs (thigh=31, shin=30) & both arms (bicep=25, forearm=24)
-        p.lLegIK = this.solveTwoBoneIK(p.lHipX, p.lHipY, p.lFootX, p.lFootY - 4, 31, 29, p.kneeDirL);
-        p.rLegIK = this.solveTwoBoneIK(p.rHipX, p.rHipY, p.rFootX, p.rFootY - 4, 31, 29, p.kneeDirR);
+        p.lLegIK = this.solveTwoBoneIK(p.lHipX, p.lHipY, p.lFootX, p.lFootY - 4, 31, 29, p.kneeDirL, p.kneeSoftL ?? 1);
+        p.rLegIK = this.solveTwoBoneIK(p.rHipX, p.rHipY, p.rFootX, p.rFootY - 4, 31, 29, p.kneeDirR, p.kneeSoftR ?? 1);
         p.lArmIK = this.solveTwoBoneIK(p.lShoulderX, p.lShoulderY, p.lHandX, p.lHandY, 25, 24, p.elbowDirL);
         p.rArmIK = this.solveTwoBoneIK(p.rShoulderX, p.rShoulderY, p.rHandX, p.rHandY, 25, 24, p.elbowDirR);
 
@@ -4882,8 +4911,7 @@
           ctx.save();
           ctx.translate(p.rHandX, p.rHandY);
           let staffAngle = -0.62;
-          if (this.state === 'idle') staffAngle = 1.38; // Planted vertically on ground in swagger stance!
-          else if (this.state === 'victory') staffAngle = -0.38;
+          if (this.state === 'idle' || this.state === 'victory') staffAngle = 1.52; // Planted vertically on ground in swagger stance!
           else if (this.state === 'light' || this.state === 'heavy' || this.state === 'airLight') staffAngle = 0.16;
           ctx.rotate(staffAngle);
           const charged = ['light', 'heavy', 'airLight', 'special', 'ultimate', 'finalUltimate'].includes(this.state);
