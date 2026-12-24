@@ -2811,7 +2811,7 @@
             p.lFootX = -11; p.lFootY = hoverY + 2;
             p.rFootX = 11; p.rFootY = hoverY - 1;
             p.kneeSoftL = 0.35; p.kneeSoftR = 0.55;
-            p.lHandX = -25; p.lHandY = -70 + bob + hoverY;
+            p.lHandX = -9; p.lHandY = -51 + bob + hoverY; // back arm hangs relaxed at the side
             p.rHandX = 31; p.rHandY = -86 + bob * 0.8 + hoverY;
           } else if (id === 'cap') {
             // Disciplined boxer stance: shield forward, back fist guarding the chin
@@ -2829,7 +2829,7 @@
             p.hipY = -55 + bob * 0.8 + squash;
             p.lFootX = -34; p.rFootX = 26;
             p.kneeSoftL = 0.45;
-            p.lHandX = -27; p.lHandY = -72 + bob;
+            p.lHandX = -10; p.lHandY = -51 + bob; // back arm hangs relaxed at the side
             p.rHandX = 26; p.rHandY = -72 + bob * 1.1;
           } else if (id === 'spiderman') {
             // Low lunge: front knee deep, back leg stretched long behind, web-hand poised
@@ -2841,7 +2841,7 @@
             p.headX = 18; p.headY = -107 + sb; p.headTilt = -0.12;
             p.lFootX = -44; p.rFootX = 26;
             p.kneeSoftL = 0.45;
-            p.lHandX = -28; p.lHandY = -60 + sb;
+            p.lHandX = -4; p.lHandY = -44 + sb; // back hand low, ready to push off
             p.rHandX = 38; p.rHandY = -72 + sb;
           } else if (id === 'antman') {
             // Nimble bouncing boxer guard, both fists up
@@ -2859,8 +2859,7 @@
             p.torsoTwist = 0.12;
             p.lFootX = -27; p.rFootX = 22;
             p.kneeSoftL = 0.5;
-            p.lHandX = -32; p.lHandY = -88 + bob * 0.8;
-            p.elbowDirL = 1;
+            p.lHandX = -9; p.lHandY = -51 + bob * 0.8; // back arm hangs relaxed at the side
             p.rHandX = 24; p.rHandY = -64 + bob * 0.5;
           }
         }
@@ -3035,9 +3034,8 @@
           } else {
             // Gambit leaning on planted Bo Staff while fanning 3 glowing cards!
             p.lean = -0.05; p.torsoTwist = 0.16;
-            p.rHandX = 24; p.rHandY = -64;
-            p.lHandX = -30; p.lHandY = -98 + wave * 0.8;
-            p.elbowDirL = 1;
+            p.rHandX = 20; p.rHandY = -64;
+            p.lHandX = 31; p.lHandY = -110 + wave * 0.8; // fanned cards raised in front
             p.lFootX = -27; p.rFootX = 22;
             p.kneeSoftL = 0.5;
           }
@@ -3954,7 +3952,7 @@
         ctx.restore();
 
         // Gambit's signature floating kinetic playing cards hovering above left palm in idle & victory!
-        if (!flash && id === 'gambit' && !isRight && (this.state === 'idle' || this.state === 'victory')) {
+        if (!flash && id === 'gambit' && !isRight && this.state === 'victory') {
           const cardCount = this.state === 'victory' ? 3 : 1;
           ctx.save();
           ctx.shadowColor = '#ec4899';
