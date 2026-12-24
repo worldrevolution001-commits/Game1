@@ -322,9 +322,9 @@
 
     <!-- Desktop Keyboard Quick Legend -->
     <div class="hidden lg:flex items-center justify-center gap-4 text-[11px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-1.5 shrink-0">
-      <span><b class="text-sky-400">P1:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A/D</kbd> 移動(閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">S</kbd> 防 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">J</kbd> 輕 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">K</kbd> 重 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">L</kbd> 遠攻 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">U</kbd> 奧義(100) · <kbd class="px-1.5 py-0.5 bg-red-900/80 text-yellow-300 rounded">I</kbd> 終極奧義(200)</span>
+      <span><b class="text-sky-400">P1:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A/D</kbd> 移動(閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-amber-900/70 text-amber-200 rounded">S</kbd> 防禦(瞬按彈反) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">J</kbd> 輕 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">K</kbd> 重 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">L</kbd> 遠攻 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">U</kbd> 奧義(100) · <kbd class="px-1.5 py-0.5 bg-red-900/80 text-yellow-300 rounded">I</kbd> 終極奧義(200)</span>
       <span class="text-slate-600">|</span>
-      <span><b class="text-rose-400">P2:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">←/→</kbd> 移動(閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↑</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↓</kbd> 防 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">1/2/3</kbd> 輕/重/遠 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">4</kbd> 奧義 · <kbd class="px-1.5 py-0.5 bg-red-900/80 text-yellow-300 rounded">5</kbd> 終極奧義</span>
+      <span><b class="text-rose-400">P2:</b> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">←/→</kbd> 移動(閃避) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">↑</kbd> 跳 · <kbd class="px-1.5 py-0.5 bg-amber-900/70 text-amber-200 rounded">↓</kbd> 防禦(瞬按彈反) · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">1/2/3</kbd> 輕/重/遠 · <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">4</kbd> 奧義 · <kbd class="px-1.5 py-0.5 bg-red-900/80 text-yellow-300 rounded">5</kbd> 終極奧義</span>
     </div>
 
     <!-- Multi-touch Handheld Arcade Pad (Visible on Mobile/Tablet & clickable on Desktop) -->
@@ -335,14 +335,14 @@
         <button data-action="up" class="dpad-btn" aria-label="跳躍"><span>▲</span><span class="text-[9px] text-slate-300">跳躍</span></button>
         <div></div>
         <button data-action="left" class="dpad-btn" aria-label="向左">◀</button>
-        <button data-action="down" class="dpad-btn" aria-label="防禦"><span>🛡</span><span class="text-[9px] text-slate-300">防禦</span></button>
+        <button data-action="down" class="dpad-btn" aria-label="防禦與彈反"><span>🛡</span><span class="text-[9px] text-amber-200">防/彈反</span></button>
         <button data-action="right" class="dpad-btn" aria-label="向右">▶</button>
       </div>
 
       <!-- Center Quick Info -->
       <div id="pad-center-tip" class="hidden sm:flex flex-col items-center justify-center text-center text-[11px] text-slate-400 px-2">
-        <span class="font-bold text-sky-300">連點 ◀ / ▶ 前後無敵閃避</span>
-        <span class="font-bold text-yellow-300">奧義需 100 氣力 · 終極奧義需 200 氣力</span>
+        <span class="font-bold text-amber-300">⚡ 受擊瞬間按 🛡 / S / ↓ 觸發【精準彈反】震退破防＋反彈飛行道具</span>
+        <span class="font-bold text-sky-300">連點 ◀ / ▶ 無敵閃避 · 奧義 100 氣力 · 終極奧義 200 氣力</span>
       </div>
 
       <!-- Right 3x2 Arcade Skill Cluster (with 200-energy Final Ultimate) -->
@@ -425,8 +425,8 @@
         </div>
       </div>
 
-      <p class="mt-3 text-center text-xs text-yellow-300 font-bold bg-slate-950/70 rounded-xl p-2 border border-slate-800">
-        💡 能量與秘訣：氣力滿 <b>100</b> 可施放<b>奧義</b>（P1 <kbd class="px-1 bg-slate-800 rounded">U</kbd> / P2 <kbd class="px-1 bg-slate-800 rounded">4</kbd>），蓄滿雙倍 <b>200</b> 氣力可施放毀天滅地的<b>終極奧義</b>（P1 <kbd class="px-1 bg-slate-800 rounded">I</kbd> / P2 <kbd class="px-1 bg-slate-800 rounded">5</kbd>）！連點前進／後退可發動<b>無敵閃避</b>！
+      <p class="mt-3 text-center text-xs text-yellow-300 font-bold bg-slate-950/70 rounded-xl p-2 border border-slate-800 leading-relaxed">
+        💡 能量與秘訣：在攻擊命中前瞬間按下防禦（P1 <kbd class="px-1 bg-slate-800 rounded">S</kbd> / P2 <kbd class="px-1 bg-slate-800 rounded">↓</kbd> / 觸控 <kbd class="px-1 bg-slate-800 rounded">🛡</kbd>）可觸發<b>⚡ 精準彈反</b>——零傷震開近戰對手造成大硬直、直接原路<b>反彈飛行道具</b>並回復 <b>+30</b> 氣力（長按則為一般防禦）！氣力滿 <b>100</b> 可施放<b>奧義</b>（<kbd class="px-1 bg-slate-800 rounded">U</kbd>/<kbd class="px-1 bg-slate-800 rounded">4</kbd>），滿 <b>200</b> 可施放<b>終極奧義</b>（<kbd class="px-1 bg-slate-800 rounded">I</kbd>/<kbd class="px-1 bg-slate-800 rounded">5</kbd>），連點前後可發動<b>無敵閃避</b>！
       </p>
     </div>
   </div>
@@ -735,6 +735,14 @@
       lightHit() { this.playNoise(0.08, 0.18, 1200); this.playTone(220, 80, 0.09, 'triangle', 0.14); }
       heavyHit() { this.playNoise(0.18, 0.28, 520); this.playTone(150, 38, 0.2, 'sawtooth', 0.2); }
       block() { this.playTone(680, 420, 0.09, 'square', 0.1); }
+      parryReady() { this.playTone(920, 1320, 0.045, 'triangle', 0.06); }
+      parry() {
+        // Crisp ringing metallic Vibranium/steel deflection chime + punchy sub shock
+        this.playTone(1360, 2360, 0.22, 'triangle', 0.21);
+        this.playTone(1820, 1520, 0.30, 'sine', 0.16);
+        this.playTone(190, 56, 0.18, 'sawtooth', 0.18);
+        this.playNoise(0.13, 0.22, 3800);
+      }
       repulsor() { this.playTone(980, 300, 0.22, 'sawtooth', 0.14); this.playTone(1480, 620, 0.14, 'sine', 0.1); }
       grenadeLaunch() {
         // Punchy shoulder grenade launcher "THOOMP!" cannon shot
@@ -828,6 +836,10 @@
         this.heavyBurstDone = false;
         this.hammerOut = false;
         this.isBlocking = false;
+        this.parryWindow = 0;
+        this.parryLockout = 0;
+        this.parryPoseTimer = 0;
+        this.parryFlashTimer = 0;
         this.hitFlash = 0;
         this.scaleX = 1;
         this.scaleY = 1;
@@ -868,6 +880,10 @@
 
       isGrounded() {
         return this.y >= GROUND_Y - 1;
+      }
+
+      isParryActive() {
+        return this.parryWindow > 0 && this.isGrounded() && (this.state === 'block' || this.state === 'idle');
       }
 
       addEnergy(amount) {
@@ -1202,7 +1218,7 @@
           this.stateDuration = 2.60;
           this.ignoreGravity = true;
           this.hammerOut = false;
-          game.projectiles = game.projectiles.filter(p => !(p.owner === this && p.type === 'mjolnir'));
+          game.projectiles = game.projectiles.filter(p => !((p.origOwner || p.owner) === this && p.type === 'mjolnir'));
           this.fUltData = { slammed: false, boltWave: 0 };
         } else if (id === 'spiderman') {
           const oppX = opponent ? opponent.x : clamp(this.x + this.facing * 320, 120, STAGE_W - 120);
@@ -1244,6 +1260,10 @@
       update(dt, input, opponent, game) {
         this.idlePhase += dt * 4.2;
         if (this.hitFlash > 0) this.hitFlash = Math.max(0, this.hitFlash - dt * 5);
+        if (this.parryWindow > 0) this.parryWindow = Math.max(0, this.parryWindow - dt);
+        if (this.parryLockout > 0) this.parryLockout = Math.max(0, this.parryLockout - dt);
+        if (this.parryPoseTimer > 0) this.parryPoseTimer = Math.max(0, this.parryPoseTimer - dt);
+        if (this.parryFlashTimer > 0) this.parryFlashTimer = Math.max(0, this.parryFlashTimer - dt);
         if (this.specialCd > 0) this.specialCd = Math.max(0, this.specialCd - dt);
         if (this.dodgeCd > 0) this.dodgeCd = Math.max(0, this.dodgeCd - dt);
         if (this.lastTapTimer > 0) {
@@ -1607,8 +1627,13 @@
           }
         }
 
-        // Block (Down key while grounded)
+        // Block & Just-Guard Parry (press Down right before impact for 0.20s Parry window; hold for normal Block)
         if (grounded && input.down) {
+          if (input.downPressed && this.parryLockout <= 0) {
+            this.parryWindow = 0.20;
+            this.parryLockout = 0.48;
+            sfx.parryReady();
+          }
           this.isBlocking = true;
           this.state = 'block';
           this.vx *= Math.pow(0.02, dt);
@@ -1620,6 +1645,8 @@
           if (input.right) dir += 1;
 
           if (dir !== 0) {
+            this.parryWindow = 0;
+            this.parryPoseTimer = 0;
             this.vx = lerp(this.vx, dir * moveSpeed, grounded ? Math.min(1, dt * 18) : Math.min(1, dt * 7));
             if (grounded) {
               const gaitDir = dir === this.facing ? 1 : -1;
@@ -1642,6 +1669,8 @@
 
           // Jump
           if (grounded && input.upPressed) {
+            this.parryWindow = 0;
+            this.parryPoseTimer = 0;
             this.vy = this.hero.jumpVel;
             this.y = GROUND_Y - 2;
             this.state = 'jump';
@@ -2875,6 +2904,16 @@
             p.lHandX = -9; p.lHandY = -51 + bob * 0.8; // back arm hangs relaxed at the side
             p.rHandX = 24; p.rHandY = -64 + bob * 0.5;
           }
+          if (this.parryPoseTimer > 0) {
+            p.lean = 0.08;
+            p.torsoTwist = 0.56;
+            p.headTilt = -0.05;
+            p.hipY = -52; p.shoulderX = 6; p.shoulderY = -95; p.headX = 9; p.headY = -117;
+            p.lFootX = -33; p.rFootX = 24;
+            p.kneeSoftL = 0.52;
+            p.lHandX = -10; p.lHandY = -55;
+            p.rHandX = 43; p.rHandY = -100;
+          }
         }
 
         const t = this.stateDuration > 0 ? clamp(this.stateTimer / this.stateDuration, 0, 1) : 0;
@@ -2998,14 +3037,36 @@
           p.lHandX = -24; p.lHandY = rising ? -108 : -98;
           p.rHandX = 26; p.rHandY = rising ? -114 : -102;
         } else if (this.state === 'block') {
-          p.lean = -0.06;
-          p.torsoTwist = 0.42;
-          p.headTilt = 0.14;
-          p.hipY = -50; p.shoulderX = 0; p.shoulderY = -90; p.headX = 2; p.headY = -110;
-          p.lFootX = -32; p.rFootX = 22;
-          p.kneeSoftL = 0.6;
-          p.lHandX = 22; p.lHandY = -88;
-          p.rHandX = 30; p.rHandY = -98;
+          if (this.parryPoseTimer > 0) {
+            // Dynamic heroic parry-deflect sweep pose (cancellable on frame 1 into any counterattack!)
+            p.lean = 0.08;
+            p.torsoTwist = 0.56;
+            p.headTilt = -0.05;
+            p.hipY = -52; p.shoulderX = 6; p.shoulderY = -95; p.headX = 9; p.headY = -117;
+            p.lFootX = -33; p.rFootX = 24;
+            p.kneeSoftL = 0.52;
+            p.lHandX = -10; p.lHandY = -55;
+            p.rHandX = 43; p.rHandY = -100;
+          } else if (this.parryWindow > 0) {
+            // Poised Just-Guard readiness frame
+            p.lean = -0.02;
+            p.torsoTwist = 0.46;
+            p.headTilt = 0.08;
+            p.hipY = -51; p.shoulderX = 2; p.shoulderY = -92; p.headX = 4; p.headY = -112;
+            p.lFootX = -32; p.rFootX = 23;
+            p.kneeSoftL = 0.55;
+            p.lHandX = 22; p.lHandY = -90;
+            p.rHandX = 33; p.rHandY = -98;
+          } else {
+            p.lean = -0.06;
+            p.torsoTwist = 0.42;
+            p.headTilt = 0.14;
+            p.hipY = -50; p.shoulderX = 0; p.shoulderY = -90; p.headX = 2; p.headY = -110;
+            p.lFootX = -32; p.rFootX = 22;
+            p.kneeSoftL = 0.6;
+            p.lHandX = 22; p.lHandY = -88;
+            p.rHandX = 30; p.rHandY = -98;
+          }
         } else if (this.state === 'dodge') {
           const isForward = this.dodgeDir === this.facing;
           if (isForward) {
@@ -5012,18 +5073,19 @@
             angle = this.stateTimer < 1.22 ? 0 : 1.25;
           }
           ctx.rotate(angle);
-          const charged = ['heavy', 'ultimate', 'finalUltimate', 'victory'].includes(this.state);
+          const charged = ['heavy', 'ultimate', 'finalUltimate', 'victory'].includes(this.state) || this.parryFlashTimer > 0;
           this.drawMjolnirGlyph(ctx, charged);
           ctx.restore();
         } else if (id === 'gambit' && !(this.state === 'finalUltimate' && this.stateTimer < 0.72)) {
           ctx.save();
           ctx.translate(p.rHandX, p.rHandY);
           let staffAngle = -0.62;
-          if (this.state === 'idle' || this.state === 'victory') staffAngle = 1.52; // Planted vertically on ground in swagger stance!
+          if (this.parryPoseTimer > 0 && (this.state === 'idle' || this.state === 'block')) staffAngle = 0.96; // Sweeping deflection angle!
+          else if (this.state === 'idle' || this.state === 'victory') staffAngle = 1.52; // Planted vertically on ground in swagger stance!
           else if (this.state === 'move') staffAngle = -2.52 + Math.sin(this.walkPhase) * 0.10; // Sleek trailing martial-arts carry!
           else if (this.state === 'light' || this.state === 'heavy' || this.state === 'airLight') staffAngle = 0.16;
           ctx.rotate(staffAngle);
-          const charged = ['light', 'heavy', 'airLight', 'special', 'ultimate', 'finalUltimate'].includes(this.state);
+          const charged = ['light', 'heavy', 'airLight', 'special', 'ultimate', 'finalUltimate'].includes(this.state) || this.parryFlashTimer > 0;
           this.drawGambitStaffGlyph(ctx, charged);
           ctx.restore();
         }
@@ -5223,8 +5285,43 @@
           }
         }
 
-        // Guard Barrier
-        if (this.isBlocking) {
+        // Guard Barrier & Golden Just-Guard / Parry Deflection Arc
+        if (this.parryFlashTimer > 0) {
+          const pa = clamp(this.parryFlashTimer / 0.34, 0, 1);
+          this.drawCrescentSlash(ctx, 28, -84, 62, 54, -0.14, -0.95, 0.95, '#facc15', '#ffffff', pa, 16);
+          ctx.save();
+          ctx.globalAlpha = pa * 0.75;
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(14, -76, 56 + (1 - pa) * 14, -Math.PI * 0.55, Math.PI * 0.55);
+          ctx.stroke();
+          ctx.restore();
+        } else if (this.isParryActive()) {
+          // Active 0.20s Just-Guard timing window: crisp golden barrier + glint star
+          ctx.save();
+          ctx.strokeStyle = '#fde047';
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.26)';
+          ctx.lineWidth = 4.2;
+          ctx.beginPath();
+          ctx.arc(30, -74, 48, -Math.PI * 0.46, Math.PI * 0.46);
+          ctx.stroke();
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(30, -74, 43, -Math.PI * 0.34, Math.PI * 0.34);
+          ctx.stroke();
+          // 4-point golden spark glint on barrier rim
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(78, -86); ctx.lineTo(80.5, -76); ctx.lineTo(90, -74);
+          ctx.lineTo(80.5, -72); ctx.lineTo(78, -62); ctx.lineTo(75.5, -72);
+          ctx.lineTo(66, -74); ctx.lineTo(75.5, -76);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        } else if (this.isBlocking) {
           ctx.save();
           ctx.strokeStyle = '#38bdf8';
           ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
@@ -5493,7 +5590,7 @@
       getInput(dt, self, opponent, game) {
         const input = {
           left: false, right: false, up: false, down: false,
-          leftPressed: false, rightPressed: false, aiDodgeDir: 0,
+          leftPressed: false, rightPressed: false, downPressed: false, aiDodgeDir: 0,
           upPressed: false, lightPressed: false, heavyPressed: false,
           specialPressed: false, ultimatePressed: false, finalUltimatePressed: false
         };
@@ -5503,6 +5600,16 @@
         const dx = opponent.x - self.x;
         const dist = Math.abs(dx);
         const dirToOpp = dx >= 0 ? 1 : -1;
+
+        // If AI just landed a parry and staggered the opponent, immediately press the counterattack!
+        if (opponent.state === 'hit' && opponent.stateDuration >= 0.55 && dist < 175 && self.isGrounded()) {
+          this.wantBlock = false;
+          this.prevWantBlock = false;
+          if (self.energy >= self.finalUltCost && Math.random() < this.aggression) input.finalUltimatePressed = true;
+          else if (Math.random() < 0.65) input.heavyPressed = true;
+          else input.lightPressed = true;
+          return input;
+        }
 
         // Don't waste attacks on an invulnerable downed opponent; keep respectful spacing
         if (opponent.state === 'knockdown' || opponent.state === 'getup') {
@@ -5570,11 +5677,15 @@
 
         if (this.wantBlock) {
           input.down = true;
+          if (!this.prevWantBlock && Math.random() < this.blockChance * 0.35) {
+            input.downPressed = true;
+          }
         } else if (this.moveDir < 0) {
           input.left = true;
         } else if (this.moveDir > 0) {
           input.right = true;
         }
+        this.prevWantBlock = !!this.wantBlock;
 
         return input;
       }
@@ -5612,9 +5723,12 @@
         this.groundCracks = [];
         this.lightnings = [];
         this.popups = [];
+        this.parryFlashes = [];
 
         this.bgTime = 0;
         this.hitstop = 0;
+        this.slowMoTimer = 0;
+        this.parryScreenFlash = 0;
         this.shake = 0;
         this.bannerText = '';
         this.bannerSub = '';
@@ -5628,7 +5742,7 @@
         this.keysPressed = new Set();
         this.touchHeld = { left: false, right: false, up: false, down: false };
         this.touchPressed = {
-          left: false, right: false, up: false,
+          left: false, right: false, up: false, down: false,
           light: false, heavy: false, special: false,
           ultimate: false, finalUltimate: false
         };
@@ -5893,6 +6007,7 @@
           const prevLeft = this.touchHeld.left;
           const prevRight = this.touchHeld.right;
           const prevUp = this.touchHeld.up;
+          const prevDown = this.touchHeld.down;
           this.touchHeld.left = false;
           this.touchHeld.right = false;
           this.touchHeld.up = false;
@@ -5908,6 +6023,9 @@
           }
           if (this.touchHeld.up && !prevUp) {
             this.touchPressed.up = true;
+          }
+          if (this.touchHeld.down && !prevDown) {
+            this.touchPressed.down = true;
           }
           this.syncDpadVisuals();
         };
@@ -5972,6 +6090,7 @@
             leftPressed: this.keysPressed.has('KeyA') || this.touchPressed.left,
             rightPressed: this.keysPressed.has('KeyD') || this.touchPressed.right,
             upPressed: this.keysPressed.has('KeyW') || this.touchPressed.up,
+            downPressed: this.keysPressed.has('KeyS') || this.touchPressed.down,
             lightPressed: this.keysPressed.has('KeyJ') || this.touchPressed.light,
             heavyPressed: this.keysPressed.has('KeyK') || this.touchPressed.heavy,
             specialPressed: this.keysPressed.has('KeyL') || this.touchPressed.special,
@@ -5987,6 +6106,7 @@
           leftPressed: this.keysPressed.has('ArrowLeft'),
           rightPressed: this.keysPressed.has('ArrowRight'),
           upPressed: this.keysPressed.has('ArrowUp'),
+          downPressed: this.keysPressed.has('ArrowDown'),
           lightPressed: this.keysPressed.has('Digit1') || this.keysPressed.has('Numpad1'),
           heavyPressed: this.keysPressed.has('Digit2') || this.keysPressed.has('Numpad2'),
           specialPressed: this.keysPressed.has('Digit3') || this.keysPressed.has('Numpad3'),
@@ -6000,6 +6120,7 @@
         this.touchPressed.left = false;
         this.touchPressed.right = false;
         this.touchPressed.up = false;
+        this.touchPressed.down = false;
         this.touchPressed.light = false;
         this.touchPressed.heavy = false;
         this.touchPressed.special = false;
@@ -6075,8 +6196,11 @@
         this.groundCracks = [];
         this.lightnings = [];
         this.popups = [];
+        this.parryFlashes = [];
         this.superCutin = null;
         this.hitstop = 0;
+        this.slowMoTimer = 0;
+        this.parryScreenFlash = 0;
         this.shake = 0;
         this.roundTimer = 99;
         this.roundPhase = 'intro';
@@ -6126,6 +6250,27 @@
         this.spawnParticles(attacker.x, attacker.y - 75, '#facc15', isFinal ? 38 : 28, 420);
       }
 
+      triggerParryEffects(defender, clashX, clashY, popupText = '彈反! PARRY!') {
+        sfx.parry();
+        defender.addEnergy(30);
+        defender.parryWindow = 0.22; // Brief chain-parry window against multi-hit volleys
+        defender.parryLockout = 0;   // Reset anti-mash cooldown on successful parry
+        defender.parryPoseTimer = 0.28;
+        defender.parryFlashTimer = 0.38;
+        defender.invulnTimer = Math.max(defender.invulnTimer, 0.16);
+        this.hitstop = Math.max(this.hitstop, 0.075);
+        this.slowMoTimer = 0.26;
+        this.parryScreenFlash = 1.0;
+        this.shake = Math.max(this.shake, 15);
+        this.parryFlashes.push({ x: clashX, y: clashY, timer: 0, duration: 0.36 });
+        this.spawnShockwave(clashX, clashY, '#fde047', 118, 7, 0.30);
+        this.spawnShockwave(clashX, clashY, '#ffffff', 76, 4.5, 0.22);
+        this.spawnParticles(clashX, clashY, '#fde047', 20, 370);
+        this.spawnParticles(clashX, clashY, '#ffffff', 10, 260);
+        this.spawnPopup(defender.x, defender.y - 144, popupText, '#fde047', 32);
+        this.spawnPopup(defender.x, defender.y - 114, '+30 氣力!', '#38bdf8', 20);
+      }
+
       applyDamage(attacker, target, amount, knockback, isHeavy, word, isUlt = false, opts = {}) {
         if (
           !target ||
@@ -6135,6 +6280,32 @@
           target.invulnTimer > 0
         ) return;
 
+        const pushDir = opts.pushDir || (attacker && attacker.x <= target.x ? 1 : -1);
+
+        // Just-Guard Parry: zero damage, +30 energy, golden slow-mo flash, and staggers melee attackers wide open!
+        if (!isUlt && target.isParryActive()) {
+          const canStagger = !opts.noAttackerStagger && attacker &&
+            attacker.state !== 'ultimate' && attacker.state !== 'finalUltimate' &&
+            attacker.state !== 'ko' && attacker.invulnTimer <= 0;
+          const clashX = canStagger ? lerp(target.x, attacker.x, 0.44) : (target.x + target.facing * 26);
+          const clashY = target.y - 84;
+          this.triggerParryEffects(target, clashX, clashY, '彈反! PARRY!');
+          target.vx = pushDir * 42;
+
+          if (canStagger) {
+            const recoilDir = target.x <= attacker.x ? 1 : -1;
+            attacker.state = 'hit';
+            attacker.stateTimer = 0;
+            attacker.stateDuration = 0.68;
+            attacker.vx = recoilDir * 205;
+            if (!attacker.isGrounded()) attacker.vy = Math.min(attacker.vy, -140);
+            attacker.targetPymScale = 1;
+            attacker.hitFlash = 1;
+            this.spawnPopup(attacker.x, attacker.y - 132, '破防硬直!', '#fb923c', 24);
+          }
+          return;
+        }
+
         const blocked = target.isBlocking && !isUlt;
         const chipRatio = opts.chipRatio || 0.2;
         const finalDmg = blocked ? Math.max(4, Math.round(amount * chipRatio)) : Math.round(amount);
@@ -6143,8 +6314,6 @@
         target.hitFlash = 1;
         attacker.addEnergy(blocked ? 8 : (isUlt ? 0 : (isHeavy ? 22 : 15)));
         target.addEnergy(blocked ? 10 : (isUlt ? 5 : 16));
-
-        const pushDir = opts.pushDir || (attacker.x <= target.x ? 1 : -1);
 
         if (blocked) {
           sfx.block();
@@ -6322,6 +6491,7 @@
             this.applyDamage(p.owner, opp, p.dmg, 360, true, 'BOOM!', false, {
               hitColor: '#fb923c',
               launchVy: -320,
+              noAttackerStagger: true,
               pushDir: p.vx >= 0 ? 1 : -1
             });
           }
@@ -6335,6 +6505,11 @@
           const opp = this.fighters[1 - p.owner.playerIndex];
           p.life -= dt;
 
+          // Golden sparkle trail on deflected projectiles
+          if (p.reflected && Math.random() < 0.7) {
+            this.spawnParticles(p.x, p.y, '#fde047', 1, 95);
+          }
+
           // Movement by projectile type
           if (p.type === 'grenade') {
             p.x += p.vx * dt;
@@ -6345,6 +6520,17 @@
             const hitWall = p.x <= 32 || p.x >= STAGE_W - 32;
             const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
             const hitOpp = oppVuln && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox());
+            if (hitOpp && opp.isParryActive()) {
+              this.triggerParryEffects(opp, p.x, p.y, '彈反反擊!');
+              p.owner = opp;
+              p.vx = clamp(-p.vx * 1.22, -1080, 1080);
+              p.facing = p.vx >= 0 ? 1 : -1;
+              p.dmg = Math.round(p.dmg * 1.2);
+              p.life = 1.6;
+              p.reflected = true;
+              p.x = opp.x + p.facing * (28 + p.r);
+              continue;
+            }
             if (hitOpp || hitWall || p.life <= 0) {
               this.explodeGrenade(p, opp);
               this.projectiles.splice(i, 1);
@@ -6353,25 +6539,34 @@
           }
 
           if (p.type === 'shield' || p.type === 'mjolnir') {
+            const hammerOwner = p.origOwner || p.owner;
             p.travelTimer += dt;
             p.spin += dt * 22;
-            if (!p.returning && (p.travelTimer >= (p.type === 'mjolnir' ? 0.46 : 0.44) || p.x <= 42 || p.x >= STAGE_W - 42)) {
-              p.returning = true;
-              p.hitSet.clear();
-            }
-            if (p.returning) {
-              const tx = p.owner.x;
-              const ty = p.owner.y - 84;
-              const dx = tx - p.x;
-              const dy = ty - p.y;
-              const d = Math.hypot(dx, dy) || 1;
-              const spd = p.type === 'mjolnir' ? 880 : 760;
-              p.vx = (dx / d) * spd;
-              p.vy = (dy / d) * spd;
-              if (d < 44) {
-                if (p.type === 'mjolnir') p.owner.hammerOut = false;
+            if (p.reflected) {
+              if (p.travelTimer >= 0.78 || p.x <= 32 || p.x >= STAGE_W - 32) {
+                if (p.type === 'mjolnir') hammerOwner.hammerOut = false;
                 this.projectiles.splice(i, 1);
                 continue;
+              }
+            } else {
+              if (!p.returning && (p.travelTimer >= (p.type === 'mjolnir' ? 0.46 : 0.44) || p.x <= 42 || p.x >= STAGE_W - 42)) {
+                p.returning = true;
+                p.hitSet.clear();
+              }
+              if (p.returning) {
+                const tx = p.owner.x;
+                const ty = p.owner.y - 84;
+                const dx = tx - p.x;
+                const dy = ty - p.y;
+                const d = Math.hypot(dx, dy) || 1;
+                const spd = p.type === 'mjolnir' ? 880 : 760;
+                p.vx = (dx / d) * spd;
+                p.vy = (dy / d) * spd;
+                if (d < 44) {
+                  if (p.type === 'mjolnir') hammerOwner.hammerOut = false;
+                  this.projectiles.splice(i, 1);
+                  continue;
+                }
               }
             }
             p.x += p.vx * dt;
@@ -6383,6 +6578,26 @@
 
             const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
             if (oppVuln && !p.hitSet.has(opp) && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox())) {
+              if (opp.isParryActive()) {
+                this.triggerParryEffects(opp, p.x, p.y, '彈反反擊!');
+                p.origOwner = hammerOwner;
+                const prevOwner = p.owner;
+                p.owner = opp;
+                p.reflected = true;
+                p.returning = false;
+                p.travelTimer = 0;
+                p.life = 1.15;
+                p.dmg = Math.round(p.dmg * 1.2);
+                p.hitSet.clear();
+                const dx = prevOwner.x - p.x;
+                const dy = (prevOwner.y - 82) - p.y;
+                const d = Math.hypot(dx, dy) || 1;
+                const spd = p.type === 'mjolnir' ? 920 : 840;
+                p.vx = (dx / d) * spd;
+                p.vy = (dy / d) * spd;
+                p.x = opp.x + (p.vx >= 0 ? 1 : -1) * (28 + p.r);
+                continue;
+              }
               p.hitSet.add(opp);
               if (p.type === 'mjolnir') {
                 sfx.thunder();
@@ -6390,6 +6605,7 @@
                 this.applyDamage(p.owner, opp, p.dmg, 290, true, 'MJOLNIR!', false, {
                   hitColor: '#7dd3fc',
                   launchVy: -220,
+                  noAttackerStagger: true,
                   pushDir: p.vx >= 0 ? 1 : -1
                 });
               } else {
@@ -6397,13 +6613,19 @@
                 this.applyDamage(p.owner, opp, p.dmg, 240, true, 'SHIELD!', false, {
                   hitColor: '#facc15',
                   launchVy: -150,
+                  noAttackerStagger: true,
                   pushDir: p.vx >= 0 ? 1 : -1
                 });
+              }
+              if (p.reflected) {
+                if (p.type === 'mjolnir') hammerOwner.hammerOut = false;
+                this.projectiles.splice(i, 1);
+                continue;
               }
             }
 
             if (p.life <= 0) {
-              if (p.type === 'mjolnir') p.owner.hammerOut = false;
+              if (p.type === 'mjolnir') hammerOwner.hammerOut = false;
               this.projectiles.splice(i, 1);
             }
             continue;
@@ -6414,10 +6636,22 @@
             p.y += p.vy * dt;
             const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
             if (oppVuln && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox())) {
+              if (opp.isParryActive()) {
+                this.triggerParryEffects(opp, p.x, p.y, '彈反反擊!');
+                p.owner = opp;
+                p.vx = clamp(-p.vx * 1.25, -1080, 1080);
+                p.vy = -p.vy;
+                p.dmg = Math.round(p.dmg * 1.2);
+                p.life = 1.5;
+                p.reflected = true;
+                p.x = opp.x + (p.vx >= 0 ? 1 : -1) * (28 + p.r);
+                continue;
+              }
               opp.webSlowTimer = 2.6;
               this.spawnParticles(p.x, p.y, '#ffffff', 14, 210);
               this.applyDamage(p.owner, opp, p.dmg, 160, false, 'WEBBED!', false, {
                 hitColor: '#ffffff',
+                noAttackerStagger: true,
                 pushDir: p.vx >= 0 ? 1 : -1
               });
               this.projectiles.splice(i, 1);
@@ -6445,10 +6679,22 @@
             }
             const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
             if (oppVuln && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox())) {
+              if (opp.isParryActive()) {
+                this.triggerParryEffects(opp, p.x, p.y, '彈反反擊!');
+                p.owner = opp;
+                p.vx = clamp(-p.vx * 1.28, -960, 960);
+                p.facing = p.vx >= 0 ? 1 : -1;
+                p.dmg = Math.round(p.dmg * 1.2);
+                p.life = 1.7;
+                p.reflected = true;
+                p.x = opp.x + p.facing * (28 + p.r);
+                continue;
+              }
               this.spawnParticles(p.x, p.y, '#ef4444', 8, 170);
               this.applyDamage(p.owner, opp, p.dmg, 95, false, p.isFlying ? 'SWARM!' : 'BITE!', false, {
                 hitColor: '#ef4444',
                 knockdownGain: 0.65,
+                noAttackerStagger: true,
                 pushDir: p.vx >= 0 ? 1 : -1
               });
               this.projectiles.splice(i, 1);
@@ -6569,6 +6815,22 @@
             const hitOpp = oppVuln && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox());
             const hitGround = p.y >= GROUND_Y - 8;
             if (hitOpp) {
+              if (!p.isUlt && opp.isParryActive()) {
+                this.triggerParryEffects(opp, p.x, p.y, '彈反反擊!');
+                const prevOwner = p.owner;
+                p.owner = opp;
+                const spd = clamp(Math.hypot(p.vx, p.vy) * 1.22, 680, 1080);
+                const dx = prevOwner.x - p.x;
+                const dy = (prevOwner.y - 82) - p.y;
+                const d = Math.hypot(dx, dy) || 1;
+                p.vx = (dx / d) * spd;
+                p.vy = (dy / d) * spd;
+                p.dmg = Math.round(p.dmg * 1.2);
+                p.life = 1.5;
+                p.reflected = true;
+                p.x = opp.x + (p.vx >= 0 ? 1 : -1) * (28 + p.r);
+                continue;
+              }
               sfx.kineticBoom();
               this.spawnShockwave(p.x, p.y, '#ec4899', p.isUlt ? 80 : 54, 4, 0.22);
               this.spawnParticles(p.x, p.y, '#f472b6', 14, 240);
@@ -6576,6 +6838,7 @@
                 hitColor: '#f472b6',
                 launchVy: p.isUlt ? -120 : -80,
                 knockdownGain: p.isUlt ? 0 : 0.85,
+                noAttackerStagger: true,
                 pushDir: p.vx >= 0 ? 1 : -1
               });
               this.projectiles.splice(i, 1);
@@ -6622,19 +6885,34 @@
         }
       }
 
-      update(dt) {
+      update(rawDt) {
         if (this.screen !== 'battle' || this.paused) {
           this.clearFrameInputs();
           return;
         }
 
-        this.bgTime += dt;
-        if (this.shake > 0) this.shake = Math.max(0, this.shake - dt * 42);
-        if (this.bannerTimer > 0) this.bannerTimer = Math.max(0, this.bannerTimer - dt);
+        if (this.slowMoTimer > 0) this.slowMoTimer = Math.max(0, this.slowMoTimer - rawDt);
+        if (this.parryScreenFlash > 0) this.parryScreenFlash = Math.max(0, this.parryScreenFlash - rawDt * 4.2);
+        for (let i = this.parryFlashes.length - 1; i >= 0; i--) {
+          this.parryFlashes[i].timer += rawDt;
+          if (this.parryFlashes[i].timer >= this.parryFlashes[i].duration) this.parryFlashes.splice(i, 1);
+        }
+
+        this.bgTime += rawDt;
+        if (this.shake > 0) this.shake = Math.max(0, this.shake - rawDt * 42);
+        if (this.bannerTimer > 0) this.bannerTimer = Math.max(0, this.bannerTimer - rawDt);
         if (this.superCutin) {
-          this.superCutin.timer -= dt;
+          this.superCutin.timer -= rawDt;
           if (this.superCutin.timer <= 0) this.superCutin = null;
         }
+
+        // Hitstop freeze frames for punchy combat feel (preserve pressed inputs so counterattacks buffer cleanly!)
+        if (this.hitstop > 0) {
+          this.hitstop = Math.max(0, this.hitstop - rawDt);
+          return;
+        }
+
+        const dt = rawDt * (this.slowMoTimer > 0 ? 0.32 : 1.0);
 
         // Update VFX
         for (let i = this.particles.length - 1; i >= 0; i--) {
@@ -6671,18 +6949,11 @@
           if (pop.timer >= pop.duration) this.popups.splice(i, 1);
         }
 
-        // Hitstop freeze frames for punchy combat feel
-        if (this.hitstop > 0) {
-          this.hitstop = Math.max(0, this.hitstop - dt);
-          this.clearFrameInputs();
-          return;
-        }
-
         const p1 = this.fighters[0];
         const p2 = this.fighters[1];
         const emptyInput = {
           left: false, right: false, up: false, down: false,
-          leftPressed: false, rightPressed: false, upPressed: false,
+          leftPressed: false, rightPressed: false, upPressed: false, downPressed: false,
           lightPressed: false, heavyPressed: false, specialPressed: false,
           ultimatePressed: false, finalUltimatePressed: false
         };
@@ -6794,6 +7065,26 @@
         this.drawProjectiles(ctx);
         this.drawVFX(ctx);
         ctx.restore();
+
+        // Golden Parry slow-mo & clash screen border flash
+        if (this.parryScreenFlash > 0 || this.slowMoTimer > 0) {
+          const fa = Math.max(this.parryScreenFlash * 0.24, this.slowMoTimer > 0 ? 0.10 : 0);
+          ctx.save();
+          const grad = ctx.createRadialGradient(
+            STAGE_W * 0.5, STAGE_H * 0.5, STAGE_H * 0.22,
+            STAGE_W * 0.5, STAGE_H * 0.5, STAGE_W * 0.62
+          );
+          grad.addColorStop(0, 'rgba(250, 204, 21, 0)');
+          grad.addColorStop(1, `rgba(250, 204, 21, ${fa.toFixed(3)})`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+          if (this.parryScreenFlash > 0.2) {
+            ctx.strokeStyle = `rgba(254, 240, 138, ${(this.parryScreenFlash * 0.7).toFixed(3)})`;
+            ctx.lineWidth = 8;
+            ctx.strokeRect(4, 4, STAGE_W - 8, STAGE_H - 8);
+          }
+          ctx.restore();
+        }
 
         // Screen-space overlays (unshaken)
         this.drawHUD(ctx);
@@ -6909,6 +7200,18 @@
         for (const p of this.projectiles) {
           ctx.save();
           ctx.translate(p.x, p.y);
+
+          if (p.reflected) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(254, 240, 138, 0.9)';
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, (p.r || 16) + 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
 
           if (p.type === 'grenade') {
             ctx.scale(p.facing || 1, 1);
@@ -7083,6 +7386,44 @@
       }
 
       drawVFX(ctx) {
+        // Golden Parry Clash Starbursts
+        for (const pf of this.parryFlashes) {
+          const u = clamp(pf.timer / pf.duration, 0, 1);
+          const a = clamp(1 - u, 0, 1);
+          const outerR = lerp(26, 92, 1 - Math.pow(1 - u, 2.4));
+          ctx.save();
+          ctx.translate(pf.x, pf.y);
+          ctx.rotate(u * 0.45);
+          ctx.globalAlpha = a;
+          // 8-point blazing golden comic starburst
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) {
+            const rad = i % 2 === 0 ? outerR : outerR * 0.24;
+            const ang = (i * Math.PI) / 8;
+            const sx = Math.cos(ang) * rad;
+            const sy = Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+          ctx.fill();
+          // Pure white hot core star
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? outerR * 0.58 : outerR * 0.15;
+            const ang = (i * Math.PI) / 4;
+            const sx = Math.cos(ang) * rad;
+            const sy = Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
         // Mega Explosions / Fireball Domes
         for (const ex of this.explosions) {
           const u = clamp(ex.timer / ex.duration, 0, 1);
