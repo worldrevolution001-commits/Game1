@@ -850,6 +850,7 @@
         this.knockdownGrounded = false;
         this.afterimages = [];
         this.walkPhase = 0;
+        this.walkDir = 1;
         this.idlePhase = Math.random() * Math.PI * 2;
         this.landingSquash = 0;
         this.clothDragX = 0;
@@ -858,6 +859,11 @@
         this.ultStep = 0;
         this.comboCount = 0;
         this.comboDisplayTimer = 0;
+      }
+
+      getWalkStride() {
+        const id = this.hero.id;
+        return id === 'spiderman' ? 28 : id === 'thor' ? 25 : 26;
       }
 
       isGrounded() {
@@ -1616,8 +1622,15 @@
           if (dir !== 0) {
             this.vx = lerp(this.vx, dir * moveSpeed, grounded ? Math.min(1, dt * 18) : Math.min(1, dt * 7));
             if (grounded) {
+              const gaitDir = dir === this.facing ? 1 : -1;
+              if (this.state !== 'move' || this.walkDir !== gaitDir) {
+                this.walkPhase = gaitDir > 0 ? 0.35 : -0.35;
+              }
               this.state = 'move';
-              this.walkPhase += dt * 13 * speedMul;
+              this.walkDir = gaitDir;
+              const speedRatio = clamp(Math.abs(this.vx) / Math.max(1, this.hero.speed), 0.38, 1.15);
+              const baseCadence = (this.hero.speed / this.getWalkStride()) * 0.88;
+              this.walkPhase += dt * baseCadence * speedRatio * gaitDir;
               if (Math.random() < dt * 8) {
                 game.spawnParticles(this.x - dir * 18, GROUND_Y - 2, 'rgba(148,163,184,0.6)', 1, 60);
               }
@@ -2867,24 +2880,113 @@
         const t = this.stateDuration > 0 ? clamp(this.stateTimer / this.stateDuration, 0, 1) : 0;
 
         if (this.state === 'move') {
+          const forward = (this.walkDir ?? 1) >= 0;
+          const stride = this.getWalkStride() * (forward ? 1 : 0.82);
           const w = Math.sin(this.walkPhase);
           const c = Math.cos(this.walkPhase);
-          const stride = id === 'spiderman' ? 30 : 27;
-          const bounce = Math.abs(c) * 5;
-          p.lean = id === 'spiderman' ? 0.26 : 0.18;
-          p.torsoTwist = w * 0.55;
-          p.headTilt = 0.06;
-          p.hipY = -54 - bounce + squash;
-          p.shoulderX = 9; p.shoulderY = -96 - bounce + squash;
-          p.headX = 14; p.headY = -118 - bounce + squash;
-          p.lFootX = w * stride;
-          p.lFootY = Math.min(0, -c * 16);
-          p.rFootX = -w * stride;
-          p.rFootY = Math.min(0, c * 16);
-          p.lHandX = 4 - w * 24;
-          p.lHandY = -78 - Math.abs(w) * 5;
-          p.rHandX = 12 + w * 24;
-          p.rHandY = -80 - Math.abs(w) * 5;
+          // Smooth C-infinity double-frequency gait bounce (lowest at split contact c=0, highest vaulting at passing |c|=1)
+          const vault = c * c * (forward ? 4.2 : 3.2);
+          const headVault = Math.pow(Math.cos(this.walkPhase - (forward ? 0.18 : -0.18)), 2) * (forward ? 4.0 : 3.0);
+
+          if (forward) {
+            if (id === 'spiderman') {
+              p.lean = 0.24;
+              p.headTilt = -0.08;
+              p.hipX = 1; p.hipY = -48.5 - vault + squash;
+              p.shoulderX = 12; p.shoulderY = -89.5 - vault + squash;
+              p.headX = 18; p.headY = -110.5 - headVault + squash;
+            } else {
+              p.lean = id === 'thor' ? 0.11 : 0.13;
+              p.headTilt = 0.03;
+              p.hipY = -54 - vault + squash;
+              p.shoulderX = 7; p.shoulderY = -97 - vault + squash;
+              p.headX = 11; p.headY = -119 - headVault + squash;
+            }
+          } else {
+            // Tactical guarded backpedal: upright torso facing opponent instead of leaning forward while retreating
+            if (id === 'spiderman') {
+              p.lean = 0.08;
+              p.headTilt = -0.05;
+              p.hipY = -49.5 - vault + squash;
+              p.shoulderX = 6; p.shoulderY = -91.5 - vault + squash;
+              p.headX = 10; p.headY = -112.5 - headVault + squash;
+            } else {
+              p.lean = 0.02;
+              p.headTilt = 0.02;
+              p.hipY = -55 - vault + squash;
+              p.shoulderX = 2.5; p.shoulderY = -98.5 - vault + squash;
+              p.headX = 5; p.headY = -120.5 - headVault + squash;
+            }
+          }
+
+          p.torsoTwist = 0.16 + w * (forward ? 0.30 : 0.18);
+
+          // Per-leg gait solver: trailing ankle tuck during swing, extended push-off at rear, flexed absorption in front
+          const solveStepLeg = (phase) => {
+            const s = Math.sin(phase);
+            const co = Math.cos(phase);
+            const lift = co > 0 ? Math.pow(co, 1.15) : 0;
+            const liftH = forward ? 14.5 : 11;
+            const tuck = -lift * (forward ? 9.0 : 4.0);
+            const centerX = forward ? -2 : -1;
+            const stanceSoft = 0.49 + 0.19 * s; // 0.30 straight rear toe-off -> 0.49 tall mid-stance -> 0.68 front landing
+            return {
+              fx: centerX + s * stride + tuck,
+              fy: -lift * liftH,
+              soft: clamp(stanceSoft + lift * 0.46, 0.28, 1.0)
+            };
+          };
+
+          const legL = solveStepLeg(this.walkPhase);
+          const legR = solveStepLeg(this.walkPhase + Math.PI);
+          p.lFootX = legL.fx; p.lFootY = legL.fy; p.kneeSoftL = legL.soft;
+          p.rFootX = legR.fx; p.rFootY = legR.fy; p.kneeSoftR = legR.soft;
+
+          // Natural pendulum arm swing: relaxed extended elbow on backswing past hip, crisp bent-elbow drive in front
+          const swingAmp = forward ? 1 : 0.62;
+          const swL = -w * swingAmp;
+          const fwdL = Math.max(0, swL);
+          const backL = Math.max(0, -swL);
+          const swR = w * swingAmp;
+          const fwdR = Math.max(0, swR);
+          const backR = Math.max(0, -swR);
+
+          p.elbowSoftL = clamp(0.62 + 0.38 * swL, 0.28, 1.0);
+          p.elbowSoftR = id === 'cap' ? 0.95 : id === 'gambit' ? 0.72 : clamp(0.62 + 0.38 * swR, 0.28, 1.0);
+
+          if (id === 'cap' || id === 'antman') {
+            p.lHandX = 4 + fwdL * 19 - backL * 18;
+            p.lHandY = -54 - fwdL * 30 + backL * 4 - vault * 0.6;
+          } else if (id === 'spiderman') {
+            p.lHandX = 2 + fwdL * 21 - backL * 19;
+            p.lHandY = -50 - fwdL * 23 + backL * 3 - vault * 0.6;
+          } else {
+            p.lHandX = 1 + fwdL * 20 - backL * 18;
+            p.lHandY = -53 - fwdL * 25 + backL * 4 - vault * 0.6;
+          }
+
+          if (id === 'cap') {
+            // Vibranium shield held steady in front guard with subtle stride rhythm
+            p.rHandX = (forward ? 26 : 24) + swR * 5;
+            p.rHandY = -82 - fwdR * 4 - vault * 0.7;
+          } else if (id === 'thor') {
+            // Mjolnir carried low with weighty momentum at hip/side
+            p.rHandX = 7 + fwdR * 19 - backR * 16;
+            p.rHandY = -54 - fwdR * 16 + backR * 3 - vault * 0.6;
+          } else if (id === 'gambit') {
+            // Bo Staff carried sleekly angled beside hip
+            p.rHandX = 12 + swR * 8;
+            p.rHandY = -59 - Math.abs(swR) * 3 - vault * 0.6;
+          } else if (id === 'spiderman') {
+            p.rHandX = 6 + fwdR * 24 - backR * 17;
+            p.rHandY = -50 - fwdR * 24 + backR * 3 - vault * 0.6;
+          } else if (id === 'antman') {
+            p.rHandX = 8 + fwdR * 22 - backR * 16;
+            p.rHandY = -54 - fwdR * 30 + backR * 4 - vault * 0.6;
+          } else {
+            p.rHandX = 7 + fwdR * 22 - backR * 16;
+            p.rHandY = -53 - fwdR * 26 + backR * 4 - vault * 0.6;
+          }
         } else if (this.state === 'jump') {
           const rising = this.vy < 0;
           p.lean = rising ? 0.08 : 0.16;
@@ -3229,14 +3331,19 @@
             } else if (ft < 0.65) {
               const w = Math.sin(this.walkPhase);
               const c = Math.cos(this.walkPhase);
-              p.lean = 0.32; p.torsoTwist = w * 0.6;
-              p.hipY = -50 - Math.abs(c) * 4;
-              p.shoulderX = 16; p.shoulderY = -92 - Math.abs(c) * 4;
-              p.headX = 22; p.headY = -114 - Math.abs(c) * 4;
-              p.lFootX = w * 30; p.lFootY = Math.min(0, -c * 16);
-              p.rFootX = -w * 30; p.rFootY = Math.min(0, c * 16);
-              p.lHandX = -w * 24; p.lHandY = -74;
-              p.rHandX = 16 + w * 24; p.rHandY = -78;
+              const vault = c * c * 4.5;
+              const liftL = c > 0 ? Math.pow(c, 1.15) : 0;
+              const liftR = -c > 0 ? Math.pow(-c, 1.15) : 0;
+              p.lean = 0.30; p.torsoTwist = 0.15 + w * 0.42;
+              p.hipY = -51 - vault;
+              p.shoulderX = 15; p.shoulderY = -93 - vault;
+              p.headX = 21; p.headY = -114 - vault;
+              p.lFootX = -3 + w * 29 - liftL * 8; p.lFootY = -liftL * 15;
+              p.rFootX = -3 - w * 29 - liftR * 8; p.rFootY = -liftR * 15;
+              p.kneeSoftL = clamp(0.48 + 0.19 * w + liftL * 0.46, 0.28, 1.0);
+              p.kneeSoftR = clamp(0.48 - 0.19 * w + liftR * 0.46, 0.28, 1.0);
+              p.lHandX = 3 - w * 21; p.lHandY = -55 - Math.max(0, -w) * 26;
+              p.rHandX = 11 + w * 21; p.rHandY = -56 - Math.max(0, w) * 26;
             } else if (ft < 1.16) {
               p.lean = -0.24; p.torsoTwist = 0.50;
               p.hipY = -58; p.shoulderX = -8; p.headX = -4;
@@ -3401,8 +3508,8 @@
         // Solve true 2-bone analytical IK joints for both legs (thigh=31, shin=30) & both arms (bicep=25, forearm=24)
         p.lLegIK = this.solveTwoBoneIK(p.lHipX, p.lHipY, p.lFootX, p.lFootY - 4, 31, 29, p.kneeDirL, p.kneeSoftL ?? 1);
         p.rLegIK = this.solveTwoBoneIK(p.rHipX, p.rHipY, p.rFootX, p.rFootY - 4, 31, 29, p.kneeDirR, p.kneeSoftR ?? 1);
-        p.lArmIK = this.solveTwoBoneIK(p.lShoulderX, p.lShoulderY, p.lHandX, p.lHandY, 25, 24, p.elbowDirL);
-        p.rArmIK = this.solveTwoBoneIK(p.rShoulderX, p.rShoulderY, p.rHandX, p.rHandY, 25, 24, p.elbowDirR);
+        p.lArmIK = this.solveTwoBoneIK(p.lShoulderX, p.lShoulderY, p.lHandX, p.lHandY, 25, 24, p.elbowDirL, p.elbowSoftL ?? 1);
+        p.rArmIK = this.solveTwoBoneIK(p.rShoulderX, p.rShoulderY, p.rHandX, p.rHandY, 25, 24, p.elbowDirR, p.elbowSoftR ?? 1);
 
         return p;
       }
@@ -3776,8 +3883,10 @@
 
       drawHeroBoot(ctx, id, jx, jy, fx, fy, isFront, flash) {
         const shinAng = Math.atan2(fy - jy, fx - jx) - Math.PI * 0.5;
-        const planted = fy > -4 && this.isGrounded();
-        const bootAng = planted ? clamp(shinAng * 0.18, -0.16, 0.16) : clamp(shinAng * 0.55, -0.85, 0.85);
+        const liftBlend = this.isGrounded() ? clamp(-fy / 8, 0, 1) : 1;
+        const plantedAng = clamp(shinAng * 0.16, -0.14, 0.14);
+        const airAng = clamp(shinAng * 0.52, -0.75, 0.75);
+        const bootAng = lerp(plantedAng, airAng, liftBlend);
 
         ctx.save();
         ctx.translate(fx, fy);
@@ -4897,7 +5006,8 @@
           ctx.save();
           ctx.translate(p.rHandX, p.rHandY);
           let angle = this.state === 'heavy' || this.state === 'light' || this.state === 'airLight' ? 0.58 : -0.32;
-          if (this.state === 'victory') angle = -0.12;
+          if (this.state === 'move') angle = 0.46 + Math.sin(this.walkPhase) * ((this.walkDir ?? 1) >= 0 ? 0.24 : 0.14);
+          else if (this.state === 'victory') angle = -0.12;
           if (this.state === 'finalUltimate') {
             angle = this.stateTimer < 1.22 ? 0 : 1.25;
           }
@@ -4910,6 +5020,7 @@
           ctx.translate(p.rHandX, p.rHandY);
           let staffAngle = -0.62;
           if (this.state === 'idle' || this.state === 'victory') staffAngle = 1.52; // Planted vertically on ground in swagger stance!
+          else if (this.state === 'move') staffAngle = -2.52 + Math.sin(this.walkPhase) * 0.10; // Sleek trailing martial-arts carry!
           else if (this.state === 'light' || this.state === 'heavy' || this.state === 'airLight') staffAngle = 0.16;
           ctx.rotate(staffAngle);
           const charged = ['light', 'heavy', 'airLight', 'special', 'ultimate', 'finalUltimate'].includes(this.state);
