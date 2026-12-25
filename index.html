@@ -228,7 +228,7 @@
         <span class="px-2 py-0.5 rounded bg-red-600 text-white font-comic text-base sm:text-xl tracking-wider border border-black shadow">MARVEL</span>
         <div class="truncate">
           <h1 class="font-comic text-lg sm:text-2xl text-yellow-400 leading-none drop-shadow">漫威：終極對決</h1>
-          <p class="hidden sm:block text-[10px] text-slate-400 tracking-wider font-bold">COSMIC CLASH · 6 HEROES EDITION</p>
+          <p class="hidden sm:block text-[10px] text-slate-400 tracking-wider font-bold">COSMIC CLASH · 7 HEROES EDITION</p>
         </div>
       </div>
 
@@ -296,20 +296,20 @@
         </div>
       </div>
       <p id="pick-hint" class="mt-2 text-center text-[11px] sm:text-xs text-slate-300">
-        點擊上方 <b class="text-sky-300">P1</b> 或 <b class="text-rose-300">P2/CPU</b> 欄位可切換指派對象，再點下方 6 位英雄卡片選擇出戰角色！
+        點擊上方 <b class="text-sky-300">P1</b> 或 <b class="text-rose-300">P2/CPU</b> 欄位可切換指派對象，再點下方 7 位英雄卡片選擇出戰角色！
       </p>
     </section>
 
-    <!-- 6-Hero Roster Grid (2x3 on mobile, 3x2 on tablet/desktop) -->
+    <!-- 7-Hero Roster Grid -->
     <section class="flex-1 flex flex-col gap-2">
       <div class="flex items-center justify-between px-1">
         <h2 class="font-bold text-sm sm:text-base text-yellow-300 flex items-center gap-2">
           <span>🦸 選擇參戰英雄</span>
-          <span class="px-2 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-400/50 text-yellow-300 text-[11px]">共 6 位英雄</span>
+          <span class="px-2 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-400/50 text-yellow-300 text-[11px]">共 7 位英雄</span>
         </h2>
-        <span class="text-[11px] text-emerald-300 font-bold">✨ 蟻人 (螞蟻遠攻) &amp; 牌皇</span>
+        <span class="text-[11px] text-emerald-300 font-bold">✨ 全新參戰：尚氣 (十環宗師) · 蟻人 · 牌皇</span>
       </div>
-      <div id="hero-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 pb-4"></div>
+      <div id="hero-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3 pb-4"></div>
     </section>
   </main>
 
@@ -417,11 +417,17 @@
           <span class="text-orange-300">🔥 終極奧義(200)：<b>量子潛行·神出鬼沒重拳</b>（縮至極小令對手頭冒問號，瞬間現身背後蓄力重拳擊飛）</span>
         </div>
         <div class="bg-fuchsia-950/70 border border-pink-400/70 rounded-lg p-2.5">
-          <b class="text-pink-300">🃏 牌皇 (Gambit) <span class="px-1 bg-emerald-500 text-black rounded text-[10px]">NEW</span></b>：中遠距長棍 × 動能爆牌型。<br/>
+          <b class="text-pink-300">🃏 牌皇 (Gambit)</b>：中遠距長棍 × 動能爆牌型。<br/>
           輕擊：<b>長棍連掃</b>（超長判定動能揮擊）｜重擊：<b>動能長棍猛突</b>（充能爆衝）<br/>
           跳躍：<b>空中旋棍斬</b>｜下降：<b>空中炸牌俯衝</b>（下墜同時擲出爆裂王牌）<br/>
           遠攻：<b>動能撲克三連發</b>｜奧義(100)：<b>五牌動能陷阱陣</b>（擲五張牌插於對手身旁引爆）<br/>
           <span class="text-orange-300">🔥 終極奧義(200)：<b>皇家同花順·終極大爆破</b>（雙手拉牌前搖後狂擲王牌，最後一張命中目標引發驚天大爆炸）</span>
+        </div>
+        <div class="bg-amber-950/75 border border-amber-400/80 rounded-lg p-2.5 sm:col-span-2">
+          <b class="text-amber-300">🐉 尚氣 (Shang-Chi) <span class="px-1 bg-emerald-500 text-black rounded text-[10px]">NEW</span></b>：大羅武學 × 十環御氣連段型。<br/>
+          輕擊：<b>寸勁連環掌・十環鞭擊</b>｜重擊：<b>十環震山雙掌爆衝</b>（剛猛突進震飛）｜跳躍：<b>凌空旋風腿</b>｜下降：<b>十環墜星擊</b><br/>
+          遠攻：<b>十環飛鎖三連環</b>｜奧義(100)：<b>踏環亂舞</b>（將十環拋向空中作踏板，高速折返連踢後將對手重重砸向地面）<br/>
+          <span class="text-orange-300">🔥 終極奧義(200)：<b>大羅神龍・十環歸一</b>（太極起手十環高速旋轉由藍轉金，化作神龍虛影纏繞對手；躍至高空雙掌引導十環能量貫穿目標引發金色氣爆）</span>
         </div>
       </div>
 
@@ -439,7 +445,7 @@
       <div class="flex flex-col gap-2.5 pt-2">
         <button id="btn-resume" class="arcade-btn btn-blue py-2.5 text-sm">▶ 繼續對戰</button>
         <button id="btn-restart-match" class="arcade-btn btn-gold py-2.5 text-sm">🔄 重新開局</button>
-        <button id="btn-back-lobby-pause" class="arcade-btn btn-red py-2.5 text-sm">🦸 返回 6 人選角大廳</button>
+        <button id="btn-back-lobby-pause" class="arcade-btn btn-red py-2.5 text-sm">🦸 返回 7 人選角大廳</button>
       </div>
     </div>
   </div>
@@ -653,8 +659,34 @@
         ultimateName: '五牌動能陷阱陣 FIVE-CARD TRAP',
         finalUltimateName: '皇家同花順·終極大爆破 ROYAL FLUSH',
         stats: { power: 84, speed: 92, range: 94 },
-        isNew: true,
+        isNew: false,
         badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="29" fill="#3b0764" stroke="#000" stroke-width="3"/><path d="M16 24 L21 10 L28 16 L33 8 L40 16 L47 11 L48 25 Z" fill="#7c2d12" stroke="#000" stroke-width="2.2"/><path d="M18 23 H46 L44 47 Q32 54 20 47 Z" fill="#1e293b" stroke="#000" stroke-width="2.3"/><path d="M23 26 H41 L39 45 Q32 49 25 45 Z" fill="#f1c27d" stroke="#000" stroke-width="1.8"/><rect x="24" y="29" width="6" height="3.5" rx="1" fill="#f472b6" stroke="#000" stroke-width="1"/><rect x="34" y="29" width="6" height="3.5" rx="1" fill="#f472b6" stroke="#000" stroke-width="1"/><rect x="43" y="34" width="12" height="17" rx="2" transform="rotate(14 49 42)" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'shangchi',
+        name: '尚氣',
+        enName: 'SHANG-CHI',
+        title: '十環宗師',
+        quote: '「十環隨心，大羅神龍——剛柔並濟，方為武道！」',
+        primary: '#991b1b',
+        secondary: '#f59e0b',
+        accent: '#facc15',
+        skin: '#e5b887',
+        hp: 990,
+        speed: 405,
+        jumpVel: -815,
+        lightDmg: 42,
+        heavyDmg: 90,
+        lightName: '寸勁連環掌',
+        heavyName: '十環震山爆衝',
+        airLightName: '凌空旋風腿',
+        diveName: '十環墜星擊',
+        specialName: '十環飛鎖三連環',
+        ultimateName: '踏環亂舞 RING-STEP BARRAGE',
+        finalUltimateName: '大羅神龍・十環歸一 TA LO DRAGON',
+        stats: { power: 88, speed: 94, range: 90 },
+        isNew: true,
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12"><circle cx="32" cy="32" r="29" fill="#450a0a" stroke="#000" stroke-width="3"/><circle cx="14" cy="22" r="5" fill="none" stroke="#facc15" stroke-width="2.5"/><circle cx="50" cy="22" r="5" fill="none" stroke="#facc15" stroke-width="2.5"/><circle cx="11" cy="36" r="4.8" fill="none" stroke="#38bdf8" stroke-width="2.3"/><circle cx="53" cy="36" r="4.8" fill="none" stroke="#f59e0b" stroke-width="2.3"/><path d="M18 46 L23 39 H41 L46 46 Q32 56 18 46 Z" fill="#991b1b" stroke="#000" stroke-width="2.2"/><path d="M26 40 L32 50 L38 40" fill="none" stroke="#f59e0b" stroke-width="2"/><ellipse cx="32" cy="29" rx="13" ry="14.5" fill="#e5b887" stroke="#000" stroke-width="2.3"/><path d="M18 27 Q17 13 31 12 Q46 12 46 27 L42 22 L36 24 L31 19 L25 24 L20 22 Z" fill="#0f172a" stroke="#000" stroke-width="2.2"/><path d="M24 27 L29 28.5 M40 27 L35 28.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="31" r="1.8" fill="#0f172a"/><circle cx="37" cy="31" r="1.8" fill="#0f172a"/></svg>`
       }
     ];
 
@@ -767,6 +799,23 @@
       cardThrow() { this.playTone(1120, 580, 0.08, 'triangle', 0.12); this.playNoise(0.07, 0.1, 3200); }
       cardRiffle() { this.playTone(1450, 920, 0.045, 'triangle', 0.1); this.playNoise(0.04, 0.09, 3800); }
       kineticBoom() { this.playNoise(0.18, 0.25, 1100); this.playTone(460, 95, 0.18, 'sawtooth', 0.16); }
+      tenRingsClang() {
+        // Resonant ancient iron-gold ring chime + whip whoosh
+        this.playTone(980, 1680, 0.16, 'triangle', 0.16);
+        this.playTone(1460, 1120, 0.22, 'sine', 0.13);
+        this.playNoise(0.10, 0.14, 2800);
+      }
+      taiChiHum() {
+        // Deep harmonic Ta Lo spiritual resonance hum
+        this.playTone(220, 440, 0.55, 'sine', 0.14);
+        this.playTone(330, 660, 0.55, 'triangle', 0.10);
+      }
+      dragonRoar() {
+        // Majestic Ta Lo Great Protector dragon roar + golden chi surge
+        this.playNoise(0.50, 0.26, 950);
+        this.playTone(165, 420, 0.36, 'sawtooth', 0.18);
+        this.playTone(520, 195, 0.48, 'triangle', 0.16);
+      }
       questionPop() {
         this.playTone(340, 680, 0.13, 'sine', 0.16);
         setTimeout(() => this.playTone(580, 880, 0.11, 'triangle', 0.13), 75);
@@ -856,6 +905,8 @@
         this.questionMarkTimer = 0;
         this.ignoreGravity = false;
         this.stealthHidden = false;
+        this.ringsDetached = false;
+        this.ultRings = null;
         this.fUltData = null;
         this.invulnTimer = 0;
         this.knockdownBuildup = 0;
@@ -875,7 +926,7 @@
 
       getWalkStride() {
         const id = this.hero.id;
-        return id === 'spiderman' ? 28 : id === 'thor' ? 25 : 26;
+        return id === 'spiderman' ? 28 : id === 'shangchi' ? 27 : id === 'thor' ? 25 : 26;
       }
 
       isGrounded() {
@@ -913,6 +964,7 @@
           let h = 44;
           let yOff = 98;
           if (id === 'gambit') { reach = 104; h = 50; yOff = 104; }
+          else if (id === 'shangchi') { reach = this.comboStep === 2 ? 96 : 80; h = 48; yOff = 100; }
           else if (id === 'thor') { reach = 88; h = 56; yOff = 106; }
           else if (id === 'antman') { reach = 82; h = 44; yOff = 86; }
           else if (id === 'spiderman' && this.comboStep === 2) { reach = 86; h = 52; yOff = 104; }
@@ -931,20 +983,21 @@
           else if (id === 'spiderman') { reach = 104; h = 62; yOff = 96; }
           else if (id === 'antman') { reach = 120; h = 88; yOff = 112; }
           else if (id === 'gambit') { reach = 128; h = 56; yOff = 106; }
+          else if (id === 'shangchi') { reach = 116; h = 66; yOff = 106; }
           const w = reach * s;
           return { x: f > 0 ? this.x + 4 : this.x - 4 - w, y: this.y - yOff * s, w, h: h * s };
         }
 
         if (this.state === 'airLight') {
           if (t < 0.16 || t > 0.78) return null;
-          const reach = (id === 'gambit' ? 104 : (id === 'thor' ? 94 : 84)) * s;
+          const reach = (id === 'gambit' ? 104 : (id === 'thor' || id === 'shangchi' ? 92 : 84)) * s;
           const h = 62 * s;
           return { x: f > 0 ? this.x - 6 : this.x + 6 - reach, y: this.y - 84 * s, w: reach, h };
         }
 
         if (this.state === 'dive') {
           if (this.diveLanded || t < 0.12) return null;
-          const w = (id === 'antman' ? 108 : 84) * s;
+          const w = (id === 'antman' ? 108 : 86) * s;
           const h = 86 * s;
           return { x: this.x - w * 0.5 + f * 18, y: this.y - h + 14, w, h };
         }
@@ -960,6 +1013,7 @@
         if (id === 'thor') return { word: second ? 'CRACK!' : 'THWACK!', hitColor: '#7dd3fc', knockback: second ? 270 : 160, launchVy: second ? -160 : 0, hitstun: 0.28 };
         if (id === 'spiderman') return { word: second ? 'WHIP!' : 'SNAP!', hitColor: '#f8fafc', knockback: second ? 200 : 100, launchVy: second ? -180 : 0, hitstun: 0.24 };
         if (id === 'antman') return { word: second ? 'MICRO!' : 'ZIP!', hitColor: '#ef4444', knockback: second ? 210 : 115, launchVy: second ? -120 : 0, hitstun: 0.24 };
+        if (id === 'shangchi') return { word: second ? 'TEN RINGS!' : 'CHI PALM!', hitColor: '#facc15', knockback: second ? 225 : 125, launchVy: second ? -140 : 0, hitstun: 0.25 };
         return { word: second ? 'SNAP!' : 'STAFF!', hitColor: '#f472b6', knockback: second ? 230 : 135, launchVy: second ? -110 : 0, hitstun: 0.25 };
       }
 
@@ -970,14 +1024,15 @@
         if (id === 'thor') return { word: 'THUNDER SLAM!', hitColor: '#38bdf8', knockback: 360, launchVy: -510, hitstun: 0.46 };
         if (id === 'spiderman') return { word: 'WEB KICK!', hitColor: '#f8fafc', knockback: 380, launchVy: -310, hitstun: 0.38 };
         if (id === 'antman') return { word: 'GIANT STOMP!', hitColor: '#ef4444', knockback: 410, launchVy: -490, hitstun: 0.45 };
+        if (id === 'shangchi') return { word: 'RING BLAST!', hitColor: '#facc15', knockback: 395, launchVy: -380, chipRatio: 0.28, hitstun: 0.42 };
         return { word: 'KINETIC THRUST!', hitColor: '#f472b6', knockback: 390, launchVy: -320, hitstun: 0.4 };
       }
 
       getAirLightHitOptions() {
         const id = this.hero.id;
-        const colors = { ironman: '#38bdf8', cap: '#facc15', thor: '#7dd3fc', spiderman: '#ffffff', antman: '#ef4444', gambit: '#f472b6' };
+        const colors = { ironman: '#38bdf8', cap: '#facc15', thor: '#7dd3fc', spiderman: '#ffffff', antman: '#ef4444', gambit: '#f472b6', shangchi: '#facc15' };
         return {
-          word: 'AIR HIT!',
+          word: id === 'shangchi' ? 'SPIRAL KICK!' : 'AIR HIT!',
           hitColor: colors[id] || '#facc15',
           knockback: 185,
           launchVy: -220,
@@ -993,14 +1048,15 @@
           thor: 'METEOR HAMMER!',
           spiderman: 'DIVE KICK!',
           antman: 'GIANT CRUSH!',
-          gambit: 'ACE DIVE!'
+          gambit: 'ACE DIVE!',
+          shangchi: 'TEN RINGS DROP!'
         };
-        const colors = { ironman: '#38bdf8', cap: '#facc15', thor: '#7dd3fc', spiderman: '#ffffff', antman: '#ef4444', gambit: '#f472b6' };
+        const colors = { ironman: '#38bdf8', cap: '#facc15', thor: '#7dd3fc', spiderman: '#ffffff', antman: '#ef4444', gambit: '#f472b6', shangchi: '#facc15' };
         return {
           word: words[id] || 'CRASH!',
           hitColor: colors[id] || '#facc15',
           knockback: 320,
-          launchVy: id === 'thor' || id === 'antman' ? -420 : -260,
+          launchVy: id === 'thor' || id === 'antman' ? -420 : -280,
           chipRatio: id === 'cap' ? 0.35 : 0.22,
           hitstun: 0.4
         };
@@ -1064,6 +1120,10 @@
           this.vx = this.facing * (this.comboStep === 2 ? 340 : 250);
           sfx.pymShrink();
           this.addAfterimage('#ef4444');
+        } else if (this.hero.id === 'shangchi') {
+          this.stateDuration = 0.23;
+          if (this.comboStep === 2) sfx.tenRingsClang();
+          else sfx.whoosh();
         } else {
           sfx.whoosh();
         }
@@ -1103,6 +1163,9 @@
         } else if (id === 'gambit') {
           this.vx = this.facing * 510;
           sfx.cardThrow();
+        } else if (id === 'shangchi') {
+          this.vx = this.facing * 500;
+          sfx.tenRingsClang();
         }
       }
 
@@ -1140,6 +1203,8 @@
         if (this.hero.id === 'antman') {
           this.targetPymScale = 1.56;
           sfx.pymShrink();
+        } else if (this.hero.id === 'shangchi') {
+          sfx.tenRingsClang();
         } else {
           sfx.whoosh();
         }
@@ -1176,6 +1241,41 @@
         else if (id === 'spiderman') this.stateDuration = 1.25;
         else if (id === 'antman') { this.stateDuration = 1.55; this.targetPymScale = 1.85; }
         else if (id === 'gambit') this.stateDuration = 0.86;
+        else if (id === 'shangchi') {
+          // 踏環亂舞: Toss 10 rings into the sky as stepping-stone footholds, high-speed ricochet kick barrage, final slam!
+          this.stateDuration = 1.66;
+          this.invulnTimer = 1.74;
+          this.ignoreGravity = true;
+          this.ringsDetached = true;
+          const opp = game && game.fighters ? game.fighters[1 - this.playerIndex] : null;
+          if (opp && Math.abs(opp.x - this.x) > 8) this.facing = opp.x >= this.x ? 1 : -1;
+          const cx = clamp(opp ? opp.x : this.x + this.facing * 230, 185, STAGE_W - 185);
+          this.ultCenter = cx;
+          this.ultHitSeg = -1;
+          this.ultSlammed = false;
+          const ringLayout = [
+            { dx: -126, dy: -96 },
+            { dx: 128, dy: -128 },
+            { dx: -132, dy: -168 },
+            { dx: 126, dy: -202 },
+            { dx: -106, dy: -232 },
+            { dx: 0, dy: -262 },
+            { dx: -72, dy: -66 },
+            { dx: 72, dy: -66 },
+            { dx: -76, dy: -148 },
+            { dx: 76, dy: -148 }
+          ];
+          this.ultRings = ringLayout.map(rl => ({
+            startX: this.x,
+            startY: this.y - 86,
+            tx: clamp(cx + rl.dx, 56, STAGE_W - 56),
+            ty: GROUND_Y + rl.dy,
+            x: this.x,
+            y: this.y - 86,
+            pulse: 0
+          }));
+          sfx.tenRingsClang();
+        }
         game.triggerUltimateCinematic(this, false);
       }
 
@@ -1251,6 +1351,21 @@
             chargeAceDone: false,
             finalAceThrown: false
           };
+        } else if (id === 'shangchi') {
+          // 大羅神龍・十環歸一: Tai-Chi startup (blue -> gold rings) -> Coiling Ta Lo Dragon phantom -> Sky leap twin-palm golden beam & mega chi explosion!
+          const oppX = opponent ? clamp(opponent.x, 130, STAGE_W - 130) : clamp(this.x + this.facing * 290, 130, STAGE_W - 130);
+          this.stateDuration = 2.76;
+          this.ignoreGravity = true;
+          this.ringsDetached = true;
+          this.fUltData = {
+            startX: this.x,
+            targetX: oppX,
+            colorShift: 0,
+            taiChiSound: false,
+            dragonSound: false,
+            beamFired: false,
+            blastDone: false
+          };
         }
 
         this.invulnTimer = this.stateDuration + 0.15;
@@ -1283,9 +1398,15 @@
           if (this.comboDisplayTimer <= 0) this.comboCount = 0;
         }
 
-        if (this.state !== 'finalUltimate') {
+        if (this.state !== 'finalUltimate' && !(this.state === 'ultimate' && this.hero.id === 'shangchi')) {
           this.ignoreGravity = false;
+        }
+        if (this.state !== 'finalUltimate') {
           this.stealthHidden = false;
+        }
+        if (this.state !== 'ultimate' && this.state !== 'finalUltimate') {
+          this.ringsDetached = false;
+          this.ultRings = null;
         }
 
         // Smooth delayed HP bar
@@ -1735,6 +1856,22 @@
           } else {
             this.vx *= Math.pow(0.04, dt);
           }
+        } else if (id === 'shangchi') {
+          if (progress < 0.48) {
+            this.vx = this.facing * 460;
+            if (Math.random() < 0.6) this.addAfterimage('#facc15');
+          } else {
+            this.vx *= Math.pow(0.03, dt);
+          }
+          if (progress > 0.34 && !this.heavyBurstDone) {
+            this.heavyBurstDone = true;
+            sfx.tenRingsClang();
+            const bx = this.x + this.facing * 62;
+            const by = this.y - 84;
+            game.spawnShockwave(bx, by, '#facc15', 86, 5.5, 0.26);
+            game.spawnShockwave(bx, by, '#38bdf8', 54, 3.5, 0.20);
+            game.spawnParticles(bx, by, '#fde047', 16, 260);
+          }
         }
       }
 
@@ -1748,8 +1885,8 @@
         this.scaleY = 0.74;
 
         const id = this.hero.id;
-        const impactRadius = id === 'antman' || id === 'thor' ? 148 : 112;
-        const colors = { ironman: '#38bdf8', cap: '#facc15', thor: '#7dd3fc', spiderman: '#f43f5e', antman: '#ef4444', gambit: '#f472b6' };
+        const impactRadius = id === 'antman' || id === 'thor' ? 148 : 118;
+        const colors = { ironman: '#38bdf8', cap: '#facc15', thor: '#7dd3fc', spiderman: '#f43f5e', antman: '#ef4444', gambit: '#f472b6', shangchi: '#facc15' };
         const col = colors[id] || '#facc15';
 
         if (id === 'antman') sfx.giantStomp();
@@ -1904,12 +2041,129 @@
               r: 15, dmg: 34, life: 1.4, spin: 0, color: '#f472b6'
             });
           }
+        } else if (id === 'shangchi') {
+          // Shang-Chi Ranged Attack: 3 Chained Golden-Blue Ten Rings Whip Volley
+          sfx.tenRingsClang();
+          game.spawnParticles(muzzleX, muzzleY, '#facc15', 14, 230);
+          for (let i = 0; i < 3; i++) {
+            game.projectiles.push({
+              owner: this,
+              type: 'ten_ring',
+              x: muzzleX - this.facing * (i * 34),
+              y: muzzleY + (i - 1) * 7,
+              baseY: muzzleY + (i - 1) * 7,
+              vx: this.facing * (735 - i * 28),
+              vy: 0,
+              r: 16,
+              dmg: 29,
+              life: 1.45,
+              phase: i * 1.45,
+              spin: i * 0.8,
+              ringIdx: i
+            });
+          }
         }
       }
 
       updateUltimateBehavior(dt, game, opponent) {
         const id = this.hero.id;
         this.ultTick += dt;
+
+        if (id === 'shangchi') {
+          // 奧義：踏環亂舞 — Toss 10 Rings into the sky as stepping-stone footholds, high-speed ricochet kick barrage, final heavy slam!
+          const t = this.stateTimer;
+          const rings = this.ultRings || [];
+          const deployU = clamp(t / 0.20, 0, 1);
+          const easeOut = 1 - Math.pow(1 - deployU, 2.2);
+          for (const rg of rings) {
+            if (rg.pulse > 0) rg.pulse = Math.max(0, rg.pulse - dt * 3.8);
+            if (t < 1.26) {
+              rg.x = lerp(rg.startX, rg.tx, easeOut);
+              rg.y = lerp(rg.startY, rg.ty, easeOut);
+            }
+          }
+
+          if (t < 0.22) {
+            this.vx = 0;
+            this.vy = 0;
+          } else if (t < 1.26 && rings.length >= 6) {
+            const segDur = 1.04 / 6;
+            const seg = Math.min(5, Math.floor((t - 0.22) / segDur));
+            const segU = clamp(((t - 0.22) - seg * segDur) / segDur, 0, 1);
+
+            if (this.ultStep <= seg) {
+              this.ultStep = seg + 1;
+              const footRing = rings[seg];
+              footRing.pulse = 1.0;
+              sfx.tenRingsClang();
+              game.spawnShockwave(footRing.tx, footRing.ty, '#facc15', 58, 4.5, 0.22);
+              game.spawnParticles(footRing.tx, footRing.ty, '#fde047', 10, 220);
+            }
+
+            if (seg < 5) {
+              const fromR = rings[seg];
+              const toR = rings[seg + 1];
+              this.x = lerp(fromR.tx, toR.tx, segU);
+              this.y = lerp(fromR.ty, toR.ty, segU) + 12;
+              this.facing = toR.tx >= fromR.tx ? 1 : -1;
+              if (Math.random() < 0.78) this.addAfterimage(seg % 2 === 0 ? '#facc15' : '#38bdf8');
+
+              if (segU >= 0.40 && this.ultHitSeg !== seg) {
+                this.ultHitSeg = seg;
+                if (opponent && opponent.state !== 'ko' && Math.abs(opponent.x - this.ultCenter) < 215) {
+                  opponent.x = lerp(opponent.x, this.ultCenter, 0.36);
+                  opponent.y = Math.min(opponent.y, GROUND_Y - 105);
+                  opponent.vy = -155;
+                  game.spawnParticles(opponent.x, opponent.y - 72, '#fde047', 12, 270);
+                  game.applyDamage(this, opponent, 24, 55, true, '踏環連踢!', true, {
+                    hitColor: '#fde047',
+                    launchVy: -170
+                  });
+                }
+              }
+            } else {
+              // Vault onto top Apex Ring #5 preparing the meteor crash!
+              const apex = rings[5];
+              this.x = lerp(this.x, apex.tx, Math.min(1, dt * 18));
+              this.y = lerp(this.y, apex.ty + 6, Math.min(1, dt * 18));
+              if (opponent) this.facing = opponent.x >= this.x ? 1 : -1;
+            }
+          } else {
+            // Final heavy slam driving opponent straight into the arena floor!
+            const slamU = clamp((t - 1.26) / 0.19, 0, 1);
+            const apexY = rings[5] ? rings[5].ty : (GROUND_Y - 255);
+            this.x = lerp(this.x, this.ultCenter, Math.min(1, dt * 14));
+            this.y = lerp(apexY, GROUND_Y, slamU * slamU);
+            if (Math.random() < 0.8) this.addAfterimage('#f59e0b');
+            for (let ri = 0; ri < rings.length; ri++) {
+              rings[ri].x = lerp(rings[ri].tx, this.x + (ri - 4.5) * 8, slamU);
+              rings[ri].y = lerp(rings[ri].ty, this.y - 54 - (ri % 3) * 14, slamU);
+            }
+            if (!this.ultSlammed && opponent && opponent.state !== 'ko' && Math.abs(opponent.x - this.ultCenter) < 215) {
+              opponent.x = lerp(opponent.x, this.ultCenter, 0.35);
+              opponent.y = Math.max(opponent.y, this.y + 18);
+            }
+            if (t >= 1.44 && !this.ultSlammed) {
+              this.ultSlammed = true;
+              this.y = GROUND_Y;
+              sfx.diveImpact();
+              sfx.tenRingsClang();
+              game.shake = Math.max(game.shake, 24);
+              game.spawnExplosion(this.x, GROUND_Y - 30, '#f59e0b', '#fef08a', 150, 0.38);
+              game.spawnShockwave(this.x, GROUND_Y - 8, '#facc15', 195, 8, 0.36);
+              game.spawnGroundCrack(this.x, 195, '#facc15');
+              game.spawnParticles(this.x, GROUND_Y - 14, '#fde047', 28, 390);
+              if (opponent && opponent.state !== 'ko' && Math.abs(opponent.x - this.x) < 220) {
+                opponent.y = GROUND_Y;
+                game.applyDamage(this, opponent, 86, 480, true, '踏環墜擊!', true, {
+                  hitColor: '#fde047',
+                  launchVy: -430
+                });
+              }
+            }
+          }
+          return;
+        }
 
         if (id === 'ironman') {
           // Full-screen Unibeam laser
@@ -2706,6 +2960,96 @@
               });
             }
           }
+        } else if (id === 'shangchi') {
+          // 終極奧義：大羅神龍・十環歸一
+          // 1) 太極起手式，十環脫手在空中高速旋轉並從藍色轉為金色 (0.00 - 0.72s)
+          // 2) 化作大羅神龍虛影纏繞對手 (0.72 - 1.64s)
+          // 3) 尚氣躍至高空，雙掌引導十環能量陣列 (1.64 - 2.02s)
+          // 4) 十環能量貫穿目標並引發金色氣爆 (2.02 - 2.76s)
+          this.vx = 0;
+          this.vy = 0;
+          const oppLive = opponent && opponent.state !== 'ko';
+          if (oppLive && t < 1.95) {
+            d.targetX = clamp(opponent.x, 110, STAGE_W - 110);
+          }
+
+          if (t < 0.72) {
+            if (!d.taiChiSound) {
+              d.taiChiSound = true;
+              sfx.taiChiHum();
+              sfx.tenRingsClang();
+            }
+            d.colorShift = clamp(t / 0.66, 0, 1);
+            if (Math.random() < 0.75) {
+              const pCol = Math.random() < d.colorShift ? '#facc15' : '#38bdf8';
+              game.spawnParticles(this.x + (Math.random() - 0.5) * 90, this.y - 84 + (Math.random() - 0.5) * 70, pCol, 2, 140);
+            }
+          } else if (t < 1.64) {
+            d.colorShift = 1;
+            if (!d.dragonSound) {
+              d.dragonSound = true;
+              sfx.dragonRoar();
+              sfx.tenRingsClang();
+              game.spawnShockwave(d.targetX, GROUND_Y - 82, '#facc15', 145, 7, 0.34);
+            }
+            if (this.ultTick >= 0.21) {
+              this.ultTick = 0;
+              sfx.tenRingsClang();
+              game.shake = Math.max(game.shake, 13);
+              game.spawnParticles(d.targetX + (Math.random() - 0.5) * 75, GROUND_Y - 40 - Math.random() * 95, '#fde047', 10, 230);
+              if (oppLive && Math.abs(opponent.x - d.targetX) < 195) {
+                opponent.x = lerp(opponent.x, d.targetX, 0.45);
+                opponent.vx *= 0.2;
+                game.applyDamage(this, opponent, 24, 35, true, '神龍纏繞!', true, {
+                  hitColor: '#fde047',
+                  launchVy: -90
+                });
+              }
+            }
+          } else if (t < 2.02) {
+            d.colorShift = 1;
+            const sideDir = d.targetX >= d.startX ? 1 : -1;
+            const skyX = clamp(d.targetX - sideDir * 150, 75, STAGE_W - 75);
+            const skyY = GROUND_Y - 245;
+            this.x = lerp(this.x, skyX, Math.min(1, dt * 11));
+            this.y = lerp(this.y, skyY, Math.min(1, dt * 11));
+            this.facing = d.targetX >= this.x ? 1 : -1;
+            if (Math.random() < 0.7) this.addAfterimage('#facc15');
+          } else if (t < 2.46) {
+            this.facing = d.targetX >= this.x ? 1 : -1;
+            if (!d.beamFired) {
+              d.beamFired = true;
+              sfx.laserFire();
+              sfx.dragonRoar();
+              game.shake = Math.max(game.shake, 26);
+              game.spawnShockwave(this.x + this.facing * 36, this.y - 78, '#fde047', 120, 6, 0.28);
+            }
+            if (t >= 2.16 && !d.blastDone) {
+              d.blastDone = true;
+              sfx.explosion();
+              sfx.tenRingsClang();
+              game.shake = Math.max(game.shake, 34);
+              game.hitstop = 0.16;
+              const bx = d.targetX;
+              const by = GROUND_Y - 62;
+              game.spawnExplosion(bx, by, '#f59e0b', '#fef08a', 260, 0.58);
+              game.spawnShockwave(bx, by, '#facc15', 270, 11, 0.45);
+              game.spawnShockwave(bx, by, '#ffffff', 200, 7, 0.35);
+              game.spawnShockwave(bx, by, '#fb923c', 145, 6, 0.28);
+              game.spawnGroundCrack(bx, 255, '#facc15');
+              game.spawnParticles(bx, by, '#fde047', 40, 480);
+              game.spawnParticles(bx, by, '#ffffff', 22, 380);
+              if (oppLive && Math.abs(opponent.x - bx) < 240) {
+                game.applyDamage(this, opponent, 245, 860, true, '十環歸一!', true, {
+                  hitColor: '#fde047',
+                  launchVy: -520,
+                  pushDir: this.facing
+                });
+              }
+            }
+          } else {
+            this.y = lerp(this.y, GROUND_Y, Math.min(1, dt * 13));
+          }
         }
       }
 
@@ -2903,6 +3247,16 @@
             p.kneeSoftL = 0.5;
             p.lHandX = -9; p.lHandY = -51 + bob * 0.8; // back arm hangs relaxed at the side
             p.rHandX = 24; p.rHandY = -64 + bob * 0.5;
+          } else if (id === 'shangchi') {
+            // Ta Lo Wing-Chun / Kung-Fu Master stance: front palm poised, rear hand chambered at solar plexus, braced staggered legs
+            p.lean = 0.09;
+            p.torsoTwist = 0.28;
+            p.hipY = -53 + bob * 0.85 + squash;
+            p.shoulderX = 5; p.headX = 8;
+            p.lFootX = -32; p.rFootX = 24;
+            p.kneeSoftL = 0.48;
+            p.lHandX = 20; p.lHandY = -80 + bob * 0.9;
+            p.rHandX = 35; p.rHandY = -92 + bob * 0.7;
           }
           if (this.parryPoseTimer > 0) {
             p.lean = 0.08;
@@ -3194,13 +3548,20 @@
             p.elbowDirL = 1;
             p.lFootX = -25; p.rFootX = 22;
             p.kneeSoftL = 0.45; p.kneeSoftR = 0.6;
-          } else {
+          } else if (id === 'gambit') {
             // Gambit leaning on planted Bo Staff while fanning 3 glowing cards!
             p.lean = -0.05; p.torsoTwist = 0.16;
             p.rHandX = 20; p.rHandY = -64;
             p.lHandX = 31; p.lHandY = -110 + wave * 0.8; // fanned cards raised in front
             p.lFootX = -27; p.rFootX = 22;
             p.kneeSoftL = 0.5;
+          } else {
+            // Shang-Chi serene Ta Lo Martial-Arts Master salute with orbiting golden Ten Rings!
+            p.lean = -0.03; p.torsoTwist = 0.24;
+            p.lFootX = -28; p.rFootX = 22;
+            p.kneeSoftL = 0.48;
+            p.lHandX = 22; p.lHandY = -94 + wave * 0.5;
+            p.rHandX = 28; p.rHandY = -96 + wave * 0.5;
           }
         } else if (this.state === 'light') {
           const strike = this.attackPhaseCurve(t, 0.18, 0.48);
@@ -3222,12 +3583,12 @@
             p.lHandX = -26; p.lHandY = -84;
             p.rHandX = 18; p.rHandY = -100;
           } else if (this.comboStep === 2) {
-            // Right cross / weapon sweep with strong forward right-shoulder twist
+            // Right cross / weapon sweep / Ten-Ring whip palm with strong forward right-shoulder twist
             p.torsoTwist = 0.78 * strike;
-            p.rHandX = 20 + strike * 48;
+            p.rHandX = 20 + strike * (id === 'shangchi' ? 54 : 48);
             p.rHandY = -94 - pos * 6;
-            p.lHandX = -20 - pos * 8;
-            p.lHandY = -82;
+            p.lHandX = -12 - pos * 6;
+            p.lHandY = -74;
           } else {
             // Lead left jab / quick strike with counter left-shoulder rotation
             p.torsoTwist = -0.72 * strike;
@@ -3260,6 +3621,19 @@
             p.rFootX = 60 * pos; p.rFootY = -68 * pos;
             p.lHandX = -26; p.lHandY = -76;
             p.rHandX = -14; p.rHandY = -72;
+          } else if (id === 'shangchi') {
+            // Ta Lo Double-Palm Ten-Ring Mountain-Splitter Surge!
+            p.lean = 0.34 * strike;
+            p.torsoTwist = 0.52 * strike;
+            p.hipY = -50;
+            p.shoulderX = 6 + 16 * strike;
+            p.headX = 10 + 18 * strike;
+            p.lFootX = -36; p.rFootX = 28;
+            p.kneeSoftL = 0.42;
+            p.lHandX = 18 + strike * 38;
+            p.lHandY = -88;
+            p.rHandX = 24 + strike * 44;
+            p.rHandY = -92;
           } else if (id === 'thor' || id === 'antman') {
             // Heavy two-phase overhead windup -> earth-shattering slam!
             if (t < 0.34) {
@@ -3301,11 +3675,12 @@
           p.lean = 0.24;
           p.torsoTwist = 0.65 * strike;
           p.hipY = -60;
-          if (id === 'spiderman') {
-            p.rFootX = 16 + 44 * strike; p.rFootY = -38;
-            p.lFootX = -20; p.lFootY = -20;
-            p.lHandX = -22; p.lHandY = -96;
-            p.rHandX = 18; p.rHandY = -102;
+          if (id === 'spiderman' || id === 'shangchi') {
+            p.lean = id === 'shangchi' ? -0.14 * pos : 0.24;
+            p.rFootX = 16 + 48 * strike; p.rFootY = -44;
+            p.lFootX = -18; p.lFootY = -20;
+            p.lHandX = -16; p.lHandY = -90;
+            p.rHandX = 22; p.rHandY = -98;
           } else {
             p.rHandX = 18 + strike * 50; p.rHandY = -70;
             p.lHandX = -22 - pos * 6; p.lHandY = -94;
@@ -3343,7 +3718,41 @@
         } else if (this.state === 'special' || this.state === 'ultimate') {
           p.lean = 0.14;
           p.torsoTwist = 0.55;
-          if (id === 'cap' && this.state === 'ultimate') {
+          if (id === 'shangchi' && this.state === 'ultimate') {
+            // 踏環亂舞 poses: 1) Toss rings upward -> 2) High-speed flying kicks -> 3) Plunging heavy ground slam!
+            const ut = this.stateTimer;
+            if (ut < 0.22) {
+              p.lean = -0.14; p.torsoTwist = 0.2; p.headTilt = -0.25;
+              p.lHandX = -16; p.lHandY = -138;
+              p.rHandX = 28; p.rHandY = -144;
+              p.lFootX = -26; p.rFootX = 22;
+            } else if (ut < 1.26) {
+              // Dynamic mid-air flying dragon kick!
+              p.lean = -0.24;
+              p.torsoTwist = 0.62;
+              p.hipY = -58;
+              p.shoulderX = -8; p.headX = -4;
+              p.lFootX = -24; p.lFootY = -16;
+              p.rFootX = 56; p.rFootY = -46;
+              p.kneeSoftR = 0.35;
+              p.lHandX = -18; p.lHandY = -86;
+              p.rHandX = 26; p.rHandY = -98;
+            } else if (ut < 1.44) {
+              // Meteor heel/double-palm downward crash
+              p.lean = 0.44; p.torsoTwist = 0.72; p.headTilt = 0.26;
+              p.hipY = -54; p.shoulderX = 18; p.shoulderY = -84; p.headX = 24; p.headY = -102;
+              p.rHandX = 42; p.rHandY = -14;
+              p.lHandX = 26; p.lHandY = -22;
+              p.lFootX = -24; p.lFootY = -30;
+              p.rFootX = 10; p.rFootY = -18;
+            } else {
+              p.lean = 0.30; p.torsoTwist = 0.45;
+              p.hipY = -38; p.shoulderX = 14; p.shoulderY = -72; p.headX = 18; p.headY = -92;
+              p.lFootX = -30; p.rFootX = 24;
+              p.rHandX = 28; p.rHandY = -8;
+              p.lHandX = -16; p.lHandY = -62;
+            }
+          } else if (id === 'cap' && this.state === 'ultimate') {
             p.lean = 0.36;
             p.torsoTwist = 0.72;
             p.hipY = -48; p.shoulderX = 18; p.shoulderY = -84; p.headX = 24; p.headY = -104;
@@ -3551,6 +3960,43 @@
               p.shoulderX = 16; p.headX = 20;
               p.lHandX = -22; p.lHandY = -80;
               p.rHandX = 60; p.rHandY = -90;
+            }
+          } else if (id === 'shangchi') {
+            if (ft < 0.72) {
+              // 太極起手式: Flowing circular Tai-Chi hand arcs in deep horse/bow stance
+              const ang = ft * 7.2;
+              p.hipY = -49;
+              p.lean = 0.03; p.torsoTwist = Math.sin(ang) * 0.25;
+              p.lFootX = -32; p.rFootX = 26; p.kneeSoftL = 0.55;
+              p.lHandX = 18 + Math.cos(ang) * 16;
+              p.lHandY = -88 + Math.sin(ang) * 18;
+              p.rHandX = 24 - Math.cos(ang) * 16;
+              p.rHandY = -90 - Math.sin(ang) * 18;
+            } else if (ft < 1.64) {
+              // Commanding Ta Lo Dragon Master Mudra directing the coiling Golden Dragon!
+              p.hipY = -51;
+              p.lean = 0.14; p.torsoTwist = 0.52;
+              p.shoulderX = 8; p.headX = 12;
+              p.lFootX = -34; p.rFootX = 26; p.kneeSoftL = 0.45;
+              p.lHandX = 20; p.lHandY = -98;
+              p.rHandX = 48; p.rHandY = -94;
+            } else if (ft < 2.02) {
+              // Leaping to high heaven, gathering twin palms at chest
+              p.hipY = -60;
+              p.lean = 0.16; p.torsoTwist = 0.35; p.headTilt = 0.18;
+              p.lFootX = -14; p.lFootY = -16;
+              p.rFootX = 16; p.rFootY = -26;
+              p.lHandX = 18; p.lHandY = -88;
+              p.rHandX = 24; p.rHandY = -86;
+            } else {
+              // Twin-palm Dragon-Chi Blast channeling straight down through the 10 Rings!
+              p.hipY = -58;
+              p.lean = 0.32; p.torsoTwist = 0.55; p.headTilt = 0.24;
+              p.shoulderX = 14; p.headX = 20;
+              p.lFootX = -20; p.lFootY = -20;
+              p.rFootX = 14; p.rFootY = -14;
+              p.lHandX = 40; p.lHandY = -72;
+              p.rHandX = 48; p.rHandY = -68;
             }
           }
         }
@@ -3939,6 +4385,44 @@
           ctx.quadraticCurveTo(wx - 14 + drag * 0.45, wy + 22, tail1X + 6, tail1Y - 4);
           ctx.stroke();
           ctx.restore();
+        } else if (id === 'shangchi') {
+          // Flowing Ta Lo Crimson & Gold Martial-Arts Waist Sash Ribbons
+          const wx = p.hipX - 10;
+          const wy = p.hipY - 3;
+          const tip1X = wx - 28 + drag * 1.1 - wave1 * 0.8;
+          const tip1Y = wy + 34 + lift * 0.75;
+          const tip2X = wx - 18 + drag * 0.75 - wave2 * 0.7;
+          const tip2Y = wy + 28 + lift * 0.55;
+
+          ctx.save();
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 2.1;
+          ctx.fillStyle = '#7f1d1d';
+          ctx.beginPath();
+          ctx.moveTo(wx + 2, wy);
+          ctx.quadraticCurveTo(wx - 8 + drag * 0.4, wy + 16, tip2X, tip2Y);
+          ctx.lineTo(tip2X + 6, tip2Y + 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#b91c1c';
+          ctx.beginPath();
+          ctx.moveTo(wx, wy - 1);
+          ctx.quadraticCurveTo(wx - 14 + drag * 0.5, wy + 14, tip1X, tip1Y);
+          ctx.lineTo(tip1X + 7, tip1Y + 2);
+          ctx.quadraticCurveTo(wx - 6 + drag * 0.35, wy + 14, wx + 4, wy + 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy + 1);
+          ctx.quadraticCurveTo(wx - 12 + drag * 0.45, wy + 15, tip1X + 3, tip1Y + 1);
+          ctx.stroke();
+          ctx.restore();
         }
       }
 
@@ -3960,6 +4444,7 @@
           : id === 'thor' ? '#1e293b'
           : id === 'spiderman' ? '#dc2626'
           : id === 'antman' ? '#1e293b'
+          : id === 'shangchi' ? '#0f172a'
           : '#db2777';
 
         // Sculpted comic boot silhouette pointing forward (+X)
@@ -4018,6 +4503,14 @@
             ctx.fillRect(-4.5, -12, 9, 3);
             ctx.fillStyle = '#0f172a';
             ctx.fillRect(-6.5, -1.5, 19.5, 2.5);
+          } else if (id === 'shangchi') {
+            // Crimson & gold Ta Lo martial-arts ankle wrap + clean white athletic sole accent
+            ctx.fillStyle = '#991b1b';
+            ctx.fillRect(-5.8, -13, 11, 4.5);
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(-5.8, -9.2, 11, 1.8);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(-6.5, -1, 19.5, 2);
           }
         }
         ctx.restore();
@@ -4074,13 +4567,20 @@
           ctx.strokeRect(-8.5, -4.8, 5, 9.6);
           ctx.fillStyle = '#ef4444';
           ctx.beginPath(); ctx.arc(-6, 0, 2, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'shangchi') {
+          // Dark crimson-black martial-arts wrist wrap
+          ctx.fillStyle = '#1e293b';
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(-8.5, -4.6, 5, 9.2);
+          ctx.strokeRect(-8.5, -4.6, 5, 9.2);
         }
 
         // Fist / Glove body
         const fistCol =
           id === 'ironman' ? '#dc2626' :
           id === 'cap' ? '#dc2626' :
-          id === 'thor' ? this.hero.skin :
+          id === 'thor' || id === 'shangchi' ? this.hero.skin :
           id === 'spiderman' ? '#dc2626' :
           id === 'antman' ? '#1e293b' :
           '#0f172a';
@@ -4108,6 +4608,15 @@
           // Fingerless glove knuckle tips showing skin
           ctx.fillStyle = this.hero.skin;
           ctx.fillRect(3.2, -4.2, 2.6, 8.4);
+        } else if (id === 'shangchi' && (this.state === 'idle' || this.state === 'victory' || this.state === 'finalUltimate')) {
+          // Open Ta Lo Kung-Fu knife-hand palm blade extension!
+          ctx.fillStyle = this.hero.skin;
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(1, -4.6, 8.5, 7.2, 2.5);
+          ctx.fill();
+          ctx.stroke();
         } else if (id === 'spiderman' && this.state === 'victory' && isRight) {
           // Iconic Spider-Man Peace / Thwip victory fingers!
           ctx.strokeStyle = '#dc2626';
@@ -4191,6 +4700,15 @@
           ctx.roundRect(-8, -6, 15, 7, 3);
           ctx.fill();
           ctx.stroke();
+        } else if (id === 'shangchi') {
+          // Sleeveless Ta Lo Dragon-Scale shoulder cuff trim
+          ctx.fillStyle = '#991b1b';
+          ctx.beginPath();
+          ctx.roundRect(-6.5, -5.5, 13, 6, 2.5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(-5, -2, 10, 1.8);
         }
         ctx.restore();
       }
@@ -4454,6 +4972,44 @@
             ctx.strokeRect(-13.5, -7.5, 27, 6);
             ctx.fillStyle = '#ef4444';
             ctx.beginPath(); ctx.arc(cx, -4.5, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (id === 'shangchi') {
+            // Ta Lo Dragon-Scale Crimson Armor Tunic with angular obsidian side panels & golden dragon-crest trim
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-19, -43); ctx.lineTo(-10 + twistShift * 0.2, -38);
+            ctx.lineTo(-11 + twistShift * 0.2, -7); ctx.lineTo(-15, -3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(20, -43); ctx.lineTo(12 + twistShift * 0.2, -38);
+            ctx.lineTo(12 + twistShift * 0.2, -7); ctx.lineTo(15, -3);
+            ctx.closePath();
+            ctx.fill();
+
+            // Golden-crimson Dragon-Scale chest V-chevrons
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2.0;
+            for (const vy of [-36, -26, -16]) {
+              ctx.beginPath();
+              ctx.moveTo(-8 + twistShift * 0.3, vy - 4);
+              ctx.lineTo(cx, vy + 2);
+              ctx.lineTo(10 + twistShift * 0.3, vy - 4);
+              ctx.stroke();
+            }
+
+            // Martial-arts obsidian waist sash & golden Ta Lo Ten-Rings medallion clasp
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 1.8;
+            ctx.fillRect(-14, -8, 28, 6.5);
+            ctx.strokeRect(-14, -8, 28, 6.5);
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(cx, -4.6, 4.2, 0, Math.PI * 2);
+            ctx.stroke();
           }
         }
         ctx.restore();
@@ -4466,7 +5022,7 @@
         // Neck connector from shoulders to head
         const neckCol = flash
           ? '#ffffff'
-          : (id === 'ironman' ? '#991b1b' : id === 'spiderman' ? '#dc2626' : id === 'antman' ? '#334155' : id === 'gambit' ? '#1e293b' : this.hero.skin);
+          : (id === 'ironman' ? '#991b1b' : id === 'spiderman' ? '#dc2626' : id === 'antman' ? '#334155' : id === 'gambit' || id === 'shangchi' ? '#1e293b' : this.hero.skin);
         this.drawTaperedSegment(ctx, p.shoulderX, p.shoulderY + 3, p.headX, p.headY + 5, 11, 9.5, neckCol);
 
         ctx.save();
@@ -4788,8 +5344,130 @@
           ctx.moveTo(5.5, 5.5);
           ctx.quadraticCurveTo(9, 6.8, 12, 4.5);
           ctx.stroke();
+        } else if (id === 'shangchi') {
+          // Sculpted martial-arts master face
+          ctx.fillStyle = this.hero.skin;
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 15.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Layered windswept black hair with parted front fringe & tapered nape
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.moveTo(-13.5, 6);
+          ctx.quadraticCurveTo(-17.5, -2, -15.5, -11);
+          ctx.lineTo(-18, -14);
+          ctx.lineTo(-12, -16.5);
+          ctx.lineTo(-6, -20.5);
+          ctx.lineTo(2, -19.5);
+          ctx.lineTo(10, -17.5);
+          ctx.lineTo(16.5, -12.5);
+          ctx.lineTo(12.5, -7.5);
+          ctx.lineTo(7.5, -10.2);
+          ctx.lineTo(3.5, -6.8);
+          ctx.lineTo(-1.5, -9.5);
+          ctx.lineTo(-5.5, -5.5);
+          ctx.lineTo(-7.2, 1.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Subtle slate hair sheen highlight
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-8, -15.5);
+          ctx.quadraticCurveTo(0, -17.5, 8, -14);
+          ctx.stroke();
+
+          // Focused Kung-Fu brow & eyes (blazing golden Dragon-Chi eyes during supers / parry / victory!)
+          const chiEyes = ['ultimate', 'finalUltimate', 'victory'].includes(this.state) || this.parryFlashTimer > 0;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.moveTo(4.2, isFierce ? -5.8 : -6.4);
+          ctx.lineTo(12.2, isFierce ? -4.2 : -5.4);
+          ctx.stroke();
+
+          if (isHit) {
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.moveTo(5.8, -2.5); ctx.lineTo(10.8, 0.5);
+            ctx.moveTo(10.8, -2.5); ctx.lineTo(5.8, 0.5);
+            ctx.stroke();
+          } else if (chiEyes) {
+            ctx.save();
+            ctx.fillStyle = '#fef08a';
+            ctx.shadowColor = '#f59e0b';
+            ctx.shadowBlur = 9;
+            ctx.fillRect(5.2, -3.2, 6.2, 2.8);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(5.6, -3.0, 4.6, 2.7);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(8.4, -2.7, 1.4, 1.3);
+          }
+
+          // Calm martial-arts master expression / fierce battle kiai
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          if (isFierce) {
+            ctx.fillStyle = '#451a03';
+            ctx.roundRect(6.2, 4.2, 5.2, 3.2, 1.2);
+            ctx.fill();
+          } else {
+            ctx.moveTo(5.8, 5.4);
+            ctx.quadraticCurveTo(9.0, 5.9, 11.6, 4.9);
+            ctx.stroke();
+          }
         }
 
+        ctx.restore();
+      }
+
+      drawForearmTenRings(ctx, ex, ey, hx, hy, isFront, time) {
+        const dx = hx - ex;
+        const dy = hy - ey;
+        const len = Math.hypot(dx, dy);
+        if (len < 4) return;
+        const ang = Math.atan2(dy, dx);
+        const charged = ['heavy', 'special', 'ultimate', 'finalUltimate', 'victory'].includes(this.state) || this.parryFlashTimer > 0;
+
+        ctx.save();
+        for (let i = 0; i < 5; i++) {
+          const u = 0.26 + i * 0.135;
+          const rx = ex + dx * u;
+          const ry = ey + dy * u;
+          const bandR = lerp(6.6, 5.5, i / 4) * (isFront ? 1.04 : 0.96);
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(ang);
+
+          // Dark mystical iron ring cuff base
+          ctx.fillStyle = '#1c1917';
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 2.7, bandR, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Gleaming Ta Lo golden rim & pulsing rune inlay
+          ctx.strokeStyle = charged
+            ? (i % 2 === 0 ? '#fef08a' : '#38bdf8')
+            : (isFront ? '#facc15' : '#d97706');
+          ctx.lineWidth = charged ? 2.1 : 1.7;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 1.9, bandR - 0.7, 0, -Math.PI * 0.62, Math.PI * 0.62);
+          ctx.stroke();
+          ctx.restore();
+        }
         ctx.restore();
       }
 
@@ -4849,6 +5527,7 @@
           id === 'thor' ? '#1e293b' :
           id === 'spiderman' ? '#1d4ed8' :
           id === 'antman' ? '#1e293b' :
+          id === 'shangchi' ? '#1e293b' :
           '#0f172a'
         );
         const legLowerFront = flash ? '#fff' : (
@@ -4857,6 +5536,7 @@
           id === 'thor' ? '#334155' :
           id === 'spiderman' ? '#dc2626' :
           id === 'antman' ? '#dc2626' :
+          id === 'shangchi' ? '#0f172a' :
           '#db2777'
         );
         const legUpperBack = flash ? '#fff' : (
@@ -4865,6 +5545,7 @@
           id === 'thor' ? '#0f172a' :
           id === 'spiderman' ? '#1e3a8a' :
           id === 'antman' ? '#0f172a' :
+          id === 'shangchi' ? '#0f172a' :
           '#020617'
         );
         const legLowerBack = flash ? '#fff' : (
@@ -4873,6 +5554,7 @@
           id === 'thor' ? '#1e293b' :
           id === 'spiderman' ? '#b91c1c' :
           id === 'antman' ? '#991b1b' :
+          id === 'shangchi' ? '#020617' :
           '#9d174d'
         );
 
@@ -4882,6 +5564,7 @@
           id === 'thor' ? h.skin :
           id === 'spiderman' ? '#dc2626' :
           id === 'antman' ? '#dc2626' :
+          id === 'shangchi' ? h.skin :
           '#78350f'
         );
         const armLowerFront = flash ? '#fff' : (
@@ -4890,6 +5573,7 @@
           id === 'thor' ? h.skin :
           id === 'spiderman' ? '#dc2626' :
           id === 'antman' ? '#334155' :
+          id === 'shangchi' ? h.skin :
           '#78350f'
         );
         const armUpperBack = flash ? '#fff' : (
@@ -4898,6 +5582,7 @@
           id === 'thor' ? '#e2b58b' :
           id === 'spiderman' ? '#b91c1c' :
           id === 'antman' ? '#991b1b' :
+          id === 'shangchi' ? '#d4a373' :
           '#5c2408'
         );
         const armLowerBack = flash ? '#fff' : (
@@ -4906,6 +5591,7 @@
           id === 'thor' ? '#e2b58b' :
           id === 'spiderman' ? '#b91c1c' :
           id === 'antman' ? '#1e293b' :
+          id === 'shangchi' ? '#d4a373' :
           '#5c2408'
         );
         const frontHi = flash ? null : 'rgba(255,255,255,0.22)';
@@ -4953,8 +5639,32 @@
           }
         }
 
-        // 3) Multi-segment flowing cape (Thor) or duster trenchcoat tails (Gambit)
-        if (!flash && (id === 'thor' || id === 'gambit')) {
+        // 2b) Shang-Chi Ta Lo Golden Ten-Ring Halo Mandala during Victory stance
+        if (!flash && id === 'shangchi' && this.state === 'victory') {
+          ctx.save();
+          ctx.translate(0, -88);
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.38)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 52, 0, Math.PI * 2);
+          ctx.stroke();
+          for (let ri = 0; ri < 10; ri++) {
+            const a = (ri * Math.PI * 2) / 10 + time * 1.9;
+            ctx.save();
+            ctx.translate(Math.cos(a) * 52, Math.sin(a) * 52);
+            ctx.rotate(a + Math.PI * 0.5);
+            ctx.strokeStyle = ri % 2 === 0 ? '#facc15' : '#fde047';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        // 3) Multi-segment flowing cape (Thor), duster trenchcoat tails (Gambit), or martial-arts sash (Shang-Chi)
+        if (!flash && (id === 'thor' || id === 'gambit' || id === 'shangchi')) {
           this.drawFlowingCapeOrCoat(ctx, id, p, time);
         }
 
@@ -5008,6 +5718,9 @@
           armUpperBack, armLowerBack
         );
         this.drawShoulderPauldron(ctx, id, p.lShoulderX, p.lShoulderY, false, flash);
+        if (id === 'shangchi' && !this.ringsDetached && !flash) {
+          this.drawForearmTenRings(ctx, p.lArmIK.jx, p.lArmIK.jy, p.lHandX, p.lHandY, false, time);
+        }
         this.drawHeroHand(ctx, id, p.lArmIK.jx, p.lArmIK.jy, p.lHandX, p.lHandY, false, flash, time);
 
         // Captain America one-handed left-hand shield catch during head kick!
@@ -5045,6 +5758,9 @@
           armUpperFront, armLowerFront, frontHi
         );
         this.drawShoulderPauldron(ctx, id, p.rShoulderX, p.rShoulderY, true, flash);
+        if (id === 'shangchi' && !this.ringsDetached && !flash) {
+          this.drawForearmTenRings(ctx, p.rArmIK.jx, p.rArmIK.jy, p.rHandX, p.rHandY, true, time);
+        }
         this.drawHeroHand(ctx, id, p.rArmIK.jx, p.rArmIK.jy, p.rHandX, p.rHandY, true, flash, time);
 
         // 11) Hero-specific Held Weapons & Props
@@ -5215,6 +5931,420 @@
           ctx.fillText('?', 0, -6);
           ctx.restore();
         }
+
+        // 4) Shang-Chi 奧義：踏環亂舞 — 10 Aerial Stepping-Stone Rings & Ricochet Kick Trails
+        if (id === 'shangchi' && this.state === 'ultimate' && this.ultRings && this.ultRings.length > 0) {
+          const ut = this.stateTimer;
+          const fadeOut = ut > 1.44 ? clamp((1.66 - ut) / 0.22, 0, 1) : 1;
+          ctx.save();
+          ctx.globalAlpha = fadeOut;
+
+          // Golden zig-zag aerial kick trajectory lines between stepped rings
+          if (ut >= 0.22 && ut < 1.32 && this.ultStep >= 1) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+            ctx.lineWidth = 3.2;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            const maxIdx = Math.min(5, this.ultStep);
+            for (let i = 0; i <= maxIdx; i++) {
+              const rg = this.ultRings[i];
+              if (!rg) continue;
+              if (i === 0) ctx.moveTo(rg.x, rg.y);
+              else ctx.lineTo(rg.x, rg.y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Render all 10 floating stepping-stone ring footholds
+          for (let i = 0; i < this.ultRings.length; i++) {
+            const rg = this.ultRings[i];
+            const pulse = rg.pulse || 0;
+            const isStepRing = i < 6;
+            const rx = (isStepRing ? 22 : 18) + pulse * 7;
+            const ry = (isStepRing ? 7.8 : 6.5) + pulse * 2.5;
+            ctx.save();
+            ctx.translate(rg.x, rg.y);
+            ctx.rotate((rg.tilt || 0) + Math.sin(time * 9 + i) * 0.05);
+
+            // Stepping shock-halo when kicked off!
+            if (pulse > 0.02) {
+              ctx.strokeStyle = `rgba(254, 240, 138, ${pulse * 0.9})`;
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              ctx.ellipse(0, 3, rx + (1 - pulse) * 18, ry + (1 - pulse) * 7, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            // Soft golden chi platform glow
+            ctx.fillStyle = pulse > 0.1
+              ? 'rgba(254, 240, 138, 0.42)'
+              : 'rgba(245, 158, 11, 0.20)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx + 3, ry + 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Dark mystical iron ring body
+            ctx.strokeStyle = '#1c1917';
+            ctx.lineWidth = 6.2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Blazing Ta Lo Gold & Wenwu Cyan rune rim
+            ctx.strokeStyle = pulse > 0.15 ? '#ffffff' : (i % 2 === 0 ? '#facc15' : '#fde047');
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, Math.max(4, rx - 3.5), Math.max(2, ry - 1.5), 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        // 5) Shang-Chi 終極奧義：大羅神龍・十環歸一
+        //    Phase 1: Tai-Chi startup + 10 detached rings spinning blue -> gold
+        //    Phase 2: Coiling Ta Lo Eastern Golden Dragon phantom wrapping opponent
+        //    Phase 3 & 4: High-sky twin-palm 10-Ring conduit & blazing golden piercing beam
+        if (id === 'shangchi' && this.state === 'finalUltimate' && this.fUltData) {
+          const ft = this.stateTimer;
+          const d = this.fUltData;
+          const cs = clamp(d.colorShift ?? 0, 0, 1);
+          const rC = Math.round(lerp(56, 250, cs));
+          const gC = Math.round(lerp(189, 204, cs));
+          const bC = Math.round(lerp(248, 21, cs));
+          const ringCol = `rgb(${rC}, ${gC}, ${bC})`;
+          const coreCol = cs > 0.52 ? '#fef08a' : '#e0f2fe';
+
+          // Phase 1 (0.00 - 0.76s): Rotating Tai-Chi Yin-Yang Circle & 10 High-Speed Orbiting Rings (Blue -> Gold)
+          if (ft < 0.78) {
+            const fade1 = ft > 0.66 ? clamp((0.78 - ft) / 0.12, 0, 1) : clamp(ft / 0.12, 0, 1);
+            const cx = this.x;
+            const cy = this.y - 84;
+            ctx.save();
+            ctx.globalAlpha = fade1;
+            ctx.translate(cx, cy);
+
+            // Rotating Tai-Chi Bagua aura circle behind Shang-Chi
+            ctx.save();
+            ctx.rotate(time * 2.4);
+            ctx.strokeStyle = `rgba(${rC}, ${gC}, ${bC}, 0.58)`;
+            ctx.fillStyle = `rgba(${rC}, ${gC}, ${bC}, 0.10)`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, 58, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Tai-Chi S-divider curve & twin Yin-Yang eyes
+            ctx.strokeStyle = coreCol;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.arc(0, -29, 29, -Math.PI * 0.5, Math.PI * 0.5, false);
+            ctx.arc(0, 29, 29, -Math.PI * 0.5, Math.PI * 0.5, true);
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(0, -29, 5.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.arc(0, 29, 5.5, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // 10 Detached Rings orbiting at accelerating speed, shifting from Wenwu Blue to Ta Lo Gold!
+            const spinSpeed = 8.5 + ft * 14;
+            for (let i = 0; i < 10; i++) {
+              const baseA = (i * Math.PI * 2) / 10 + ft * spinSpeed;
+              const orbitRx = 72 + Math.sin(ft * 10 + i) * 7;
+              const orbitRy = 52 + (i % 2) * 10;
+              const ox = Math.cos(baseA) * orbitRx;
+              const oy = Math.sin(baseA) * orbitRy;
+
+              // Motion ribbon arc
+              ctx.strokeStyle = `rgba(${rC}, ${gC}, ${bC}, 0.42)`;
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, orbitRx, orbitRy, 0, baseA - 0.36, baseA);
+              ctx.stroke();
+
+              ctx.save();
+              ctx.translate(ox, oy);
+              ctx.rotate(baseA + ft * 16);
+              ctx.shadowColor = ringCol;
+              ctx.shadowBlur = 12;
+              ctx.strokeStyle = '#1c1917';
+              ctx.lineWidth = 5.5;
+              ctx.beginPath(); ctx.arc(0, 0, 12.5, 0, Math.PI * 2); ctx.stroke();
+              ctx.strokeStyle = ringCol;
+              ctx.lineWidth = 2.8;
+              ctx.beginPath(); ctx.arc(0, 0, 12.5, 0, Math.PI * 2); ctx.stroke();
+              ctx.strokeStyle = coreCol;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(0, 0, 9.2, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            }
+            ctx.restore();
+          }
+
+          // Phase 2 (0.72 - 2.18s): Sculpted Ta Lo Eastern Golden Dragon Phantom (神龍虛影纏繞對手)
+          if (ft >= 0.72 && ft < 2.18) {
+            const dAlpha = ft < 0.86
+              ? clamp((ft - 0.72) / 0.14, 0, 1)
+              : (ft > 1.92 ? clamp((2.18 - ft) / 0.26, 0, 1) : 1);
+            const tx = d.targetX ?? (this.x + this.facing * 200);
+            const segs = 28;
+            const pts = [];
+            for (let s = 0; s <= segs; s++) {
+              const u = s / segs;
+              const theta = u * Math.PI * 4.2 - time * 9.2;
+              const radius = lerp(72, 46, u);
+              const px = tx + Math.sin(theta) * radius;
+              const py = (GROUND_Y - 18) - u * 164 + Math.cos(theta) * 11;
+              pts.push({ x: px, y: py, theta, u });
+            }
+
+            ctx.save();
+            ctx.globalAlpha = dAlpha;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // 1) Outer Golden Dragon-Chi Spirit Aura
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.34)';
+            ctx.lineWidth = 30;
+            ctx.beginPath();
+            pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+            ctx.stroke();
+
+            // 2) Luminous Golden-Amber Dragon Body
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.84)';
+            ctx.lineWidth = 16.5;
+            ctx.beginPath();
+            pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+            ctx.stroke();
+
+            // 3) Crimson-Gold Ta Lo Dorsal Mane Fins along the spine
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.72)';
+            for (let s = 3; s < segs - 1; s += 2) {
+              const p0 = pts[s - 1];
+              const p1 = pts[s];
+              const nx = -(p1.y - p0.y);
+              const ny = (p1.x - p0.x);
+              const nl = Math.hypot(nx, ny) || 1;
+              const finH = 13 + Math.sin(time * 18 + s) * 3;
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.lineTo(p1.x + (nx / nl) * finH, p1.y + (ny / nl) * finH - 4);
+              ctx.lineTo(pts[s + 1].x, pts[s + 1].y);
+              ctx.closePath();
+              ctx.fill();
+            }
+
+            // 4) Blazing White-Gold Dragon Spine Core
+            ctx.strokeStyle = '#fef9c3';
+            ctx.lineWidth = 6.5;
+            ctx.beginPath();
+            pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+            ctx.stroke();
+
+            // 5) 10 Golden Rings threaded along the coiling Dragon body (before they align overhead at ft >= 1.68)
+            if (ft < 1.72) {
+              const ringFade = ft > 1.60 ? clamp((1.72 - ft) / 0.12, 0, 1) : 1;
+              ctx.save();
+              ctx.globalAlpha = dAlpha * ringFade;
+              for (let ri = 0; ri < 10; ri++) {
+                const idx = Math.min(segs - 1, Math.max(1, Math.round(((ri + 0.5) / 10) * segs)));
+                const rp = pts[idx];
+                const rpNext = pts[Math.min(segs, idx + 1)];
+                const tang = Math.atan2(rpNext.y - rp.y, rpNext.x - rp.x);
+                ctx.save();
+                ctx.translate(rp.x, rp.y);
+                ctx.rotate(tang + Math.PI * 0.5);
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 3.2;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 16, 6.5, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 13, 4.8, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+              }
+              ctx.restore();
+            }
+
+            // 6) Sculpted Eastern Great Protector Dragon Head (龍首、龍角、龍鬚、金瞳)
+            const headPt = pts[segs];
+            const neckPt = pts[segs - 2];
+            const headDir = headPt.x >= tx ? -1 : 1;
+            const headTilt = clamp((headPt.y - neckPt.y) * 0.015, -0.35, 0.35) + 0.18;
+            ctx.save();
+            ctx.translate(headPt.x, headPt.y);
+            ctx.scale(headDir, 1);
+            ctx.rotate(headTilt);
+
+            // Flowing crimson-gold dragon mane & twin golden antler horns (龍角)
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(-6, -10);
+            ctx.quadraticCurveTo(-22, -26, -34, -22);
+            ctx.moveTo(-18, -21);
+            ctx.lineTo(-24, -31);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.moveTo(-4, -12);
+            ctx.lineTo(-26, -16);
+            ctx.lineTo(-20, -4);
+            ctx.lineTo(-28, 4);
+            ctx.lineTo(-8, 6);
+            ctx.closePath();
+            ctx.fill();
+
+            // Upper & lower roaring golden dragon jaws
+            ctx.fillStyle = '#facc15';
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-12, -10);
+            ctx.quadraticCurveTo(6, -15, 24, -7);
+            ctx.lineTo(28, -2);
+            ctx.lineTo(6, 0);
+            ctx.lineTo(22, 8);
+            ctx.lineTo(14, 13);
+            ctx.lineTo(-10, 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Long flowing golden dragon whiskers (龍鬚)
+            const wWave = Math.sin(time * 16) * 7;
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(20, -6);
+            ctx.bezierCurveTo(34, -16 + wWave, 42, -4 - wWave, 52, -12 + wWave);
+            ctx.moveTo(18, 7);
+            ctx.bezierCurveTo(30, 18 - wWave, 38, 12 + wWave, 46, 20 - wWave);
+            ctx.stroke();
+
+            // Blazing celestial white-gold dragon eye
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = '#fef08a';
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.ellipse(5, -6, 5.2, 2.8, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.restore();
+          }
+
+          // Phase 3 & 4 (1.68 - 2.48s): High-Sky Twin-Palm 10-Ring Railgun Array & Blazing Golden Piercing Beam!
+          if (ft >= 1.68 && ft < 2.50) {
+            const palmX = this.x + this.facing * 42;
+            const palmY = this.y - 66;
+            const aimX = d.targetX ?? (this.x + this.facing * 200);
+            const aimY = GROUND_Y - 56;
+            const bAng = Math.atan2(aimY - palmY, aimX - palmX);
+            const alignU = clamp((ft - 1.68) / 0.30, 0, 1);
+            const fadeBeam = ft > 2.34 ? clamp((2.50 - ft) / 0.16, 0, 1) : 1;
+
+            ctx.save();
+            ctx.globalAlpha = fadeBeam;
+
+            // Golden Piercing Dragon-Chi Beam (2.02 - 2.48s)
+            if (ft >= 2.02) {
+              const pulse = Math.sin(time * 65) * 9;
+              ctx.save();
+              ctx.lineCap = 'round';
+
+              // Outer golden dragon-energy corona
+              ctx.strokeStyle = 'rgba(245, 158, 11, 0.38)';
+              ctx.lineWidth = 86 + pulse;
+              ctx.beginPath(); ctx.moveTo(palmX, palmY); ctx.lineTo(aimX, aimY); ctx.stroke();
+
+              // Intense Ta Lo gold beam body
+              ctx.strokeStyle = 'rgba(250, 204, 21, 0.86)';
+              ctx.lineWidth = 46 + pulse * 0.6;
+              ctx.beginPath(); ctx.moveTo(palmX, palmY); ctx.lineTo(aimX, aimY); ctx.stroke();
+
+              // Pure white-gold core piercing target
+              ctx.strokeStyle = '#fefce8';
+              ctx.lineWidth = 19 + pulse * 0.25;
+              ctx.beginPath(); ctx.moveTo(palmX, palmY); ctx.lineTo(aimX, aimY); ctx.stroke();
+
+              // Spiraling golden dragon-chi helix wrapping along the beam
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              const nx = -Math.sin(bAng);
+              const ny = Math.cos(bAng);
+              for (let s = 0; s <= 24; s++) {
+                const su = s / 24;
+                const wave = Math.sin(su * Math.PI * 5 - time * 32) * 28;
+                const hx = lerp(palmX, aimX, su) + nx * wave;
+                const hy = lerp(palmY, aimY, su) + ny * wave;
+                if (s === 0) ctx.moveTo(hx, hy);
+                else ctx.lineTo(hx, hy);
+              }
+              ctx.stroke();
+
+              // Twin-palm golden sun sphere & ground impact dome
+              ctx.fillStyle = '#fef08a';
+              ctx.beginPath(); ctx.arc(palmX, palmY, 24 + pulse * 0.35, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath(); ctx.arc(palmX, palmY, 13, 0, Math.PI * 2); ctx.fill();
+
+              if (ft >= 2.14) {
+                const domeR = 72 + Math.sin(time * 50) * 10;
+                ctx.fillStyle = 'rgba(250, 204, 21, 0.45)';
+                ctx.beginPath(); ctx.arc(aimX, GROUND_Y - 12, domeR * 1.25, Math.PI, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#fef9c3';
+                ctx.beginPath(); ctx.arc(aimX, GROUND_Y - 12, domeR * 0.72, Math.PI, Math.PI * 2); ctx.fill();
+              }
+              ctx.restore();
+            }
+
+            // 10 Aligned Golden Ten Rings forming a telescopic celestial conduit from Shang-Chi's palms to target!
+            for (let i = 0; i < 10; i++) {
+              const u = 0.08 + (i / 9) * 0.82;
+              const targetRx = lerp(palmX, aimX, u);
+              const targetRy = lerp(palmY, aimY, u);
+              const startRx = aimX + Math.cos(i * 0.9 + time * 5) * 58;
+              const startRy = (GROUND_Y - 90) + Math.sin(i * 1.1) * 45;
+              const rx = lerp(startRx, targetRx, alignU);
+              const ry = lerp(startRy, targetRy, alignU);
+              const ringMajor = lerp(20, 38, i / 9) + (ft >= 2.02 ? 5 : 0);
+
+              ctx.save();
+              ctx.translate(rx, ry);
+              ctx.rotate(bAng + Math.PI * 0.5);
+              ctx.shadowColor = '#facc15';
+              ctx.shadowBlur = 14;
+              ctx.strokeStyle = '#1c1917';
+              ctx.lineWidth = 6;
+              ctx.beginPath(); ctx.ellipse(0, 0, ringMajor, ringMajor * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+              ctx.strokeStyle = '#facc15';
+              ctx.lineWidth = 3.2;
+              ctx.beginPath(); ctx.ellipse(0, 0, ringMajor, ringMajor * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.ellipse(0, 0, ringMajor * 0.82, ringMajor * 0.27, 0, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            }
+
+            ctx.restore();
+          }
+        }
       }
 
       drawCrescentSlash(ctx, cx, cy, rx, ry, rot, startAng, endAng, outerCol, innerCol, alpha = 0.85, thickness = 12) {
@@ -5256,7 +6386,8 @@
             thor: { outer: 'rgba(56, 189, 248, 0.86)', inner: '#e0f2fe' },
             spiderman: { outer: 'rgba(239, 68, 68, 0.82)', inner: '#ffffff' },
             antman: { outer: 'rgba(239, 68, 68, 0.85)', inner: '#38bdf8' },
-            gambit: { outer: 'rgba(236, 72, 153, 0.88)', inner: '#fdf2f8' }
+            gambit: { outer: 'rgba(236, 72, 153, 0.88)', inner: '#fdf2f8' },
+            shangchi: { outer: 'rgba(245, 158, 11, 0.90)', inner: '#fef08a' }
           };
           const col = slashMap[id] || { outer: this.hero.accent, inner: '#ffffff' };
 
@@ -5276,6 +6407,22 @@
             } else if (id === 'gambit') {
               // Wide kinetic Bo Staff sweep arc
               this.drawCrescentSlash(ctx, 28, -86, 78, 34, -0.08, -0.92, 0.92, col.outer, col.inner, swingAlpha, 16);
+            } else if (id === 'shangchi') {
+              // Double-Palm Ten-Ring Shockwave Blast (雙掌十環震空波)
+              this.drawCrescentSlash(ctx, 36, -84, 64, 52, 0, -0.88, 0.88, col.outer, col.inner, swingAlpha, 16);
+              ctx.save();
+              ctx.globalAlpha = swingAlpha;
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 3.2;
+              ctx.beginPath();
+              ctx.ellipse(66, -84, 13, 34, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.strokeStyle = '#facc15';
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              ctx.ellipse(80, -84, 10, 25, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
             } else {
               // Cap shield bash / Spider-Man dropkick sonic arc
               this.drawCrescentSlash(ctx, 30, -82, 58, 44, 0, -0.82, 0.82, col.outer, col.inner, swingAlpha, 15);
@@ -5539,9 +6686,10 @@
           }
         }
 
-        // Dive Plunge Cone (also shown during Spider-Man & Thor Final Ultimate plunges)
+        // Dive Plunge Cone (also shown during Spider-Man, Thor & Shang-Chi super plunges)
         if (
           (this.state === 'dive' && !this.diveLanded && this.stateTimer >= 0.11) ||
+          (this.state === 'ultimate' && id === 'shangchi' && this.stateTimer >= 1.26 && this.stateTimer < 1.44) ||
           (this.state === 'finalUltimate' && id === 'spiderman' && this.stateTimer >= 2.12 && this.stateTimer < 2.32) ||
           (this.state === 'finalUltimate' && id === 'thor' && this.stateTimer >= 1.22 && this.stateTimer < 1.48)
         ) {
@@ -5704,7 +6852,7 @@
         this.mode = '1p'; // '1p' or '2p'
         this.difficulty = 'normal';
         this.assignSlot = 0; // 0 = picking P1, 1 = picking P2/CPU
-        this.selectedIdx = [0, 4]; // Default: Iron Man vs Ant-Man!
+        this.selectedIdx = [0, 6]; // Default: Iron Man vs Shang-Chi!
         this.ai = new AIController('normal');
 
         this.screen = 'lobby'; // 'lobby' | 'battle'
@@ -6855,6 +8003,45 @@
             continue;
           }
 
+          if (p.type === 'ten_ring') {
+            p.x += p.vx * dt;
+            p.phase += dt * 14;
+            p.spin += dt * 20;
+            p.y = (p.baseY ?? p.y) + Math.sin(p.phase) * 11;
+            if (Math.random() < 0.6) {
+              this.spawnParticles(p.x, p.y, Math.random() < 0.7 ? '#facc15' : '#38bdf8', 1, 95);
+            }
+            const oppVuln = opp && opp.state !== 'ko' && opp.state !== 'knockdown' && opp.state !== 'getup' && opp.invulnTimer <= 0;
+            if (oppVuln && rectsOverlap({ x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, opp.getHurtbox())) {
+              if (opp.isParryActive()) {
+                this.triggerParryEffects(opp, p.x, p.y, '彈反反擊!');
+                p.owner = opp;
+                p.vx = clamp(-p.vx * 1.25, -1080, 1080);
+                p.dmg = Math.round(p.dmg * 1.2);
+                p.life = 1.5;
+                p.reflected = true;
+                p.x = opp.x + (p.vx >= 0 ? 1 : -1) * (28 + p.r);
+                continue;
+              }
+              sfx.tenRingsClang();
+              this.spawnShockwave(p.x, p.y, '#facc15', 58, 4, 0.22);
+              this.spawnParticles(p.x, p.y, '#fde047', 14, 230);
+              this.applyDamage(p.owner, opp, p.dmg, 195, false, 'TEN RINGS!', false, {
+                hitColor: '#facc15',
+                launchVy: -95,
+                knockdownGain: 0.8,
+                noAttackerStagger: true,
+                pushDir: p.vx >= 0 ? 1 : -1
+              });
+              this.projectiles.splice(i, 1);
+              continue;
+            }
+            if (p.life <= 0 || p.x < -50 || p.x > STAGE_W + 50) {
+              this.projectiles.splice(i, 1);
+            }
+            continue;
+          }
+
           // Generic fallback removal
           if (p.life <= 0) {
             this.projectiles.splice(i, 1);
@@ -7379,6 +8566,48 @@
             ctx.moveTo(0, -5); ctx.lineTo(4.5, 0); ctx.lineTo(0, 5); ctx.lineTo(-4.5, 0);
             ctx.closePath();
             ctx.fill();
+          } else if (p.type === 'ten_ring') {
+            // Trailing golden-cyan Ten-Rings chi whip link ribbon
+            const dir = p.vx >= 0 ? 1 : -1;
+            ctx.strokeStyle = p.reflected ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.65)';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(-dir * 8, 0);
+            ctx.quadraticCurveTo(-dir * 22, Math.sin(p.phase || 0) * 8, -dir * 38, Math.sin((p.phase || 0) - 0.8) * 5);
+            ctx.stroke();
+
+            ctx.rotate(p.spin || 0);
+            ctx.shadowColor = '#facc15';
+            ctx.shadowBlur = 14;
+
+            // Dark mystical iron ring base
+            ctx.strokeStyle = '#1c1917';
+            ctx.lineWidth = 6.2;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r - 2, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Gleaming Ta Lo Gold outer rim + Wenwu Cyan inner rune ring
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 3.0;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r - 2, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r - 5.2, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // 4 carved golden rune studs spinning around the ring
+            ctx.fillStyle = '#fef08a';
+            for (let k = 0; k < 4; k++) {
+              const ka = (k * Math.PI) / 2;
+              ctx.beginPath();
+              ctx.arc(Math.cos(ka) * (p.r - 2), Math.sin(ka) * (p.r - 2), 2.1, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
 
           ctx.restore();
