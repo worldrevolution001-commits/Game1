@@ -2,7 +2,9 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="viewport-meta" name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>漫威：終極對決 (Marvel: Cosmic Clash)</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +24,10 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -35,12 +39,22 @@
       background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #090d1c 58%, #030712 100%);
       color: #f8fafc;
       overflow-x: hidden;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-y;
     }
 
+    html.in-battle,
     body.in-battle {
+      position: fixed;
+      inset: 0;
+      width: 100%;
       height: 100dvh;
+      min-height: 0;
       overflow: hidden;
       overscroll-behavior: none;
+      touch-action: none;
     }
 
     .font-comic {
@@ -101,7 +115,13 @@
       box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.7), 0 8px 22px rgba(250, 204, 21, 0.3);
     }
 
-    /* Canvas Container */
+    /* Battle Arena & Canvas Container (100% locked against mobile zoom/pan) */
+    #battle-view {
+      position: relative;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
     #canvas-wrapper {
       position: relative;
       display: flex;
@@ -111,6 +131,7 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow: hidden;
+      touch-action: none;
     }
 
     #gameCanvas {
@@ -123,11 +144,27 @@
     }
 
     /* Multi-touch Handheld Gamepad */
-    #touch-controls {
+    #touch-controls,
+    #dpad-cluster,
+    #skill-cluster,
+    .pad-cluster {
       touch-action: none;
+    }
+
+    #touch-controls {
       padding-bottom: max(6px, var(--safe-bottom));
       padding-left: max(8px, var(--safe-left));
       padding-right: max(8px, var(--safe-right));
+    }
+
+    /* Scrollable modal panels still allow smooth 1-finger vertical scrolling without zoom */
+    .modal-scroll,
+    .modal-scroll * {
+      touch-action: pan-y;
+    }
+    .modal-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
 
     .dpad-btn {
@@ -192,10 +229,11 @@
 
     /* Floating Handheld Mode (Auto in landscape mobile, or toggled manually) */
     #battle-view.floating-pad #touch-controls {
-      position: fixed;
+      position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
+      max-width: none;
       z-index: 30;
       pointer-events: none;
       background: transparent;
@@ -220,6 +258,11 @@
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
+
+  <!-- Emergency Zoom Recovery Pill (only appears if an external browser setting forces visualViewport.scale > 1.03) -->
+  <button id="zoom-reset-pill" class="hidden fixed z-[90] arcade-btn btn-gold px-3 py-1.5 text-xs shadow-2xl whitespace-nowrap" style="top: 8px; left: 50%; transform: translateX(-50%); transform-origin: top center;">
+    🔍 畫面已縮放・點此還原 100%
+  </button>
 
   <!-- ===================== TOP NAVIGATION BAR ===================== -->
   <header class="w-full px-2.5 sm:px-4 py-1.5 sm:py-2 bg-slate-950/90 border-b border-slate-800/90 backdrop-blur-md z-40 shrink-0" style="padding-top: max(6px, var(--safe-top));">
@@ -374,7 +417,7 @@
 
   <!-- ===================== MOVES LIST MODAL ===================== -->
   <div id="moves-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-2xl max-h-[88dvh] overflow-y-auto bg-slate-900 border-2 border-yellow-400/80 rounded-2xl p-4 sm:p-5 shadow-2xl">
+    <div class="modal-scroll w-full max-w-2xl max-h-[88dvh] overflow-y-auto bg-slate-900 border-2 border-yellow-400/80 rounded-2xl p-4 sm:p-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-700 pb-2.5 mb-3">
         <h3 class="font-comic text-2xl text-yellow-400">📖 英雄招式表 &amp; 操作說明</h3>
         <button id="close-moves" class="arcade-btn btn-red px-3 py-1 text-xs">✕ 關閉</button>
@@ -8072,11 +8115,164 @@
           windows: 3 + (i % 3)
         }));
 
+        this.dismissedZoomScale = 0;
+        this.initViewportZoomGuard();
         this.bindUI();
         this.bindInputs();
         this.renderHeroRoster();
         this.updateLobbyUI();
+        this.syncVisualViewport();
         this.resizeCanvas();
+      }
+
+      // ---------------- ANTI-ZOOM & VISUAL VIEWPORT RECOVERY ----------------
+      initViewportZoomGuard() {
+        // 1) Block iOS Safari / iPadOS proprietary WebKit pinch-zoom gestures
+        const preventGesture = (e) => {
+          e.preventDefault();
+        };
+        document.addEventListener('gesturestart', preventGesture, { passive: false });
+        document.addEventListener('gesturechange', preventGesture, { passive: false });
+        document.addEventListener('gestureend', preventGesture, { passive: false });
+
+        // 2) Block 2+ finger pinch-move everywhere & prevent stray 1-finger drag rubber-band during battle
+        document.addEventListener('touchmove', (e) => {
+          if ((e.touches && e.touches.length > 1) || (typeof e.scale === 'number' && e.scale !== 1)) {
+            e.preventDefault();
+            return;
+          }
+          if (this.screen === 'battle') {
+            const inModalScroll = e.target && e.target.closest && e.target.closest('.modal-scroll');
+            if (!inModalScroll) {
+              e.preventDefault();
+            }
+          }
+        }, { passive: false });
+
+        // 3) Block double-tap zoom (dblclick + iOS rapid touchend) without breaking rapid UI clicks
+        document.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+        }, { passive: false });
+
+        let lastBgTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+          const target = e.target;
+          // Inside #battle-view, all controls (D-Pad & 5 skill buttons) operate via pointerdown/pointermove/pointerup,
+          // so cancelling touchend default inside #battle-view 100% eliminates iOS 300ms double-tap zoom even during double-tap Dodge!
+          if (this.screen === 'battle' && target && target.closest && target.closest('#battle-view')) {
+            e.preventDefault();
+            return;
+          }
+          const isInteractive = target && target.closest && target.closest('button, a, .hero-card, #slot-p1, #slot-p2');
+          if (!isInteractive) {
+            const now = performance.now();
+            if (now - lastBgTouchEnd <= 340) {
+              e.preventDefault();
+            }
+            lastBgTouchEnd = now;
+          }
+        }, { passive: false });
+
+        // 4) Block desktop/trackpad Ctrl+Wheel pinch zoom & battle long-press contextmenu
+        window.addEventListener('wheel', (e) => {
+          if (e.ctrlKey) e.preventDefault();
+        }, { passive: false });
+
+        window.addEventListener('contextmenu', (e) => {
+          if (this.screen === 'battle') e.preventDefault();
+        });
+
+        // 5) Watch visualViewport so if an external browser setting ever scales > 1.03,
+        // the battle stage automatically fits inside the visible viewport & offers a 1-tap reset!
+        if (window.visualViewport) {
+          const onVVChange = () => this.syncVisualViewport();
+          window.visualViewport.addEventListener('resize', onVVChange);
+          window.visualViewport.addEventListener('scroll', onVVChange);
+        }
+
+        const resetPill = document.getElementById('zoom-reset-pill');
+        if (resetPill) {
+          resetPill.addEventListener('click', (e) => {
+            e.preventDefault();
+            sfx.uiClick();
+            this.resetViewportZoom(true);
+          });
+        }
+      }
+
+      resetViewportZoom(fromUserClick = false) {
+        const meta = document.getElementById('viewport-meta');
+        const lockedContent = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+        if (meta) {
+          meta.setAttribute('content', 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0001, user-scalable=no, viewport-fit=cover');
+          requestAnimationFrame(() => {
+            meta.setAttribute('content', lockedContent);
+          });
+        }
+        if (this.screen === 'battle') {
+          window.scrollTo(0, 0);
+        }
+        setTimeout(() => {
+          const vv = window.visualViewport;
+          const scale = vv ? (vv.scale || 1) : 1;
+          if (fromUserClick && scale > 1.03) {
+            // If OS/browser accessibility zoom refuses programmatic scale=1 reset,
+            // hide the pill for this scale level while keeping the battle arena 100% fitted inside visualViewport!
+            this.dismissedZoomScale = scale;
+          }
+          this.syncVisualViewport();
+          this.applyResponsivePadMode();
+          this.resizeCanvas();
+        }, 60);
+      }
+
+      syncVisualViewport() {
+        const vv = window.visualViewport;
+        const scale = vv ? (vv.scale || 1) : 1;
+        const isZoomed = scale > 1.03;
+        if (!isZoomed) {
+          this.dismissedZoomScale = 0;
+        }
+
+        // Keep the entire battle arena (header + 16:9 canvas + D-Pad + skill buttons) 100% fitted inside the visible screen
+        // even if an external browser/OS zoom scaled the page!
+        if (this.screen === 'battle' && vv && isZoomed) {
+          this.wasZoomFitted = true;
+          document.body.style.left = `${Math.round(vv.offsetLeft)}px`;
+          document.body.style.top = `${Math.round(vv.offsetTop)}px`;
+          document.body.style.right = 'auto';
+          document.body.style.bottom = 'auto';
+          document.body.style.width = `${Math.round(vv.width)}px`;
+          document.body.style.height = `${Math.round(vv.height)}px`;
+          this.applyResponsivePadMode();
+          this.resizeCanvas();
+        } else {
+          document.body.style.left = '';
+          document.body.style.top = '';
+          document.body.style.right = '';
+          document.body.style.bottom = '';
+          document.body.style.width = '';
+          document.body.style.height = '';
+          if (this.wasZoomFitted) {
+            this.wasZoomFitted = false;
+            this.applyResponsivePadMode();
+            this.resizeCanvas();
+          }
+        }
+
+        const pill = document.getElementById('zoom-reset-pill');
+        if (pill) {
+          const dismissed = this.dismissedZoomScale > 0 && Math.abs(scale - this.dismissedZoomScale) < 0.04;
+          if (isZoomed && !dismissed && vv) {
+            const invScale = clamp(1 / scale, 0.35, 1);
+            pill.style.left = `${Math.round(vv.offsetLeft + vv.width * 0.5)}px`;
+            pill.style.top = `${Math.round(vv.offsetTop + 8)}px`;
+            pill.style.transform = `translateX(-50%) scale(${invScale.toFixed(3)})`;
+            pill.classList.remove('hidden');
+          } else {
+            pill.classList.add('hidden');
+          }
+        }
       }
 
       // ---------------- UI & LOBBY ----------------
@@ -8169,6 +8365,7 @@
 
         $('btn-fullscreen').addEventListener('click', () => {
           sfx.uiClick();
+          this.resetViewportZoom(true);
           try {
             if (!document.fullscreenElement) {
               document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -8179,11 +8376,13 @@
         });
 
         window.addEventListener('resize', () => {
+          this.syncVisualViewport();
           this.applyResponsivePadMode();
           this.resizeCanvas();
         });
         window.addEventListener('orientationchange', () => {
           setTimeout(() => {
+            this.resetViewportZoom(false);
             this.applyResponsivePadMode();
             this.resizeCanvas();
           }, 120);
@@ -8443,7 +8642,9 @@
         const bv = document.getElementById('battle-view');
         const btnFloat = document.getElementById('btn-float-pad');
         if (!bv) return;
-        const isLandscapeShort = window.innerWidth > window.innerHeight && window.innerHeight <= 560;
+        const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+        const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+        const isLandscapeShort = vw > vh && vh <= 560;
         const shouldFloat = this.manualFloatPad !== null ? this.manualFloatPad : isLandscapeShort;
         bv.classList.toggle('floating-pad', shouldFloat);
         if (btnFloat) {
@@ -8477,7 +8678,9 @@
       startMatch() {
         this.screen = 'battle';
         this.paused = false;
+        document.documentElement.classList.add('in-battle');
         document.body.classList.add('in-battle');
+        window.scrollTo(0, 0);
         document.getElementById('lobby-view').classList.add('hidden');
         document.getElementById('battle-view').classList.remove('hidden');
         document.getElementById('btn-pause').classList.remove('hidden');
@@ -8493,6 +8696,7 @@
         ];
         this.ai.setDifficulty(this.difficulty);
 
+        this.syncVisualViewport();
         this.applyResponsivePadMode();
         this.resizeCanvas();
         this.startRound();
@@ -8533,6 +8737,7 @@
       returnToLobby() {
         this.screen = 'lobby';
         this.paused = false;
+        document.documentElement.classList.remove('in-battle');
         document.body.classList.remove('in-battle');
         document.getElementById('battle-view').classList.add('hidden');
         document.getElementById('lobby-view').classList.remove('hidden');
@@ -8540,6 +8745,7 @@
         document.getElementById('btn-float-pad').classList.add('hidden');
         document.getElementById('pause-modal').classList.add('hidden');
         document.getElementById('result-modal').classList.add('hidden');
+        this.syncVisualViewport();
       }
 
       triggerUltimateCinematic(attacker, isFinal = false) {
