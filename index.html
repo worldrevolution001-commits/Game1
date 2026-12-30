@@ -460,11 +460,11 @@
           <span class="text-orange-300">🔥 終極奧義(200)：<b>量子潛行·神出鬼沒重拳</b>（縮至極小令對手頭冒問號，瞬間現身背後蓄力重拳擊飛）</span>
         </div>
         <div class="bg-fuchsia-950/70 border border-pink-400/70 rounded-lg p-2.5">
-          <b class="text-pink-300">🃏 牌皇 (Gambit)</b>：中遠距長棍 × 動能爆牌型。<br/>
+          <b class="text-pink-300">🃏 牌皇 (Gambit)</b>：中遠距長棍 × <b>250氣力動能超載</b>爆牌型。<br/>
           輕擊：<b>長棍連掃</b>（超長判定動能揮擊）｜重擊：<b>動能長棍猛突</b>（充能爆衝）<br/>
           跳躍：<b>空中旋棍斬</b>｜下降：<b>空中炸牌俯衝</b>（下墜同時擲出爆裂王牌）<br/>
           遠攻：<b>動能撲克三連發</b>｜奧義(100)：<b>五牌動能陷阱陣</b>（擲五張牌插於對手身旁引爆）<br/>
-          <span class="text-orange-300">🔥 終極奧義(200)：<b>皇家同花順·終極大爆破</b>（雙手拉牌前搖後狂擲王牌，最後一張命中目標引發驚天大爆炸）</span>
+          <span class="text-orange-300">🔥 終極奧義(200~250氣)：<b>皇家同花順·終極大爆破</b>（專屬 <b>250</b> 氣力上限！滿 200 可施放並耗盡氣力，每多 <b>10</b> 點氣力增加 <b>5%</b> 傷害，滿氣最高 <b>+25%</b>！）</span>
         </div>
         <div class="bg-amber-950/75 border border-amber-400/80 rounded-lg p-2.5">
           <b class="text-amber-300">🐉 尚氣 (Shang-Chi) <span class="px-1 bg-emerald-500 text-black rounded text-[10px]">NEW</span></b>：大羅武學 × 十環御氣連段型。<br/>
@@ -953,7 +953,7 @@
         this.maxHp = hero.hp;
         this.ultCost = 100;
         this.finalUltCost = 200;
-        this.maxEnergy = 200;
+        this.maxEnergy = hero.id === 'gambit' ? 250 : 200;
         this.maxSpecialCd = 1.05;
         this.resetForRound(playerIndex === 0 ? 310 : STAGE_W - 310, playerIndex === 0 ? 1 : -1);
       }
@@ -1039,6 +1039,15 @@
 
       addEnergy(amount) {
         this.energy = clamp(this.energy + amount, 0, this.maxEnergy);
+      }
+
+      getGambitOverchargeBonus(energyVal = this.energy) {
+        if (this.hero.id !== 'gambit' || energyVal < this.finalUltCost) {
+          return { steps: 0, bonusPct: 0, mult: 1 };
+        }
+        const steps = Math.floor(Math.max(0, energyVal - this.finalUltCost) / 10);
+        const bonusPct = steps * 5;
+        return { steps, bonusPct, mult: 1 + steps * 0.05 };
       }
 
       getScale() {
@@ -1412,6 +1421,7 @@
 
       startFinalUltimate(game, opponent) {
         if (this.energy < this.finalUltCost) return;
+        const consumedEnergy = this.energy;
         this.energy = 0;
         this.state = 'finalUltimate';
         this.stateTimer = 0;
@@ -1428,6 +1438,7 @@
         }
 
         const id = this.hero.id;
+        let cutinMeta = null;
         if (id === 'ironman') {
           this.stateDuration = 2.40;
           this.ignoreGravity = true;
@@ -1475,13 +1486,28 @@
             punched: false
           };
         } else if (id === 'gambit') {
+          const oc = this.getGambitOverchargeBonus(consumedEnergy);
           this.stateDuration = 2.45;
           this.fUltData = {
             riffleTick: 0,
             cardsThrown: 0,
             chargeAceDone: false,
-            finalAceThrown: false
+            finalAceThrown: false,
+            consumedEnergy: Math.floor(consumedEnergy),
+            bonusSteps: oc.steps,
+            bonusPct: oc.bonusPct,
+            dmgMult: oc.mult
           };
+          cutinMeta = { consumedEnergy: Math.floor(consumedEnergy), bonusPct: oc.bonusPct };
+          if (oc.bonusPct > 0) {
+            game.spawnPopup(
+              this.x,
+              this.y - 148,
+              `動能超載 ${Math.floor(consumedEnergy)}氣! 傷害+${oc.bonusPct}%`,
+              '#fde047',
+              26
+            );
+          }
         } else if (id === 'shangchi') {
           // 大羅神龍・十環歸一: Tai-Chi startup (blue -> gold rings) -> Coiling Ta Lo Dragon phantom -> Sky leap twin-palm golden beam & mega chi explosion!
           const oppX = opponent ? clamp(opponent.x, 130, STAGE_W - 130) : clamp(this.x + this.facing * 290, 130, STAGE_W - 130);
@@ -1522,7 +1548,7 @@
         }
 
         this.invulnTimer = this.stateDuration + 0.15;
-        game.triggerUltimateCinematic(this, true);
+        game.triggerUltimateCinematic(this, true, cutinMeta);
       }
 
       update(dt, input, opponent, game) {
@@ -3164,12 +3190,15 @@
             }
           }
         } else if (id === 'gambit') {
-          // Gambit Royal Flush Finale:
+          // Gambit Royal Flush Finale (200~250 Kinetic Overcharge: +5% damage per +10 extra energy):
           // 1) Card-spring riffle windup (拉牌前搖動作) between both hands
           // 2) Rapid Royal Flush kinetic card barrage
           // 3) Final Giant Charged Ace triggers a colossal Mega-Explosion on the hit target!
           this.vx = 0;
           const oppLive = opponent && opponent.state !== 'ko';
+          const dmgMult = d.dmgMult || 1;
+          const bonusSteps = d.bonusSteps || 0;
+          const bonusPct = d.bonusPct || 0;
 
           if (t < 0.72) {
             // Phase 1: Card-pulling accordion riffle windup
@@ -3177,7 +3206,7 @@
             if (d.riffleTick >= 0.10) {
               d.riffleTick = 0;
               sfx.cardRiffle();
-              game.spawnParticles(this.x + this.facing * 20, this.y - 94, '#f472b6', 5, 130);
+              game.spawnParticles(this.x + this.facing * 20, this.y - 94, bonusPct > 0 ? '#fde047' : '#f472b6', 5 + bonusSteps, 130 + bonusSteps * 18);
             }
           } else if (t < 1.82) {
             // Phase 2: Rapid kinetic card barrage
@@ -3194,23 +3223,24 @@
                 owner: this,
                 type: 'card',
                 isUlt: true,
+                bonusPct,
                 x: this.x + this.facing * 46,
                 y: this.y - 90 + (Math.random() - 0.5) * 28,
                 vx: Math.cos(spread) * spd * this.facing,
                 vy: Math.sin(spread) * spd,
                 r: 20,
-                dmg: 23,
+                dmg: 23 * dmgMult,
                 life: 1.4,
                 spin: 0,
-                color: '#f472b6'
+                color: bonusPct > 0 ? '#fde047' : '#f472b6'
               });
             }
           } else {
             // Phase 3: Wind up & throw the Final Giant Royal Ace -> Mega-Explosion on hit target!
             if (!d.chargeAceDone) {
               d.chargeAceDone = true;
-              game.spawnShockwave(this.x + this.facing * 12, this.y - 98, '#fde047', 85, 5, 0.24);
-              game.spawnParticles(this.x + this.facing * 12, this.y - 98, '#ec4899', 18, 220);
+              game.spawnShockwave(this.x + this.facing * 12, this.y - 98, '#fde047', 85 + bonusSteps * 10, 5, 0.24);
+              game.spawnParticles(this.x + this.facing * 12, this.y - 98, '#ec4899', 18 + bonusSteps * 3, 220 + bonusSteps * 25);
             }
             if (t >= 1.98 && !d.finalAceThrown) {
               d.finalAceThrown = true;
@@ -3231,12 +3261,14 @@
                 owner: this,
                 type: 'final_ace',
                 isUlt: true,
+                bonusPct,
+                bonusSteps,
                 x: startX,
                 y: startY,
                 vx,
                 vy,
-                r: 28,
-                dmg: 195,
+                r: 28 + bonusSteps * 1.2,
+                dmg: 195 * dmgMult,
                 life: 1.6,
                 spin: 0,
                 color: '#fde047'
@@ -7990,7 +8022,15 @@
           } else if ((incomingProj || oppAttacking) && self.isGrounded() && Math.random() < this.blockChance) {
             this.wantBlock = true;
             this.moveDir = 0;
-          } else if (self.energy >= self.finalUltCost && dist < 520 && Math.random() < this.aggression * 0.82) {
+          } else if (
+            self.energy >= self.finalUltCost &&
+            dist < 520 &&
+            Math.random() < this.aggression * (
+              self.hero.id === 'gambit' && self.energy < self.maxEnergy && self.hp > self.maxHp * 0.34
+                ? 0.36
+                : 0.85
+            )
+          ) {
             input.finalUltimatePressed = true;
           } else if (self.energy >= self.ultCost && self.energy < 145 && dist < 440 && Math.random() < this.aggression * 0.28) {
             // Occasionally spend 100 energy on Ultimate, otherwise save up for 200-energy Final Ultimate!
@@ -8748,7 +8788,7 @@
         this.syncVisualViewport();
       }
 
-      triggerUltimateCinematic(attacker, isFinal = false) {
+      triggerUltimateCinematic(attacker, isFinal = false, meta = null) {
         if (isFinal) sfx.finalUltimate();
         else sfx.ultimate();
         this.hitstop = isFinal ? 0.30 : 0.24;
@@ -8757,7 +8797,9 @@
           hero: attacker.hero,
           side: attacker.playerIndex,
           isFinal,
-          timer: isFinal ? 1.25 : 1.05
+          timer: isFinal ? 1.25 : 1.05,
+          bonusPct: meta && meta.bonusPct ? meta.bonusPct : 0,
+          consumedEnergy: meta && meta.consumedEnergy ? meta.consumedEnergy : 0
         };
         this.spawnShockwave(attacker.x, attacker.y - 75, isFinal ? '#ef4444' : '#facc15', isFinal ? 220 : 170, isFinal ? 10 : 8, 0.45);
         if (isFinal) {
@@ -9296,22 +9338,25 @@
             if (hitOpp || hitBound) {
               const bx = hitOpp ? opp.x : clamp(p.x, 40, STAGE_W - 40);
               const by = hitOpp ? (opp.y - 78) : Math.min(p.y, GROUND_Y - 28);
+              const bSteps = p.bonusSteps || 0;
+              const bPct = p.bonusPct || 0;
               sfx.explosion();
               sfx.kineticBoom();
-              this.shake = Math.max(this.shake, 32);
-              this.hitstop = 0.20;
-              this.spawnExplosion(bx, by, '#ec4899', '#fde047', 250, 0.56);
-              this.spawnShockwave(bx, by, '#ec4899', 260, 10, 0.44);
-              this.spawnShockwave(bx, by, '#fde047', 200, 8, 0.36);
-              this.spawnShockwave(bx, by, '#a855f7', 145, 6, 0.28);
-              this.spawnGroundCrack(bx, 240, '#ec4899');
-              this.spawnParticles(bx, by, '#f472b6', 36, 460);
-              this.spawnParticles(bx, by, '#fde047', 26, 380);
+              this.shake = Math.max(this.shake, 32 + bSteps * 2);
+              this.hitstop = 0.20 + bSteps * 0.01;
+              this.spawnExplosion(bx, by, '#ec4899', '#fde047', 250 + bSteps * 14, 0.56);
+              this.spawnShockwave(bx, by, '#ec4899', 260 + bSteps * 14, 10, 0.44);
+              this.spawnShockwave(bx, by, '#fde047', 200 + bSteps * 12, 8, 0.36);
+              this.spawnShockwave(bx, by, '#a855f7', 145 + bSteps * 10, 6, 0.28);
+              this.spawnGroundCrack(bx, 240 + bSteps * 12, '#ec4899');
+              this.spawnParticles(bx, by, '#f472b6', 36 + bSteps * 4, 460 + bSteps * 20);
+              this.spawnParticles(bx, by, '#fde047', 26 + bSteps * 3, 380 + bSteps * 20);
 
-              if (oppVuln && (hitOpp || Math.hypot(opp.x - bx, (opp.y - 72) - by) < 225)) {
-                this.applyDamage(p.owner, opp, p.dmg, 860, true, 'ROYAL MEGA BOOM!', true, {
+              if (oppVuln && (hitOpp || Math.hypot(opp.x - bx, (opp.y - 72) - by) < 225 + bSteps * 10)) {
+                const hitWord = bPct > 0 ? `ROYAL BOOM +${bPct}%!` : 'ROYAL MEGA BOOM!';
+                this.applyDamage(p.owner, opp, p.dmg, 860 + bSteps * 25, true, hitWord, true, {
                   hitColor: '#fde047',
-                  launchVy: -520,
+                  launchVy: -520 - bSteps * 12,
                   pushDir: p.vx >= 0 ? 1 : -1
                 });
               }
@@ -9466,10 +9511,15 @@
         const airborne = !p1.isGrounded();
         const lLabel = document.getElementById('touch-label-light');
         const hLabel = document.getElementById('touch-label-heavy');
+        const fLabel = document.getElementById('touch-label-final-ultimate');
         const ultBtn = document.getElementById('touch-btn-ultimate');
         const finalUltBtn = document.getElementById('touch-btn-final-ultimate');
         if (lLabel) lLabel.textContent = airborne ? '躍擊' : '輕擊';
         if (hLabel) hLabel.textContent = airborne ? '下墜' : '重擊';
+        if (fLabel) {
+          const oc = p1.getGambitOverchargeBonus();
+          fLabel.textContent = oc.bonusPct > 0 ? `+${oc.bonusPct}%` : '終極';
+        }
         if (ultBtn) {
           const ultReady = p1.energy >= p1.ultCost;
           ultBtn.classList.toggle('ult-ready', ultReady);
@@ -10260,29 +10310,40 @@
             ctx.stroke();
           }
 
-          // Double Energy Bar (100 = Ultimate, 200 = Final Ultimate!)
+          // Energy Bar (100 = Ultimate, 200 = Final Ultimate; Gambit has 250 Kinetic Overcharge segment: +5% dmg per +10 energy!)
           const enW = 304;
           const enH = 15;
           const enX = isLeft ? x : x + barW - enW;
           const enY = topY + barH + 38;
+          const maxEn = fighter.maxEnergy || 200;
+          const isOverCapHero = maxEn > fighter.finalUltCost;
           const hasUlt = fighter.energy >= fighter.ultCost;
           const hasFinal = fighter.energy >= fighter.finalUltCost;
+          const isFullMax = fighter.energy >= maxEn;
+          const oc = fighter.getGambitOverchargeBonus();
 
           ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
-          ctx.strokeStyle = hasFinal ? '#fde047' : '#000';
+          ctx.strokeStyle = isFullMax && isOverCapHero ? '#f0abfc' : (hasFinal ? '#fde047' : '#000');
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.roundRect(enX, enY, enW, enH, 6);
           ctx.fill();
           ctx.stroke();
 
-          const halfW = (enW - 4) * 0.5;
-          const bar1Ratio = clamp(fighter.energy / fighter.ultCost, 0, 1);
-          const bar2Ratio = clamp((fighter.energy - fighter.ultCost) / fighter.ultCost, 0, 1);
+          const innerW = enW - 4;
+          const seg1W = innerW * (fighter.ultCost / maxEn);
+          const seg2W = innerW * ((fighter.finalUltCost - fighter.ultCost) / maxEn);
+          const seg3W = Math.max(0, innerW - seg1W - seg2W);
 
-          // First 100-energy segment (奧義)
+          const bar1Ratio = clamp(fighter.energy / fighter.ultCost, 0, 1);
+          const bar2Ratio = clamp((fighter.energy - fighter.ultCost) / (fighter.finalUltCost - fighter.ultCost), 0, 1);
+          const bar3Ratio = isOverCapHero
+            ? clamp((fighter.energy - fighter.finalUltCost) / (maxEn - fighter.finalUltCost), 0, 1)
+            : 0;
+
+          // First 100-energy segment (0 -> 100 奧義)
           if (bar1Ratio > 0) {
-            const w1 = halfW * bar1Ratio;
+            const w1 = seg1W * bar1Ratio;
             ctx.fillStyle = hasFinal
               ? (Math.sin(this.bgTime * 18) > 0 ? '#f97316' : '#fde047')
               : (hasUlt ? '#facc15' : '#38bdf8');
@@ -10293,13 +10354,13 @@
 
           // Second 100-energy segment (100 -> 200 終極奧義)
           if (bar2Ratio > 0) {
-            const w2 = halfW * bar2Ratio;
+            const w2 = seg2W * bar2Ratio;
             ctx.fillStyle = hasFinal
               ? (Math.sin(this.bgTime * 18) > 0 ? '#ef4444' : '#fde047')
               : '#ec4899';
             ctx.beginPath();
             ctx.roundRect(
-              isLeft ? (enX + 2 + halfW) : (enX + enW - 2 - halfW - w2),
+              isLeft ? (enX + 2 + seg1W) : (enX + enW - 2 - seg1W - w2),
               enY + 2,
               w2,
               enH - 4,
@@ -10308,19 +10369,63 @@
             ctx.fill();
           }
 
-          // Center 100/200 divider notch
+          // Third 50-energy Kinetic Overcharge segment for Gambit (200 -> 250, +5% per 10 energy!)
+          if (isOverCapHero && bar3Ratio > 0) {
+            const w3 = seg3W * bar3Ratio;
+            ctx.fillStyle = Math.sin(this.bgTime * 24) > 0 ? '#e879f9' : '#fde047';
+            ctx.beginPath();
+            ctx.roundRect(
+              isLeft ? (enX + 2 + seg1W + seg2W) : (enX + enW - 2 - seg1W - seg2W - w3),
+              enY + 2,
+              w3,
+              enH - 4,
+              4
+            );
+            ctx.fill();
+          }
+
+          // 100-energy divider notch
           ctx.fillStyle = '#000';
-          ctx.fillRect(enX + enW * 0.5 - 1.2, enY, 2.4, enH);
+          const notch1X = isLeft ? (enX + 2 + seg1W - 1.2) : (enX + enW - 2 - seg1W - 1.2);
+          ctx.fillRect(notch1X, enY, 2.4, enH);
+
+          // 200-energy divider notch + 10-energy sub-tick marks (210, 220, 230, 240) for Gambit
+          if (isOverCapHero) {
+            const notch2X = isLeft ? (enX + 2 + seg1W + seg2W - 1.2) : (enX + enW - 2 - seg1W - seg2W - 1.2);
+            ctx.fillRect(notch2X, enY, 2.4, enH);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+            for (let step = 1; step < 5; step++) {
+              const subOff = seg3W * (step / 5);
+              const subX = isLeft
+                ? (enX + 2 + seg1W + seg2W + subOff - 0.6)
+                : (enX + enW - 2 - seg1W - seg2W - subOff - 0.6);
+              ctx.fillRect(subX, enY + 3, 1.2, enH - 6);
+            }
+          }
 
           ctx.font = '900 12px "Noto Sans TC", Inter, sans-serif';
           ctx.textAlign = isLeft ? 'left' : 'right';
-          let statusTxt = `氣力 ${Math.floor(fighter.energy)} / 200`;
+          const flEn = Math.floor(fighter.energy);
+          let statusTxt = `氣力 ${flEn} / ${maxEn}`;
           let statusCol = '#cbd5e1';
           if (hasFinal) {
-            statusTxt = '🔥 終極奧義 MAX! (200/200)';
-            statusCol = '#fde047';
+            if (isOverCapHero) {
+              if (isFullMax) {
+                statusTxt = `⚡ 動能超載 MAX! (${maxEn}/${maxEn} · 終極傷害+${oc.bonusPct}%)`;
+                statusCol = '#f0abfc';
+              } else if (oc.bonusPct > 0) {
+                statusTxt = `🔥 終極就緒! (${flEn}/${maxEn} · 傷害+${oc.bonusPct}%)`;
+                statusCol = '#fde047';
+              } else {
+                statusTxt = `🔥 終極就緒! (${flEn}/${maxEn} · 每+10氣+5%傷)`;
+                statusCol = '#fde047';
+              }
+            } else {
+              statusTxt = '🔥 終極奧義 MAX! (200/200)';
+              statusCol = '#fde047';
+            }
           } else if (hasUlt) {
-            statusTxt = `🌟 奧義就緒! (${Math.floor(fighter.energy)}/200)`;
+            statusTxt = `🌟 奧義就緒! (${flEn}/${maxEn})`;
             statusCol = '#facc15';
           }
           ctx.strokeStyle = '#000';
@@ -10375,16 +10480,21 @@
         ctx.fillStyle = c.isFinal ? 'rgba(24, 4, 20, 0.88)' : 'rgba(2, 6, 23, 0.78)';
         ctx.fillRect(0, 204, STAGE_W, 142);
 
-        ctx.fillStyle = c.isFinal ? '#ef4444' : c.hero.primary;
+        ctx.fillStyle = c.isFinal ? (c.bonusPct > 0 ? '#e879f9' : '#ef4444') : c.hero.primary;
         ctx.fillRect(0, 204, STAGE_W, 9);
         ctx.fillStyle = '#facc15';
         ctx.fillRect(0, 337, STAGE_W, 9);
 
         ctx.textAlign = 'center';
         ctx.font = '900 24px "Noto Sans TC", sans-serif';
-        ctx.fillStyle = c.isFinal ? '#fb923c' : '#fde047';
+        ctx.fillStyle = c.isFinal ? (c.bonusPct > 0 ? '#f0abfc' : '#fb923c') : '#fde047';
+        const headerTxt = c.isFinal
+          ? (c.bonusPct > 0
+              ? `⚡ ${c.hero.name} · 動能超載覺醒! (${c.consumedEnergy}氣力 · 傷害 +${c.bonusPct}%) ⚡`
+              : `🔥 ${c.hero.name} · 終極奧義覺醒! 🔥`)
+          : `${c.hero.name} · 奧義發動!`;
         ctx.fillText(
-          c.isFinal ? `🔥 ${c.hero.name} · 終極奧義覺醒! 🔥` : `${c.hero.name} · 奧義發動!`,
+          headerTxt,
           STAGE_W * 0.5,
           252
         );
